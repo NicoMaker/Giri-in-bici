@@ -47,6 +47,7 @@ const SORGENTI = {
     "bandiere-personalizzate.js",
     "bandiere-personalizzate-parte2.js",
     "bandiere-personalizzate-parte3.js",
+    "immagini-presenti.js",
   ],
   "server/avvio": [
     "configurazione.js",

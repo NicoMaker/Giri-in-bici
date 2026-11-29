@@ -7,7 +7,7 @@ const { RADICE } = require("./impostazioni");
 // Luogo di un giro: nome + eventuali bandiere + uno o più link (ciascuno con il suo titolo).
 //
 // La bandiera sta nel testo, subito dopo il posto a cui si riferisce, come segnaposto {CODICE}:
-//   "Da Tarvisio a Bled {CUSTOM_SLOVENIA}"   →   <img src="/img/Icons/Bandiere/Slovenia.png" alt="Slovenia">
+//   "Da Tarvisio a Bled {SLOVENIA}"   →   <img src="/img/Icons/Bandiere/Slovenia.png" alt="Slovenia">
 // Esistono SOLO le bandiere create dall'utente (sezione "Bandiere" dell'interfaccia): ogni
 // immagine sta direttamente in Img/Icons/Bandiere/<Nome>.png|jpg|webp ed è registrata in
 // json/Bandiere-personalizzate.json (codice, nome, file).
@@ -26,7 +26,8 @@ const FILE_BANDIERE_PERSONALIZZATE = path.join(
   "Bandiere-personalizzate.json",
 );
 const RE_FILE_BANDIERA = /^[A-Za-z0-9_-]+\.(?:png|jpe?g|webp)$/i;
-const RE_CODICE_BANDIERA = /^CUSTOM_[A-Z0-9_]+$/;
+// Il codice è il nome in maiuscolo (SLOVENIA) oppure un codice scelto alla creazione (es. ISO: SI, SVN).
+const RE_CODICE_BANDIERA = /^[A-Z][A-Z0-9_]{1,63}$/;
 const cartellaBandiere = () => path.join(RADICE, CARTELLA_BANDIERE);
 
 // "Friuli Venezia Giulia" → "Friuli_Venezia_Giulia" (nome del file, senza accenti né simboli)
@@ -38,6 +39,17 @@ const nomeCartella = (nome) =>
     .replace(/^_+|_+$/g, "")
     .slice(0, 48)
     .replace(/_+$/g, "");
+
+// Nome → codice: "Slovenia" → SLOVENIA, "San-Marino" → SAN_MARINO (sempre con una lettera in testa).
+const codiceDaNome = (nome) => {
+  let c = String(nome || "")
+    .toUpperCase()
+    .replace(/[^A-Z0-9]+/g, "_")
+    .replace(/^_+|_+$/g, "");
+  if (!/^[A-Z]/.test(c)) c = `B_${c}`;
+  if (c.length < 2) c = `${c}_`;
+  return c.slice(0, 63).replace(/_+$/g, "") || "BANDIERA";
+};
 
 const bandiereValide = (dati) =>
   dati.filter(

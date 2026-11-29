@@ -13,8 +13,53 @@ moduli.foto = () => {
     multiplo: true,
     titolo: "Trascina qui le foto .jpg o clicca per sceglierle",
     sotto:
-      "Continuano la numerazione: le foto già presenti non vengono mai sovrascritte.",
+      "Continuano la numerazione e non sovrascrivono nulla. Se una foto è già nella cartella del periodo non la copio di nuovo.",
   });
+  // Foto già presenti nella cartella del periodo: si possono aggiungere alla galleria (senza copiarle) o eliminare.
+  const esitoPresenti = el("small", { class: "aiuto", role: "status" });
+  const presenti = galleriaImmagini({
+    multiplo: true,
+    vuoto: "Nessuna foto in questa cartella: caricane qui sopra.",
+    onCambio: (scelte) => {
+      esitoPresenti.textContent = scelte.length
+        ? `${scelte.length} ${scelte.length === 1 ? "foto presente scelta" : "foto presenti scelte"}: verranno aggiunte alla galleria, senza copiarle.`
+        : "";
+    },
+    onElimina: async (voce) => {
+      const r = await api("/api/gestione/foto/elimina", {
+        stagione: st.get(),
+        periodo: periodo.value,
+        files: [voce.file],
+      });
+      await aggiornaPresenti();
+      esitoPresenti.textContent = r.ok ? r.messaggio : r.errore;
+    },
+  });
+  let richiestaPresenti = 0;
+  const aggiornaPresenti = async () => {
+    const quale = ++richiestaPresenti;
+    const r = await api(
+      `/api/gestione/foto?stagione=${encodeURIComponent(st.get())}&periodo=${encodeURIComponent(periodo.value)}`,
+    );
+    if (quale !== richiestaPresenti) return; // nel frattempo hai cambiato periodo
+    presenti.imposta(
+      r.ok
+        ? r.foto.map((f) => ({
+            file: f.file,
+            src: f.src,
+            etichetta: f.inGalleria ? "In galleria" : "Non in galleria",
+            avviso: !f.inGalleria,
+            bloccata: f.inGalleria,
+            titolo: f.inGalleria
+              ? `${f.file} · è già nella galleria`
+              : `${f.file} · è nella cartella ma non in galleria: clicca per aggiungerla`,
+          }))
+        : [],
+    );
+  };
+  periodo.addEventListener("change", aggiornaPresenti);
+  st.el.addEventListener("click", () => setTimeout(aggiornaPresenti, 0));
+  aggiornaPresenti();
   const nodo = el(
     "div",
     { class: "griglia" },
@@ -26,6 +71,16 @@ moduli.foto = () => {
     ),
     campo("Periodo", periodo),
     el("div", { class: "pieno" }, zona.el),
+    el(
+      "div",
+      { class: "campo pieno" },
+      el("span", {
+        class: "etichetta",
+        text: "Oppure scegli tra le foto già presenti in questo periodo",
+      }),
+      presenti.el,
+      esitoPresenti,
+    ),
   );
   return {
     nodo,
@@ -33,6 +88,7 @@ moduli.foto = () => {
       stagione: st.get(),
       periodo: periodo.value,
       sid: await carica(zona.files(), "foto"),
+      presenti: presenti.scelte(),
     }),
   };
 };

@@ -62,13 +62,31 @@ const bandieraDaCodice = (codice) =>
   leggiElencoPaesi().find((p) => p.codice === codice);
 
 // Crea la bandiera: Img/Icons/Bandiere/<Nome>.<ext> + voce nel catalogo.
-const salvaBandieraPersonalizzata = (nome, buffer) => {
+const salvaBandieraPersonalizzata = (nome, buffer, codiceIso) => {
   const { etichetta, base } = validaNomeBandiera(nome);
   const estensione = estensioneImmagineBandiera(buffer);
-  const codice = `CUSTOM_${base.toUpperCase()}`;
+  // Codice usato nei giri: quello scritto alla creazione (es. ISO "SI") oppure il nome in maiuscolo.
+  const iso = String(codiceIso || "").trim().toUpperCase();
+  if (iso && !/^[A-Z][A-Z0-9_]{1,15}$/.test(iso))
+    throw new Error(
+      "Codice non valido: da 2 a 16 caratteri, solo lettere, numeri e _, e deve iniziare con una lettera (es. SI o SVN).",
+    );
+  const codice = iso || codiceDaNome(base);
   const file = `${base}.${estensione}`;
   sincronizzaBandiere(); // così vedo anche le immagini messe a mano
   const archivio = leggiBandierePersonalizzate();
+  // Immagine già presente nella cartella (stessi byte): non creo un doppione, indico quella che c'è.
+  const identica = trovaImmagineIdentica(CARTELLA_BANDIERE, buffer);
+  const esistente = identica && archivio.find((b) => b.file === identica);
+  if (esistente)
+    return {
+      ok: true,
+      riusata: true,
+      bandiera: bandieraDaCodice(esistente.codice),
+      messaggio: `Questa immagine è già presente come "${esistente.nome}" (${CARTELLA_BANDIERE}/${identica}): non ho creato nulla, la trovi già tra le bandiere.`,
+    };
+  if (iso && archivio.some((b) => b.codice === codice))
+    throw new Error(`Il codice ${codice} è già usato da un'altra bandiera.`);
   if (
     archivio.some((b) => b.codice === codice) ||
     nomeGiaUsato(archivio, base) ||

@@ -436,3 +436,126 @@ a.ride-tag:hover {
   color: var(--testo-2);
   font-weight: 700;
 }
+
+/* ---------- galleria "scegli tra le immagini già presenti" ---------- */
+.galleria-img {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 8px;
+  margin-top: 4px;
+}
+.gi-voce {
+  position: relative;
+}
+.gi-scegli {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid var(--bordo);
+  border-radius: var(--r-s);
+  background: var(--carta);
+  color: var(--testo);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.gi-scegli:hover {
+  border-color: var(--accento);
+}
+.gi-scegli:focus-visible {
+  outline: 3px solid var(--anello);
+  outline-offset: 2px;
+}
+.gi-voce.scelta .gi-scegli {
+  border-color: var(--accento);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accento) 25%, transparent);
+}
+.gi-scegli img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: var(--carta-2);
+}
+.gi-nome {
+  display: block;
+  padding: 4px 6px;
+  overflow: hidden;
+  font-size: 0.72rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gi-tag {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  max-width: calc(100% - 40px);
+  padding: 1px 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  font-size: 0.66rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gi-tag.avviso {
+  background: var(--avviso);
+}
+.gi-voce.scelta .gi-scegli::after {
+  content: "✓";
+  position: absolute;
+  right: 4px;
+  bottom: 24px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accento);
+  color: var(--accento-testo);
+  font-size: 0.8rem;
+}
+.gi-elimina {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+.gi-elimina .ico {
+  width: 15px;
+  height: 15px;
+}
+.gi-elimina:hover,
+.gi-elimina.conferma {
+  background: var(--errore);
+}
+.gi-elimina:focus-visible {
+  outline: 3px solid var(--anello);
+}
+.gi-voce:has(.gi-elimina.conferma) .gi-tag {
+  display: none;
+}
+.avatar-presenti {
+  margin-top: 12px;
+}
+.gi-scegli:disabled {
+  cursor: default;
+  border-color: var(--bordo);
+}
+.gi-scegli:disabled img {
+  opacity: 0.8;
+}

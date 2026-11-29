@@ -98,8 +98,13 @@ const datiFoto = (piano, d) => {
       `Periodo non valido: scegli tra ${periodi.join(", ")}.`,
     );
   const foto = fotoCaricate(d.sid, "foto");
-  if (!foto.length) throw new ErroreDati("Carica almeno una foto .jpg.");
-  return { chiave: d.stagione, s, periodo: d.periodo, foto };
+  // Foto già presenti nella cartella del periodo da aggiungere alla galleria (senza copiarle).
+  const presenti = [...new Set(Array.isArray(d.presenti) ? d.presenti.map(String) : [])];
+  if (!foto.length && !presenti.length)
+    throw new ErroreDati(
+      "Carica almeno una foto .jpg o scegline una tra quelle già presenti.",
+    );
+  return { chiave: d.stagione, s, periodo: d.periodo, foto, presenti };
 };
 
 const datiPrimoGiro = (s, g) => {

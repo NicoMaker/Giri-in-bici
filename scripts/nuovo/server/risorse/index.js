@@ -15,6 +15,7 @@ const PACCHETTI = {
       "campi/date-e-selezioni.js",
       "campi/select-e-bandiere.js",
       "campi/editor-link-e-upload.js",
+      "campi/galleria-immagini.js",
       "moduli/moduli-stagione-e-mese.js",
       "moduli/moduli-stagione-e-mese-parte2.js",
       "moduli/moduli-giro-e-foto.js",

@@ -24,6 +24,35 @@ const rotteUtentiEColori = async (req, res, url) => {
       200,
       gestione.eliminaUtente(await leggiJsonRichiesta(req, 64 * 1024)),
     );
+  if (
+    req.method === "GET" &&
+    url.pathname === "/api/gestione/utenti/avatar-presenti"
+  )
+    return risposto(res, 200, { ok: true, immagini: gestione.avatarPresenti() });
+  if (
+    req.method === "POST" &&
+    url.pathname === "/api/gestione/utenti/avatar/elimina"
+  )
+    return risposto(
+      res,
+      200,
+      gestione.eliminaAvatarFile(await leggiJsonRichiesta(req, 64 * 1024)),
+    );
+  if (req.method === "GET" && url.pathname === "/api/gestione/foto")
+    return risposto(
+      res,
+      200,
+      gestione.fotoPeriodo({
+        stagione: url.searchParams.get("stagione"),
+        periodo: url.searchParams.get("periodo"),
+      }),
+    );
+  if (req.method === "POST" && url.pathname === "/api/gestione/foto/elimina")
+    return risposto(
+      res,
+      200,
+      gestione.eliminaFotoPeriodo(await leggiJsonRichiesta(req, 64 * 1024)),
+    );
   if (req.method === "GET" && url.pathname === "/api/gestione/stagioni")
     return risposto(res, 200, {
       ok: true,

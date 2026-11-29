@@ -5,7 +5,18 @@ const modificaBandieraPersonalizzata = (codice, nuovoNome, buffer) => {
   const vecchia = archivio.find((b) => b.codice === codice);
   if (!vecchia) throw new Error("Bandiera non trovata nel catalogo.");
   const { etichetta, base } = validaNomeBandiera(nuovoNome || vecchia.nome);
-  const nuovaImmagine = Buffer.isBuffer(buffer) && buffer.length > 0;
+  let nuovaImmagine = Buffer.isBuffer(buffer) && buffer.length > 0;
+  if (nuovaImmagine) {
+    // Stessa immagine di questa bandiera: è come non averla cambiata. Di un'altra bandiera: non la duplico.
+    const identica = trovaImmagineIdentica(CARTELLA_BANDIERE, buffer);
+    if (identica === vecchia.file) nuovaImmagine = false;
+    else if (identica) {
+      const altra = archivio.find((b) => b.file === identica);
+      throw new Error(
+        `Questa immagine è già presente${altra ? ` come "${altra.nome}"` : ""} in ${CARTELLA_BANDIERE}: non la duplico.`,
+      );
+    }
+  }
   if (etichetta === vecchia.nome && !nuovaImmagine)
     throw new Error(
       "Nessuna modifica: cambia il nome o scegli una nuova immagine.",

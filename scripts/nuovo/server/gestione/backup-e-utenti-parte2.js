@@ -89,14 +89,30 @@ const salvaAvatarUtente = (username, buffer) => {
     throw new Error(
       "Username non valido: scrivilo prima di caricare l'immagine.",
     );
-  const file = `Avatar${nome}.${estensioneAvatar(buffer)}`;
+  const estensione = estensioneAvatar(buffer);
+  // Se la stessa immagine è già nella cartella la riuso: niente copie.
+  const identica = trovaImmagineIdentica(CARTELLA_AVATAR, buffer);
+  if (identica)
+    return {
+      ok: true,
+      avatar: identica,
+      riusata: true,
+      messaggio: `Questa immagine è già presente (${identica}): la uso senza crearne una copia.`,
+    };
   const cartella = assoluto(CARTELLA_AVATAR);
   fs.mkdirSync(cartella, { recursive: true });
-  // Se l'utente aveva già un avatar con questo nome ma un'altra estensione, tolgo quello vecchio.
+  // Il nome è Avatar<username>.<ext>; se quel file lo usa un altro utente non lo sovrascrivo,
+  // altrimenti gli cambierei la foto: ne creo uno nuovo con un numero in fondo.
+  let file = `Avatar${nome}.${estensione}`;
+  for (let n = 2; fs.existsSync(path.join(cartella, file)) && utentiCheUsanoAvatar(file, nome).length; n++)
+    file = `Avatar${nome}-${n}.${estensione}`;
+  // Se l'utente aveva già un avatar con questo nome ma un'altra estensione, tolgo quello vecchio
+  // (solo se non lo usa nessun altro).
   for (const esistente of fs.readdirSync(cartella))
     if (
       esistente !== file &&
-      path.parse(esistente).name.toLowerCase() === `avatar${nome}`.toLowerCase()
+      path.parse(esistente).name.toLowerCase() === `avatar${nome}`.toLowerCase() &&
+      !utentiCheUsanoAvatar(esistente, nome).length
     )
       fs.rmSync(path.join(cartella, esistente), { force: true });
   fs.writeFileSync(path.join(cartella, file), buffer);

@@ -35,11 +35,19 @@ Il gestionale controlla le cartelle `Img` e `json`: se aggiungi o cambi un file 
 
 ### Bandiere con il server
 
-1. Apri la sezione **Bandiere** → **Nuova bandiera**, scrivi il nome (es. `Slovenia`) e scegli l'immagine PNG, JPG o WebP.
-2. Il server salva l'immagine in `Img/Icons/Bandiere/Slovenia.png` e la registra in [`json/Bandiere-personalizzate.json`](json/Bandiere-personalizzate.json).
+1. Apri la sezione **Bandiere** → **Nuova bandiera**, scrivi il nome (es. `Slovenia`) e scegli l'immagine PNG, JPG o WebP. Il campo **Codice** è facoltativo: se lo lasci vuoto il codice è il nome in maiuscolo (`SLOVENIA`), altrimenti scrivi per esempio il codice ISO (`SI`). Il codice si sceglie alla creazione e poi non cambia; sotto il nome vedi subito quale verrà usato nei giri (es. `{SLOVENIA}`).
+2. Il server salva l'immagine in `Img/Icons/Bandiere/Slovenia.png` e la registra, con il suo codice, in [`json/Bandiere-personalizzate.json`](json/Bandiere-personalizzate.json).
 3. Nei giri la bandiera si sceglie dal campo "bandiera" del luogo. Le pagine **Giri** e **About us** mostrano da sole l'elenco dei paesi con le loro bandiere: non serve toccare l'HTML.
 
 Se metti un'immagine direttamente in `Img/Icons/Bandiere/` il server la registra da solo all'avvio e mentre è acceso.
+
+### Immagini già presenti (avatar, bandiere, foto)
+
+In ogni punto dove si carica un'immagine puoi anche **scegliere tra quelle già nella cartella**, **modificarla** ed **eliminarla**, senza creare copie:
+
+- **Avatar** (Utenti → Nuovo/Modifica): sotto "Carica un'immagine" c'è la galleria di `Img/About_US`. Un clic assegna l'immagine all'utente (non si copia nulla); il cestino (due clic per confermare) elimina il file dalla cartella. Se la usa un altro utente il server si ferma e lo dice; se la usa solo l'utente che stai modificando gli toglie il riferimento. Se carichi un file identico a uno già presente viene riusato quello.
+- **Bandiere**: se carichi un'immagine identica a una già in `Img/Icons/Bandiere` non viene creato nulla e ti viene indicata la bandiera che esiste già (vale anche in modifica, dove non si può duplicare l'immagine di un'altra bandiera). L'eliminazione resta protetta per le bandiere usate nei giri.
+- **Foto dei periodi** (Inserimento → Aggiungi foto): sotto l'area di caricamento compaiono le foto già nella cartella del periodo, con l'etichetta _In galleria_ / _Non in galleria_. Quelle non in galleria si scelgono con un clic e vengono aggiunte senza copiarle; un file caricato identico a uno già presente non viene ricopiato; il cestino toglie la foto dalla galleria e cancella il file.
 
 ### Stagioni
 
@@ -133,13 +141,16 @@ Le bandiere si inseriscono a mano così:
 
    ```json
    {
-     "codice": "CUSTOM_Slovenia",
+     "codice": "SLOVENIA",
      "nome": "Slovenia",
+     "sigla": "SI",
      "file": "Slovenia.png"
    }
    ```
 
-   - `codice`: `CUSTOM_` + nome del file in maiuscolo (solo lettere, numeri e `_`).
+   - `codice`: il nome in maiuscolo (`SLOVENIA`) oppure un codice scelto da te, per esempio ISO (`SI`, `SVN`). Solo lettere maiuscole, numeri e `_`, da 2 a 16 caratteri, iniziando con una lettera. Non serve nessun prefisso.
+   - `sigla` (facoltativa): un secondo nome per la bandiera, per esempio `"sigla": "SI"` per la Slovenia o `"AT"` per l'Austria.
+   - Nel luogo di un giro la bandiera si scrive tra graffe col **nome, il codice o la sigla**, senza badare a maiuscole: `{Slovenia}`, `{slovenia}`, `{SLOVENIA}` e `{SI}` sono la stessa cosa (così come `{Austria}` e `{AT}`). Il server le salva sempre come immagine e le mostra con il codice vero (`{SLOVENIA}`).
    - `nome`: come si legge nelle pagine.
    - `file`: nome esatto del file nella cartella (maiuscole comprese).
 

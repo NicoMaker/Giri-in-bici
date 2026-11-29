@@ -18,6 +18,8 @@ const selUtenti = creaSelezione({
 // Immagine scelta o trascinata nel modulo, non ancora caricata sul server (già ritagliata in quadrato).
 let avatarScelto = null;
 let avatarAnteprimaUrl = "";
+// Galleria delle immagini già presenti in Img/About_US (creata in utenti-parte2.js).
+let galleriaAvatar = null;
 const liberaAnteprima = () => {
   if (avatarAnteprimaUrl) URL.revokeObjectURL(avatarAnteprimaUrl);
   avatarAnteprimaUrl = "";
@@ -37,6 +39,7 @@ const azzeraUtente = () => {
     $(`#u-${i}`).value = "";
   $("#u-visibile").value = "1";
   aggiornaAnteprimaAvatar();
+  caricaAvatarPresenti();
 };
 const nomeUtente = (u) => u.name || u.username;
 // Avatar vero se il file esiste in Img/About_US, altrimenti un'icona (con il motivo nel suggerimento).
@@ -67,6 +70,8 @@ const avatarUtenteNodo = (u, grande = false) => {
 function aggiornaAnteprimaAvatar() {
   const box = $("#u-avatar-anteprima");
   if (!box) return;
+  if (galleriaAvatar)
+    galleriaAvatar.seleziona(avatarScelto ? "" : $("#u-avatar").value.trim());
   if (avatarScelto) {
     box.replaceChildren(
       el("img", {

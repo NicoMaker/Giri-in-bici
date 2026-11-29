@@ -37,8 +37,11 @@ const percorsoBandiera = () => {
     estensione =
       tipo === "image/jpeg" ? "jpg" : tipo === "image/webp" ? "webp" : "png";
   }
+  const iso = $("#b-iso").value.trim().toUpperCase();
+  const codiceFinale =
+    codice || iso || cartella.toUpperCase().replace(/^(?=\d)/, "B_");
   $("#b-percorso").textContent = cartella
-    ? `Verrà salvata in Img/Icons/Bandiere/${cartella}.${estensione}`
+    ? `Verrà salvata in Img/Icons/Bandiere/${cartella}.${estensione} · nei giri: {${codiceFinale}}`
     : "Il file prende il nome che scrivi qui.";
 };
 const scegliFileBandiera = (file) => {
@@ -68,6 +71,8 @@ const scegliFileBandiera = (file) => {
 const azzeraBandiera = () => {
   $("#b-codice").value = "";
   $("#b-nome").value = "";
+  $("#b-iso").value = "";
+  $("#b-iso-campo").hidden = false;
   $("#b-file").value = "";
   $("#b-anteprima").hidden = true;
   $("#b-anteprima").removeAttribute("src");
@@ -81,6 +86,7 @@ const modificaBandiera = (p) => {
   azzeraBandiera();
   $("#b-codice").value = p.codice;
   $("#b-nome").value = p.nome;
+  $("#b-iso-campo").hidden = true; // il codice si sceglie solo alla creazione
   $("#b-anteprima").src = p.src;
   $("#b-anteprima").hidden = false;
   $("#b-drop-testo").textContent =

@@ -15,9 +15,20 @@ const sincronizzaBandiere = () => {
     }
   }
   const catalogo = bandiereValide(grezzo);
+  let migrato = false;
+  // Vecchio formato: CUSTOM_SLOVENIA → SLOVENIA (se il nuovo codice è libero).
+  for (const b of catalogo) {
+    if (!b.codice.startsWith("CUSTOM_")) continue;
+    const nuovo = b.codice.slice(7);
+    if (RE_CODICE_BANDIERA.test(nuovo) && !catalogo.some((x) => x.codice === nuovo))
+    {
+      b.codice = nuovo;
+      migrato = true;
+    }
+  }
   const usati = new Set(catalogo.map((b) => b.file.toLowerCase()));
   const codici = new Set(catalogo.map((b) => b.codice));
-  let cambiato = catalogo.length !== grezzo.length;
+  let cambiato = catalogo.length !== grezzo.length || migrato;
   const cartella = cartellaBandiere();
   const files = fs.existsSync(cartella)
     ? fs
@@ -29,7 +40,7 @@ const sincronizzaBandiere = () => {
   for (const file of files) {
     if (usati.has(file.toLowerCase())) continue;
     const base = path.parse(file).name;
-    let codice = `CUSTOM_${base.toUpperCase().replace(/-/g, "_")}`;
+    let codice = codiceDaNome(base);
     for (let n = 2; codici.has(codice); n++) codice = `${codice}_${n}`;
     codici.add(codice);
     catalogo.push({ codice, nome: base.replace(/[_-]+/g, " ").trim(), file });
@@ -90,3 +101,28 @@ const unesc = (s) =>
     .trim();
 
 const validaLink = (url) => /^https?:\/\/[^\s"<>]+$/i.test(url);
+
+// Un segnaposto scritto a mano ({slovenia}, {Slovenia}, {San Marino}, {AT}) → la bandiera del catalogo.
+// Si riconosce dal codice, dal nome, dal nome del file o dalla sigla (es. "sigla": "AT"), senza badare
+// a maiuscole, accenti e spazi. Prima vince sempre il codice esatto.
+const chiaveBandiera = (testo) =>
+  String(testo || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toUpperCase()
+    .replace(/[^A-Z0-9]+/g, "_")
+    .replace(/^_+|_+$/g, "");
+const bandieraDaSegnaposto = (testo) => {
+  const k = chiaveBandiera(testo);
+  if (!k) return undefined;
+  const catalogo = leggiBandierePersonalizzate();
+  return (
+    catalogo.find((b) => b.codice === k) ||
+    catalogo.find(
+      (b) =>
+        chiaveBandiera(b.nome) === k ||
+        chiaveBandiera(path.parse(b.file).name) === k ||
+        (b.sigla && chiaveBandiera(b.sigla) === k),
+    )
+  );
+};

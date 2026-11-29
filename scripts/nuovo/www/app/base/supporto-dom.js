@@ -63,7 +63,7 @@ const zonaFile = ({ multiplo, titolo, sotto }) => {
       },
       ondragleave: () => zona.classList.remove("sopra"),
       ondrop: (e) => {
-        e.preventEventDefault();
+        e.preventDefault();
         zona.classList.remove("sopra");
         imposta(e.dataTransfer.files);
       },

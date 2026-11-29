@@ -1,7 +1,7 @@
 function nomeFile(nome) {
   return nome.replace(/\s+/g, "_");
 }
-const RE_TOKEN = /\{([A-Z][A-Z0-9_]{1,63})\}/g;
+const RE_TOKEN = /\{([A-Za-z][A-Za-z0-9_ \-]{1,63})\}/g;
 const codiciNelLuogo = (luogo) => [
   ...new Set([...String(luogo).matchAll(RE_TOKEN)].map((m) => m[1])),
 ];
@@ -34,7 +34,13 @@ const verificaBandiere = (luogo) => {
 
 // Controlla e pulisce i dati arrivati dal browser.
 const normalizzaLuogo = ({ luogo, link, links }, prefisso = "") => {
-  const nome = String(luogo || "").trim();
+  // Porto i segnaposto scritti a mano ({slovenia}, {AT}…) al codice vero della bandiera: {SLOVENIA}, {AUSTRIA}.
+  const nome = String(luogo || "")
+    .trim()
+    .replace(RE_TOKEN, (m, t) => {
+      const b = bandieraDaSegnaposto(t);
+      return b ? `{${b.codice}}` : m;
+    });
   if (!nome) throw new Error(`${prefisso}Il luogo è obbligatorio.`);
   if (/[<>]/.test(nome))
     throw new Error(`${prefisso}Il luogo non può contenere i simboli < e >.`);
@@ -44,11 +50,11 @@ const normalizzaLuogo = ({ luogo, link, links }, prefisso = "") => {
   const ignoto = codiciNelLuogo(nome).find((c) => !codiciValidi.has(c));
   if (ignoto)
     throw new Error(
-      `${prefisso}Bandiera sconosciuta {${ignoto}}: creala nella sezione Bandiere.`,
+      `${prefisso}Bandiera sconosciuta {${ignoto}}: scrivi il nome, il codice o la sigla di una bandiera esistente, oppure creala nella sezione Bandiere.`,
     );
   if (/\{|\}/.test(nome.replace(RE_TOKEN, "")))
     throw new Error(
-      `${prefisso}Le graffe servono solo per le bandiere, come {CUSTOM_SLOVENIA}.`,
+      `${prefisso}Le graffe servono solo per le bandiere, come {SLOVENIA} o {SI}.`,
     );
   const grezzi = Array.isArray(links)
     ? links

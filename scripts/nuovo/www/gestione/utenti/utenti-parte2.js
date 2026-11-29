@@ -78,6 +78,7 @@ const disegnaUtenti = () => {
                     $("#u-komoot").value = u.komootUrl || "";
                     $("#u-visibile").value = u.visibleInTeam ? "1" : "0";
                     aggiornaAnteprimaAvatar();
+                    caricaAvatarPresenti();
                     apriDlg("dlg-utente", "Modifica utente", "t-utente");
                   },
                 },
@@ -122,6 +123,50 @@ const disegnaUtenti = () => {
   );
 };
 $("#u-avatar").addEventListener("input", aggiornaAnteprimaAvatar);
+
+// ---------- scegliere tra le immagini già presenti (senza crearne copie) ----------
+galleriaAvatar = galleriaImmagini({
+  vuoto: "Nessuna immagine in Img/About_US: caricane una qui sopra.",
+  onCambio: ([file]) => {
+    // Scegliere (o togliere la scelta) cambia solo il nome file: non si carica e non si copia nulla.
+    azzeraAvatarScelto();
+    $("#u-avatar").value = file || "";
+    aggiornaAnteprimaAvatar();
+  },
+  onElimina: async (voce) => {
+    const esito = await api("/api/gestione/utenti/avatar/elimina", {
+      file: voce.file,
+      tranne: $("#u-originale").value,
+    });
+    if (!esito.ok) return avvisa(esito.errore, true);
+    if ($("#u-avatar").value.trim() === voce.file) {
+      $("#u-avatar").value = "";
+      aggiornaAnteprimaAvatar();
+    }
+    avvisa(esito.messaggio);
+    await caricaAvatarPresenti();
+    await dopoModifica();
+  },
+});
+$("#u-presenti").replaceChildren(galleriaAvatar.el);
+async function caricaAvatarPresenti() {
+  const r = await api("/api/gestione/utenti/avatar-presenti");
+  if (!r.ok) return;
+  galleriaAvatar.imposta(
+    r.immagini.map((i) => ({
+      file: i.file,
+      src: i.src,
+      etichetta: i.usatoDa.length
+        ? i.usatoDa.map((u) => "@" + u).join(", ")
+        : "Non usata",
+      avviso: !i.usatoDa.length,
+      titolo: i.usatoDa.length
+        ? `${i.file} · usata da ${i.usatoDa.join(", ")}`
+        : `${i.file} · non usata da nessuno`,
+    })),
+    [$("#u-avatar").value.trim()],
+  );
+}
 
 // ---------- caricamento immagine profilo ----------
 const TIPI_AVATAR = ["image/png", "image/jpeg", "image/webp"];
@@ -192,6 +237,8 @@ const caricaAvatarScelto = async () => {
     }
     $("#u-avatar").value = esito.avatar;
     azzeraAvatarScelto();
+    if (esito.riusata) avvisa(esito.messaggio);
+    caricaAvatarPresenti();
     return true;
   } catch {
     avvisa(

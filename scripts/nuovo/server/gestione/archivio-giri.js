@@ -14,6 +14,8 @@ const { validaColore } = require("../../base/utilita");
 const {
   verificaBandiere,
   nomeCartella,
+  codiceDaNome,
+  bandieraDaSegnaposto,
   CARTELLA_BANDIERE,
   normalizzaLuogo,
   costruisciPlace,
