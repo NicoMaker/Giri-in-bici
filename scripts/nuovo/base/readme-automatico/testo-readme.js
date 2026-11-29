@@ -1,4 +1,3 @@
-
 // I numeri del momento, pronti da scrivere nel readme. `oggi` si può passare per le prove.
 const raccogliDati = (oggi = new Date()) => {
   const periodi = elencaPeriodi();

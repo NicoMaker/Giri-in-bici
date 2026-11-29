@@ -1,4 +1,3 @@
-
 // Allinea il catalogo alla cartella delle immagini:
 //  - ripulisce le voci non valide (es. un `{}` rimasto nel JSON),
 //  - aggiunge le immagini trovate in cartella che non sono ancora registrate.

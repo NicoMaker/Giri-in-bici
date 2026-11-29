@@ -10,10 +10,19 @@ const cache = new Map();
 const SORGENTI = {
   "base/readme-automatico": ["raccolta-dati.js", "testo-readme.js"],
   "server/monitor": ["stato-e-scansione.js", "avvisi-e-controllo.js"],
-  "azioni/stagione": ["crea-stagione.js", "crea-stagione-parte2.js", "copia-foto.js"],
-  "base/impostazioni": ["opzioni-avvio.js", "opzioni-avvio-parte2.js", "palette-colori.js"],
+  "azioni/stagione": [
+    "crea-stagione.js",
+    "crea-stagione-parte2.js",
+    "copia-foto.js",
+  ],
+  "base/impostazioni": [
+    "opzioni-avvio.js",
+    "opzioni-avvio-parte2.js",
+    "palette-colori.js",
+  ],
   "base/luogo": [
-    "paesi-e-codici.js", "paesi-e-codici-parte2.js",
+    "paesi-e-codici.js",
+    "paesi-e-codici-parte2.js",
     "formattazione-luogo.js",
     "esportazioni.js",
   ],
@@ -31,9 +40,13 @@ const SORGENTI = {
   "server/gestione": [
     "archivio-giri.js",
     "transazioni.js",
-    "periodi-e-colori.js", "periodi-e-colori-parte2.js",
-    "backup-e-utenti.js", "backup-e-utenti-parte2.js",
-    "bandiere-personalizzate.js", "bandiere-personalizzate-parte2.js", "bandiere-personalizzate-parte3.js",
+    "periodi-e-colori.js",
+    "periodi-e-colori-parte2.js",
+    "backup-e-utenti.js",
+    "backup-e-utenti-parte2.js",
+    "bandiere-personalizzate.js",
+    "bandiere-personalizzate-parte2.js",
+    "bandiere-personalizzate-parte3.js",
   ],
   "server/avvio": [
     "configurazione.js",
@@ -56,7 +69,9 @@ const caricaModulo = (nome) => {
   const cartella = path.join(RADICE, nome);
   // Il file "facciata" è <nome>.js accanto alla cartella oppure <nome>/index.js dentro di essa.
   const accanto = path.join(RADICE, `${nome}.js`);
-  const file = fs.existsSync(accanto) ? accanto : path.join(cartella, "index.js");
+  const file = fs.existsSync(accanto)
+    ? accanto
+    : path.join(cartella, "index.js");
   const sorgenti = elenco.map((nomeFile) => path.join(cartella, nomeFile));
   const mancante = sorgenti.find((sorgente) => !fs.existsSync(sorgente));
   if (mancante) throw new Error(`Sorgente mancante: ${mancante}.`);

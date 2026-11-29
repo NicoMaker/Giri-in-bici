@@ -13,19 +13,13 @@ const rotteGiriStagioniECaricamenti = async (req, res, url) => {
       200,
       gestione.eliminaGiro(await leggiJsonRichiesta(req, 64 * 1024)),
     );
-  if (
-    req.method === "POST" &&
-    url.pathname === "/api/gestione/stagioni/colore"
-  )
+  if (req.method === "POST" && url.pathname === "/api/gestione/stagioni/colore")
     return risposto(
       res,
       200,
       gestione.salvaColore(await leggiJsonRichiesta(req, 64 * 1024)),
     );
-  if (
-    req.method === "POST" &&
-    url.pathname === "/api/gestione/stagioni/salva"
-  )
+  if (req.method === "POST" && url.pathname === "/api/gestione/stagioni/salva")
     return risposto(
       res,
       200,

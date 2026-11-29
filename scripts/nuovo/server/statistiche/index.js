@@ -3,7 +3,11 @@
 // Lettura e aggiornamento palette usate nelle pagine statistiche.
 const fs = require("fs");
 const path = require("path");
-const { RADICE, MESI, PERCORSO_STORICO_JSON } = require("../../base/impostazioni");
+const {
+  RADICE,
+  MESI,
+  PERCORSO_STORICO_JSON,
+} = require("../../base/impostazioni");
 const { validaColore } = require("../../base/utilita");
 const CONFIG_MESI = "json/Statistiche/History/config-mesi.json";
 const assoluto = (rel) => path.join(RADICE, rel);

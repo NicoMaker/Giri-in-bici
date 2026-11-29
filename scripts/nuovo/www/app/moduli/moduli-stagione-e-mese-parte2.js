@@ -1,4 +1,3 @@
-
 moduli.mese = () => {
   const anno = menuATendina(
     stato.anni.map((a) => ({ valore: a, testo: a })),

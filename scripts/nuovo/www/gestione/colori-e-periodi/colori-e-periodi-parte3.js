@@ -1,4 +1,3 @@
-
 let datiCaricati = false; // le liste sono già state lette almeno una volta
 let ultimaModificaLocale = 0; // quando ho salvato io: serve a non mostrare l'avviso "aggiornato in automatico"
 const caricaTutto = async () => {

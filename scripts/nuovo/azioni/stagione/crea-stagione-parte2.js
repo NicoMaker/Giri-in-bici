@@ -1,4 +1,3 @@
-
 const applicaStagione = (piano, d) => {
   const s = STAGIONI[d.chiave];
   const modello = `${s.cartella}/${d.ultimo}.html`;

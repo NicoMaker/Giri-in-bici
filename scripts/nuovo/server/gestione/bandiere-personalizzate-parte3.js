@@ -1,4 +1,3 @@
-
 // Elimina una bandiera: toglie la voce dal catalogo e cancella l'immagine.
 // Se è ancora usata in qualche giro si ferma, così nessun giro resta con un'immagine rotta.
 const eliminaBandieraPersonalizzata = (codice) => {

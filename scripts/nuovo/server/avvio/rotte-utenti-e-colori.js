@@ -9,10 +9,7 @@ const rotteUtentiEColori = async (req, res, url) => {
       200,
       gestione.salvaUtente(await leggiJsonRichiesta(req, 64 * 1024)),
     );
-  if (
-    req.method === "POST" &&
-    url.pathname === "/api/gestione/utenti/elimina"
-  )
+  if (req.method === "POST" && url.pathname === "/api/gestione/utenti/elimina")
     return risposto(
       res,
       200,

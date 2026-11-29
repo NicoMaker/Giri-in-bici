@@ -1,4 +1,3 @@
-
 const elabora = () => {
   timer = null;
   const percorsi = inAttesa;
