@@ -20,6 +20,7 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
+input:not([type]),
 input[type="text"],
 input[type="number"],
 input[type="date"],
@@ -114,18 +115,81 @@ input[type="file"] {
   position: absolute;
   inset: 0;
 }
-.avatar-campo {
+.avatar-carica {
   display: flex;
   align-items: center;
-  gap: 12px;
-}
-.avatar-campo input {
-  flex: 1;
-  min-width: 0;
+  gap: 16px;
 }
 .avatar-anteprima {
   display: inline-grid;
   flex: none;
+}
+.avatar-drop {
+  position: relative;
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 4px;
+  place-items: center;
+  padding: 18px 14px;
+  border: 2px dashed var(--bordo);
+  border-radius: var(--r-m);
+  background: var(--carta-2);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    transform 0.2s var(--molla);
+}
+.avatar-drop:hover,
+.avatar-drop:focus-within,
+.avatar-drop.in-trascinamento {
+  border-color: var(--accento-2);
+  background: color-mix(in srgb, var(--accento-2) 8%, var(--carta-2));
+}
+.avatar-drop.in-trascinamento {
+  transform: scale(1.02);
+}
+.avatar-drop-titolo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  color: var(--testo);
+}
+.avatar-drop-aiuto {
+  color: var(--testo-2);
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+/* il campo file vero resta nel DOM (tastiera e screen reader) ma si usa l'intera zona */
+.avatar-drop input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.avatar-file {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin-top: 10px;
+}
+.avatar-file-nome {
+  flex: 1;
+  min-width: 0;
+}
+@media (max-width: 520px) {
+  .avatar-carica {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .avatar-anteprima {
+    justify-self: center;
+    margin-inline: auto;
+  }
 }
 .usati,
 .chips {

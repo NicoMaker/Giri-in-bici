@@ -92,6 +92,7 @@ const elencoPaesi = () => {
 module.exports = {
   elencoUtenti,
   salvaUtente,
+  salvaAvatarUtente,
   eliminaUtente,
   eliminaUtenti,
   elencoPaesi,

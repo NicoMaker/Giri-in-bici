@@ -121,8 +121,8 @@
 .utente-avatar {
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
+  width: 56px;
+  height: 56px;
   flex: none;
   border-radius: 50%;
 }
@@ -130,20 +130,49 @@
   display: block;
   object-fit: cover;
   background: var(--carta-2);
-  border: 1px solid var(--bordo);
+  /* anello a sfumatura: bordo carta + anello accento */
+  border: 2px solid var(--carta);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--accento) 55%, transparent),
+    var(--ombra-s);
+  transition: transform 0.25s var(--molla);
+}
+.utente-scheda:hover .utente-avatar--img {
+  transform: scale(1.06);
 }
 .utente-avatar--icona {
   background: var(--carta-2);
-  border: 1px solid var(--bordo);
+  border: 1px dashed var(--bordo);
   color: var(--testo-2);
 }
 .utente-avatar--icona .ico {
-  width: 55%;
-  height: 55%;
+  width: 50%;
+  height: 50%;
 }
 .utente-avatar--grande {
-  width: 64px;
-  height: 64px;
+  width: 88px;
+  height: 88px;
+}
+.utente-scheda {
+  transition:
+    transform 0.25s var(--molla),
+    box-shadow 0.25s var(--molla),
+    border-color 0.25s;
+}
+.utente-scheda:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ombra);
+  border-color: color-mix(in srgb, var(--accento) 35%, var(--bordo));
+}
+@media (prefers-reduced-motion: reduce) {
+  .utente-scheda,
+  .utente-avatar--img {
+    transition: none;
+  }
+  .utente-scheda:hover,
+  .utente-scheda:hover .utente-avatar--img {
+    transform: none;
+  }
 }
 
 .griglia-bandiere {

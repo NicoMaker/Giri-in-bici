@@ -98,3 +98,33 @@ const mostraSezione = (nome) => {
     apriCaso(h || "giro");
   }
 })();
+
+// Altezze reali di testata e barra titolo: la barra e i filtri fissi le usano per agganciarsi subito sotto.
+(() => {
+  const aggiorna = () => {
+    const testata = document.querySelector(".testata");
+    if (testata && testata.offsetHeight)
+      document.documentElement.style.setProperty(
+        "--altezza-testata",
+        `${testata.offsetHeight}px`,
+      );
+    const barra = document.querySelector(
+      ".sezione-pagina:not([hidden]) > .barra-sezione",
+    );
+    document.documentElement.style.setProperty(
+      "--altezza-barra",
+      barra ? `${barra.offsetHeight + 8}px` : "0px",
+    );
+  };
+  if ("ResizeObserver" in window) {
+    const osservatore = new ResizeObserver(aggiorna);
+    const testata = document.querySelector(".testata");
+    if (testata) osservatore.observe(testata);
+    document
+      .querySelectorAll(".barra-sezione")
+      .forEach((b) => osservatore.observe(b));
+  }
+  window.addEventListener("resize", aggiorna);
+  window.addEventListener("hashchange", aggiorna);
+  aggiorna();
+})();

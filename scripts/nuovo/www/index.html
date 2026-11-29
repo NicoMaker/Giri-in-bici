@@ -333,7 +333,6 @@
       </dialog>
       <section class="scheda">
         <h2 data-ico="search">Ricerca giri</h2>
-        <p class="sotto" id="conteggio" aria-live="polite"></p>
         <div class="legenda" aria-hidden="true">
           <span><i style="background: #22a559"></i>Primavera</span
           ><span><i style="background: #f59e0b"></i>Estate</span
@@ -344,8 +343,9 @@
           <div id="ms-anno"></div>
           <div id="ms-paese"></div>
         </div>
-        <div class="box-filtri">
-          <label class="ricerca"
+        <div class="filtri-fissi">
+          <div class="filtri-fissi-riga">
+            <label class="ricerca"
             ><span
               class="ricerca-ico"
               data-ico="search"
@@ -358,6 +358,12 @@
               autocomplete="off"
               aria-label="Cerca giri"
           /></label>
+            <p class="sotto conteggio-fisso" id="conteggio" aria-live="polite"></p>
+          </div>
+          <div id="g-barra-box"></div>
+        </div>
+        <div class="box-filtri">
+
           <div class="ordina" id="ordina" role="group" aria-label="Ordina giri">
             <button
               class="btn"
@@ -458,7 +464,6 @@
             </button>
           </div>
         </div>
-        <div id="g-barra-box"></div>
         <div id="lista" class="lista-giri"></div>
       </section>
     </section>
@@ -519,12 +524,40 @@
               ><span class="etichetta">Descrizione</span
               ><input id="u-description" maxlength="200"
             /></label>
-            <label class="campo"
-              ><span class="etichetta">Avatar (nome file in Img/About_US)</span
-              ><span class="avatar-campo"
-                ><span id="u-avatar-anteprima" class="avatar-anteprima"></span
-                ><input id="u-avatar" placeholder="AvatarNM.jpg" /></span
-            ></label>
+            <div class="campo pieno">
+              <span class="etichetta">Immagine profilo</span>
+              <div class="avatar-carica">
+                <span id="u-avatar-anteprima" class="avatar-anteprima"></span>
+                <label class="avatar-drop" id="u-drop">
+                  <span class="avatar-drop-titolo" data-ico="upload"
+                    >Carica un'immagine</span
+                  >
+                  <span class="avatar-drop-aiuto" id="u-drop-testo"
+                    >Trascinala qui o scegli un file · PNG, JPG o WebP, max 5
+                    MB</span
+                  >
+                  <input
+                    id="u-file"
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                  />
+                </label>
+              </div>
+              <div class="avatar-file">
+                <label class="campo avatar-file-nome"
+                  ><span class="etichetta">Nome file in Img/About_US</span
+                  ><input id="u-avatar" placeholder="AvatarNM.jpg"
+                /></label>
+                <button
+                  class="btn"
+                  id="u-rimuovi-avatar"
+                  type="button"
+                  data-ico="close"
+                >
+                  Rimuovi
+                </button>
+              </div>
+            </div>
             <label class="campo"
               ><span class="etichetta">Profilo Komoot</span
               ><input
@@ -557,15 +590,21 @@
       </dialog>
       <section class="scheda">
         <h2 data-ico="users">Elenco utenti</h2>
-        <div class="filtri" style="grid-template-columns: 1fr">
-          <label class="campo"
-            ><span class="etichetta"
-              >Cerca per nome, username o descrizione</span
-            ><input id="u-filtro" type="search" autocomplete="off"
-          /></label>
+        <div class="filtri-fissi">
+          <div class="filtri-fissi-riga">
+            <label class="ricerca"
+              ><span class="ricerca-ico" data-ico="search" aria-hidden="true"></span
+              ><input
+                id="u-filtro"
+                type="search"
+                placeholder="Cerca per nome, username o descrizione"
+                aria-label="Cerca per nome, username o descrizione"
+                autocomplete="off"
+            /></label>
+            <p class="sotto conteggio-fisso" id="u-conteggio"></p>
+          </div>
+          <div id="u-barra-box"></div>
         </div>
-        <p class="sotto" id="u-conteggio"></p>
-        <div id="u-barra-box"></div>
         <div id="u-lista" class="lista-giri"></div>
       </section>
     </section>
@@ -672,14 +711,21 @@
       </dialog>
       <section class="scheda">
         <h2 data-ico="flag">Bandiere create</h2>
-        <div class="filtri" style="grid-template-columns: 1fr">
-          <label class="campo"
-            ><span class="etichetta">Cerca per nome</span
-            ><input id="b-filtro" type="search" autocomplete="off"
-          /></label>
+        <div class="filtri-fissi">
+          <div class="filtri-fissi-riga">
+            <label class="ricerca"
+              ><span class="ricerca-ico" data-ico="search" aria-hidden="true"></span
+              ><input
+                id="b-filtro"
+                type="search"
+                placeholder="Cerca per nome"
+                aria-label="Cerca per nome"
+                autocomplete="off"
+            /></label>
+            <p class="sotto conteggio-fisso" id="b-conteggio"></p>
+          </div>
+          <div id="b-barra-box"></div>
         </div>
-        <p class="sotto" id="b-conteggio"></p>
-        <div id="b-barra-box"></div>
         <div id="b-lista" class="griglia-bandiere"></div>
       </section>
     </section>
@@ -768,15 +814,20 @@
           Eliminare un periodo rimuove pagina, JSON, foto e giri; le statistiche
           si aggiornano. L'ultimo periodo di una stagione è protetto.
         </p>
-        <label class="campo"
-          ><span class="etichetta">Cerca periodo</span
-          ><input
-            id="p-filtro"
-            type="search"
-            placeholder="es. Estate, 2023"
-            autocomplete="off"
-        /></label>
-        <div id="p-barra-box"></div>
+        <div class="filtri-fissi">
+          <div class="filtri-fissi-riga">
+            <label class="ricerca"
+              ><span class="ricerca-ico" data-ico="search" aria-hidden="true"></span
+              ><input
+                id="p-filtro"
+                type="search"
+                placeholder="Cerca periodo (es. Estate, 2023)"
+                aria-label="Cerca periodo"
+                autocomplete="off"
+            /></label>
+          </div>
+          <div id="p-barra-box"></div>
+        </div>
         <div id="lista-periodi"></div>
       </section>
     </section>

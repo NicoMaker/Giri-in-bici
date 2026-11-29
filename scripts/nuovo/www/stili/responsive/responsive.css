@@ -249,3 +249,69 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- barre fisse su telefono: compatte, per lasciare spazio alla lista ---------- */
+@media (max-width: 820px) {
+  :root {
+    --altezza-testata: 58px;
+  }
+  .barra-sezione {
+    top: calc(var(--altezza-testata) + 6px);
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+  }
+  .barra-sezione h2 {
+    font-size: 1.05rem;
+    line-height: 1.15;
+  }
+  .barra-sezione h2 .ico {
+    display: none;
+  }
+  .barra-sezione .sotto {
+    display: none;
+  }
+  .barra-sezione h2 {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+  .barra-sezione .btn .ico {
+    display: none;
+  }
+  .barra-sezione .azioni-barra {
+    flex-wrap: nowrap;
+    gap: 6px;
+    margin-left: auto;
+  }
+  .barra-sezione .azioni-barra,
+  .barra-sezione .azioni-barra .btn,
+  .barra-sezione > .btn {
+    width: auto;
+  }
+  .barra-sezione > .btn,
+  .barra-sezione .azioni-barra .btn {
+    min-height: 38px;
+    padding: 6px 11px;
+    font-size: 0.88rem;
+    white-space: nowrap;
+  }
+  .filtri-fissi {
+    top: calc(var(--altezza-testata) + var(--altezza-barra, 0px) + 6px);
+  }
+  .conteggio-fisso {
+    flex-basis: 100%;
+    white-space: normal;
+  }
+  .filtri-fissi .barra-selezione {
+    flex-wrap: nowrap;
+    padding: 6px 10px;
+  }
+  /* senza selezione basta la casella "tutti" e il pulsante: il testo d'aiuto compare solo quando serve */
+  .filtri-fissi .barra-selezione:not(.attiva) > span {
+    display: none;
+  }
+  .filtri-fissi .barra-selezione .btn {
+    margin-left: auto;
+  }
+}

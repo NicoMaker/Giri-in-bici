@@ -69,6 +69,7 @@ const disegnaUtenti = () => {
                   class: "btn",
                   type: "button",
                   onclick: () => {
+                    azzeraAvatarScelto();
                     $("#u-originale").value = u.username;
                     $("#u-username").value = u.username;
                     $("#u-name").value = u.name || "";
@@ -121,3 +122,101 @@ const disegnaUtenti = () => {
   );
 };
 $("#u-avatar").addEventListener("input", aggiornaAnteprimaAvatar);
+
+// ---------- caricamento immagine profilo ----------
+const TIPI_AVATAR = ["image/png", "image/jpeg", "image/webp"];
+const LATO_AVATAR = 512;
+const MAX_AVATAR = 5 * 1024 * 1024;
+// Ritaglia al centro in un quadrato di LATO_AVATAR px: l'avatar si vede piccolo e tondo,
+// quindi una foto da telefono da 6 MB non serve (e non appesantisce il repository).
+const ritagliaAvatar = async (file) => {
+  try {
+    const bitmap = await createImageBitmap(file);
+    const lato = Math.min(bitmap.width, bitmap.height);
+    const arrivo = Math.min(lato, LATO_AVATAR);
+    const tela = document.createElement("canvas");
+    tela.width = tela.height = arrivo;
+    tela
+      .getContext("2d")
+      .drawImage(
+        bitmap,
+        (bitmap.width - lato) / 2,
+        (bitmap.height - lato) / 2,
+        lato,
+        lato,
+        0,
+        0,
+        arrivo,
+        arrivo,
+      );
+    bitmap.close?.();
+    const tipo = file.type === "image/png" ? "image/png" : "image/jpeg";
+    const blob = await new Promise((ok) => tela.toBlob(ok, tipo, 0.9));
+    return blob && blob.size < file.size ? blob : file;
+  } catch {
+    return file; // se il browser non sa ritagliarla, carico l'originale
+  }
+};
+const scegliAvatar = async (file) => {
+  if (!file) return;
+  if (!TIPI_AVATAR.includes(file.type))
+    return avvisa("Usa un'immagine PNG, JPG o WebP.", true);
+  if (file.size > MAX_AVATAR)
+    return avvisa("L'immagine è troppo grande: il limite è 5 MB.", true);
+  liberaAnteprima();
+  avatarScelto = await ritagliaAvatar(file);
+  avatarAnteprimaUrl = URL.createObjectURL(avatarScelto);
+  $("#u-drop-testo").textContent = `${file.name} · pronta da salvare`;
+  aggiornaAnteprimaAvatar();
+};
+// Carica l'immagine scelta (se c'è) e scrive il nome del file nel campo Avatar. Restituisce false se fallisce.
+const caricaAvatarScelto = async () => {
+  if (!avatarScelto) return true;
+  const username = $("#u-username").value.trim();
+  if (!username) {
+    avvisa("Scrivi prima lo username: serve a dare il nome al file.", true);
+    return false;
+  }
+  try {
+    const url = new URL("/api/gestione/utenti/avatar", window.location.href);
+    url.searchParams.set("username", username);
+    const risposta = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": avatarScelto.type || "application/octet-stream" },
+      body: avatarScelto,
+    });
+    const esito = await risposta.json().catch(() => ({}));
+    if (!risposta.ok || !esito.ok) {
+      avvisa(esito.errore || "Caricamento dell'immagine non riuscito.", true);
+      return false;
+    }
+    $("#u-avatar").value = esito.avatar;
+    azzeraAvatarScelto();
+    return true;
+  } catch {
+    avvisa(
+      "Il server non risponde. Controlla che `node scripts/server.js` sia acceso.",
+      true,
+    );
+    return false;
+  }
+};
+$("#u-file").addEventListener("change", (e) => scegliAvatar(e.target.files?.[0]));
+$("#u-drop").addEventListener("dragover", (e) => {
+  e.preventDefault();
+  $("#u-drop").classList.add("in-trascinamento");
+});
+$("#u-drop").addEventListener("dragleave", () =>
+  $("#u-drop").classList.remove("in-trascinamento"),
+);
+$("#u-drop").addEventListener("drop", (e) => {
+  e.preventDefault();
+  $("#u-drop").classList.remove("in-trascinamento");
+  scegliAvatar(e.dataTransfer?.files?.[0]);
+});
+$("#u-rimuovi-avatar").addEventListener("click", () => {
+  azzeraAvatarScelto();
+  $("#u-avatar").value = "";
+  aggiornaAnteprimaAvatar();
+});
+$("#dlg-utente").addEventListener("close", azzeraAvatarScelto);

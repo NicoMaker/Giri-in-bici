@@ -15,7 +15,23 @@ const selUtenti = creaSelezione({
   },
   ridisegna: () => disegnaUtenti(),
 });
+// Immagine scelta o trascinata nel modulo, non ancora caricata sul server (già ritagliata in quadrato).
+let avatarScelto = null;
+let avatarAnteprimaUrl = "";
+const liberaAnteprima = () => {
+  if (avatarAnteprimaUrl) URL.revokeObjectURL(avatarAnteprimaUrl);
+  avatarAnteprimaUrl = "";
+};
+const azzeraAvatarScelto = () => {
+  avatarScelto = null;
+  liberaAnteprima();
+  $("#u-file").value = "";
+  $("#u-drop-testo").textContent = TESTO_DROP_AVATAR;
+};
+const TESTO_DROP_AVATAR =
+  "Trascinala qui o scegli un file · PNG, JPG o WebP, max 5 MB";
 const azzeraUtente = () => {
+  azzeraAvatarScelto();
   $("#u-originale").value = "";
   for (const i of ["username", "name", "description", "avatar", "komoot"])
     $(`#u-${i}`).value = "";
@@ -51,6 +67,16 @@ const avatarUtenteNodo = (u, grande = false) => {
 function aggiornaAnteprimaAvatar() {
   const box = $("#u-avatar-anteprima");
   if (!box) return;
+  if (avatarScelto) {
+    box.replaceChildren(
+      el("img", {
+        class: "utente-avatar utente-avatar--img utente-avatar--grande",
+        src: avatarAnteprimaUrl,
+        alt: "Anteprima della nuova immagine",
+      }),
+    );
+    return;
+  }
   const file = $("#u-avatar").value.trim();
   const noto = utenti.find((u) => u.avatar === file && u.avatarSrc);
   box.replaceChildren(

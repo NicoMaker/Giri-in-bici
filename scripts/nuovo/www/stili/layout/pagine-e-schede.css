@@ -49,7 +49,15 @@
   margin-bottom: 20px;
 }
 .barra-sezione {
-  position: relative;
+  /* resta sempre visibile sotto la testata: dice in che sezione sei e tiene a portata i pulsanti principali */
+  position: sticky;
+  top: calc(var(--altezza-testata) + 8px);
+  z-index: 20;
+  padding-block: 12px;
+  /* riempie la fessura sopra la barra, così la lista non si vede passare tra testata e titolo */
+  box-shadow:
+    0 -8px 0 0 var(--sfondo),
+    var(--ombra);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -86,8 +94,53 @@
   vertical-align: middle;
 }
 .barra-sezione .sotto {
-  margin: 6px 0 0;
+  margin: 2px 0 0;
   max-width: 62ch;
+}
+.barra-sezione > div:first-child {
+  min-width: 0;
+}
+/* Filtri fissi: ricerca, conteggio e barra di selezione restano sotto la barra del titolo mentre scorri la lista. */
+.filtri-fissi {
+  position: sticky;
+  top: calc(var(--altezza-testata) + var(--altezza-barra, 0px) + 8px);
+  z-index: 15;
+  margin: 0 0 14px;
+  padding: 10px 0 2px;
+  background: var(--carta);
+  /* l'ombra piena chiude lo spazio sopra, così la lista non si vede passare nella fessura */
+  box-shadow: 0 -10px 0 0 var(--carta);
+}
+.filtri-fissi::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -10px;
+  height: 10px;
+  background: linear-gradient(var(--carta), transparent);
+  pointer-events: none;
+}
+.filtri-fissi-riga {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.filtri-fissi-riga .ricerca {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+.conteggio-fisso {
+  flex: 0 1 auto;
+  margin: 0 !important;
+  white-space: nowrap;
+}
+.filtri-fissi .barra-selezione {
+  position: static;
+  margin: 10px 0 0;
+  box-shadow: none;
+}
+.filtri-fissi:has(#g-barra-box:empty, #u-barra-box:empty, #b-barra-box:empty, #p-barra-box:empty) {
+  padding-bottom: 0;
 }
 .azioni-barra {
   display: flex;

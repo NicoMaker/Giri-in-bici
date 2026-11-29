@@ -33,6 +33,13 @@ $("#nuovo-utente").addEventListener("click", () => {
 $("#nuovo-colore").addEventListener("click", () => apriDlg("dlg-colore"));
 $("#form-utente").addEventListener("submit", async (e) => {
   e.preventDefault();
+  const bottone = e.submitter;
+  if (bottone) bottone.disabled = true;
+  try {
+    if (!(await caricaAvatarScelto())) return;
+  } finally {
+    if (bottone) bottone.disabled = false;
+  }
   await chiama(
     "/api/gestione/utenti/salva",
     {

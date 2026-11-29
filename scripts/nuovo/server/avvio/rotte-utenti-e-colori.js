@@ -9,6 +9,15 @@ const rotteUtentiEColori = async (req, res, url) => {
       200,
       gestione.salvaUtente(await leggiJsonRichiesta(req, 64 * 1024)),
     );
+  if (req.method === "POST" && url.pathname === "/api/gestione/utenti/avatar")
+    return risposto(
+      res,
+      201,
+      gestione.salvaAvatarUtente(
+        url.searchParams.get("username"),
+        await leggiCorpo(req, MAX_BANDIERA),
+      ),
+    );
   if (req.method === "POST" && url.pathname === "/api/gestione/utenti/elimina")
     return risposto(
       res,
