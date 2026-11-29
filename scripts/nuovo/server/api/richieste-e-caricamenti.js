@@ -13,9 +13,9 @@ const {
   PROVA,
   RADICE,
   STAGIONI,
-} = require("../base/impostazioni");
-const { Piano } = require("../base/piano");
-const { normalizzaLuogo, costruisciPlace } = require("../base/luogo");
+} = require("../../base/impostazioni");
+const { Piano } = require("../../base/piano");
+const { normalizzaLuogo, costruisciPlace } = require("../../base/luogo");
 const {
   leggiJson,
   normalizzaData,
@@ -23,16 +23,16 @@ const {
   periodoSuccessivo,
   validaColore,
   validaPeriodo,
-} = require("../base/utilita");
-const { applicaAnno } = require("../azioni/anno");
-const { applicaFoto } = require("../azioni/foto-stagione");
-const { applicaGiro } = require("../azioni/giro");
-const { applicaMese } = require("../azioni/mese");
-const { applicaStagione } = require("../azioni/stagione");
-const { leggiData } = require("../calcoli/giri-e-statistiche");
-const { elencaFoto } = require("../immagini/foto");
-const { leggiElenco } = require("../programma/elenco");
-const { casi } = require("../programma/casi.json");
+} = require("../../base/utilita");
+const { applicaAnno } = require("../../azioni/anno");
+const { applicaFoto } = require("../../azioni/foto-stagione");
+const { applicaGiro } = require("../../azioni/giro");
+const { applicaMese } = require("../../azioni/mese");
+const { applicaStagione } = require("../../azioni/stagione");
+const { leggiData } = require("../../calcoli/giri-e-statistiche");
+const { elencaFoto } = require("../../immagini/foto");
+const { leggiElenco } = require("../../programma/elenco");
+const { casi } = require("../../programma/casi.json");
 
 const CARTELLA_CARICAMENTI = path.join(os.tmpdir(), "giri-in-bici-upload");
 const MAX_FOTO = 60 * 1024 * 1024; // 60 MB per file

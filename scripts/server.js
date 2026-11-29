@@ -11,4 +11,4 @@
  */
 "use strict";
 
-require("./nuovo/server/server");
+require("./nuovo/server/avvio");

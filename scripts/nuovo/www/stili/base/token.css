@@ -1,0 +1,82 @@
+/* =====================================================================
+   Gestionale Giri in Bici — un solo foglio di stile
+   Struttura: 1 token · 2 base · 3 testata e navigazione · 4 pagine e schede
+   5 pulsanti · 6 campi · 7 liste (giri, utenti, bandiere, periodi) · 8 filtri
+   9 finestre · 10 palette · 11 avvisi · 12 inserimento guidato · 13 responsive
+   ===================================================================== */
+
+/* ---------- 1 · token ---------- */
+:root {
+  --accento: #0d9488;
+  --accento-2: #4f46e5;
+  --accento-testo: #fff;
+  --sfondo: #f5f7fb;
+  --carta: #fff;
+  --carta-2: #f0f3f9;
+  --testo: #111827;
+  --testo-2: #5b6478;
+  --bordo: #e2e6ef;
+  --ok: #138a4b;
+  --ok-sfondo: #e6f6ec;
+  --avviso: #9a5b00;
+  --avviso-sfondo: #fff4dc;
+  --errore: #b42318;
+  --errore-sfondo: #fdeceb;
+  --sfumatura: linear-gradient(135deg, var(--accento), var(--accento-2));
+  --ombra-s: 0 1px 2px rgba(17, 24, 39, 0.05);
+  --ombra:
+    0 1px 2px rgba(17, 24, 39, 0.04), 0 10px 28px -12px rgba(17, 24, 39, 0.18);
+  --ombra-l: 0 28px 70px -22px rgba(17, 24, 39, 0.4);
+  --anello: color-mix(in srgb, var(--accento-2) 45%, transparent);
+  --r-s: 10px;
+  --r-m: 14px;
+  --r-l: 20px;
+  --molla: cubic-bezier(0.22, 1, 0.36, 1);
+  --larghezza: 1240px;
+  --margine: clamp(14px, 4vw, 40px);
+  --altezza-testata: 68px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="light"]) {
+    --accento: #2dd4bf;
+    --accento-2: #818cf8;
+    --accento-testo: #04211d;
+    --sfondo: #0a0e19;
+    --carta: #121a2b;
+    --carta-2: #19223a;
+    --testo: #eef1f9;
+    --testo-2: #9aa5bf;
+    --bordo: #25304c;
+    --ok: #4ade80;
+    --ok-sfondo: #12301f;
+    --avviso: #fbbf24;
+    --avviso-sfondo: #33280d;
+    --errore: #f87171;
+    --errore-sfondo: #3a1716;
+    --ombra: 0 1px 2px rgba(0, 0, 0, 0.5), 0 12px 32px -14px rgba(0, 0, 0, 0.7);
+    --ombra-l: 0 30px 80px -20px rgba(0, 0, 0, 0.8);
+    color-scheme: dark;
+  }
+}
+:root[data-tema="dark"] {
+  --accento: #2dd4bf;
+  --accento-2: #818cf8;
+  --accento-testo: #04211d;
+  --sfondo: #0a0e19;
+  --carta: #121a2b;
+  --carta-2: #19223a;
+  --testo: #eef1f9;
+  --testo-2: #9aa5bf;
+  --bordo: #25304c;
+  --ok: #4ade80;
+  --ok-sfondo: #12301f;
+  --avviso: #fbbf24;
+  --avviso-sfondo: #33280d;
+  --errore: #f87171;
+  --errore-sfondo: #3a1716;
+  --ombra: 0 1px 2px rgba(0, 0, 0, 0.5), 0 12px 32px -14px rgba(0, 0, 0, 0.7);
+  --ombra-l: 0 30px 80px -20px rgba(0, 0, 0, 0.8);
+  color-scheme: dark;
+}
+

@@ -1,0 +1,101 @@
+/* ---------- 12 · inserimento guidato ---------- */
+.esito {
+  padding: clamp(16px, 3vw, 26px);
+  border: 1px solid var(--bordo);
+  border-radius: var(--r-l);
+  background: var(--carta);
+  box-shadow: var(--ombra);
+  animation: entra 0.25s ease;
+}
+.esito h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 1.1rem;
+}
+.esito.ok {
+  border-color: color-mix(in srgb, var(--ok) 45%, var(--bordo));
+}
+.esito.errore {
+  border-color: color-mix(in srgb, var(--errore) 45%, var(--bordo));
+  background: var(--errore-sfondo);
+  color: var(--errore);
+}
+.frase {
+  margin: 0 0 8px;
+  font-weight: 650;
+}
+.elenco-note {
+  margin: 0 0 14px;
+  padding-left: 18px;
+  color: var(--testo-2);
+}
+.file {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  padding: 5px 0;
+  font:
+    0.86rem ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
+  word-break: break-all;
+}
+.file b {
+  flex: none;
+  min-width: 78px;
+  font-family: inherit;
+}
+.file.crea b {
+  color: var(--ok);
+}
+.file.modifica b {
+  color: var(--avviso);
+}
+.promemoria {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: var(--r-s);
+  background: var(--carta-2);
+  font-size: 0.9rem;
+}
+.promemoria strong {
+  display: block;
+  margin-bottom: 4px;
+}
+.tabella-box {
+  margin-top: 16px;
+  overflow-x: auto;
+  border: 1px solid var(--bordo);
+  border-radius: var(--r-m);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+th,
+td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--bordo);
+  text-align: left;
+}
+th {
+  background: var(--carta-2);
+  color: var(--testo-2);
+  font-size: 0.76rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+tr:last-child td {
+  border-bottom: 0;
+}
+td.num,
+th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+

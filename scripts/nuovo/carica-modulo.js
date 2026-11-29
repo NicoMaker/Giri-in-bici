@@ -8,10 +8,12 @@ const { createRequire } = require("module");
 const RADICE = __dirname;
 const cache = new Map();
 const SORGENTI = {
-  "azioni/stagione": ["crea-stagione.js", "copia-foto.js"],
-  "base/impostazioni": ["opzioni-avvio.js", "palette-colori.js"],
+  "base/readme-automatico": ["raccolta-dati.js", "testo-readme.js"],
+  "server/monitor": ["stato-e-scansione.js", "avvisi-e-controllo.js"],
+  "azioni/stagione": ["crea-stagione.js", "crea-stagione-parte2.js", "copia-foto.js"],
+  "base/impostazioni": ["opzioni-avvio.js", "opzioni-avvio-parte2.js", "palette-colori.js"],
   "base/luogo": [
-    "paesi-e-codici.js",
+    "paesi-e-codici.js", "paesi-e-codici-parte2.js",
     "formattazione-luogo.js",
     "esportazioni.js",
   ],
@@ -29,11 +31,19 @@ const SORGENTI = {
   "server/gestione": [
     "archivio-giri.js",
     "transazioni.js",
-    "periodi-e-colori.js",
-    "backup-e-utenti.js",
-    "bandiere-personalizzate.js",
+    "periodi-e-colori.js", "periodi-e-colori-parte2.js",
+    "backup-e-utenti.js", "backup-e-utenti-parte2.js",
+    "bandiere-personalizzate.js", "bandiere-personalizzate-parte2.js", "bandiere-personalizzate-parte3.js",
   ],
-  "server/server": ["configurazione.js", "tipi-richiesta.js", "avvio.js"],
+  "server/avvio": [
+    "configurazione.js",
+    "rotte-lettura.js",
+    "rotte-bandiere-ed-eliminazioni.js",
+    "rotte-utenti-e-colori.js",
+    "rotte-giri-stagioni-e-caricamenti.js",
+    "tipi-richiesta.js",
+    "avvio.js",
+  ],
 };
 
 const caricaModulo = (nome) => {
@@ -43,8 +53,10 @@ const caricaModulo = (nome) => {
   const elenco = SORGENTI[nome];
   if (!elenco) throw new Error(`Modulo non riconosciuto: ${nome}.`);
 
-  const file = path.join(RADICE, `${nome}.js`);
   const cartella = path.join(RADICE, nome);
+  // Il file "facciata" è <nome>.js accanto alla cartella oppure <nome>/index.js dentro di essa.
+  const accanto = path.join(RADICE, `${nome}.js`);
+  const file = fs.existsSync(accanto) ? accanto : path.join(cartella, "index.js");
   const sorgenti = elenco.map((nomeFile) => path.join(cartella, nomeFile));
   const mancante = sorgenti.find((sorgente) => !fs.existsSync(sorgente));
   if (mancante) throw new Error(`Sorgente mancante: ${mancante}.`);

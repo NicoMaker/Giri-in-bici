@@ -1,0 +1,100 @@
+/* ---------- 9 · finestre ---------- */
+dialog {
+  width: min(720px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+  padding: clamp(18px, 3vw, 28px);
+  overflow: auto;
+  border: 1px solid var(--bordo);
+  border-radius: 24px;
+  background: var(--carta);
+  box-shadow: var(--ombra-l);
+  color: var(--testo);
+}
+dialog[open] {
+  animation: dialogo 0.28s var(--molla) both;
+}
+@keyframes dialogo {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+dialog::backdrop {
+  background: rgba(8, 12, 24, 0.55);
+  backdrop-filter: blur(5px);
+}
+#dlg-conferma {
+  width: min(460px, calc(100vw - 24px));
+}
+#conf-testo {
+  margin: 4px 0 18px;
+  line-height: 1.5;
+  color: var(--testo-2);
+}
+.dlg-testa {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.dlg-testa h2 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+.dlg-icona {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: var(--sfumatura);
+  color: var(--accento-testo);
+}
+.dlg-icona .ico {
+  width: 22px;
+  height: 22px;
+}
+.dlg-icona--allerta {
+  background: var(--errore-sfondo);
+  color: var(--errore);
+}
+.err-dlg {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-radius: var(--r-s);
+  background: var(--errore-sfondo);
+  color: var(--errore);
+  font-weight: 650;
+}
+.err-dlg:empty {
+  display: none;
+}
+.bandiera-custom {
+  margin-top: 12px;
+  overflow: hidden;
+  border: 1px solid var(--bordo);
+  border-radius: var(--r-m);
+  background: var(--carta-2);
+}
+.bandiera-custom summary {
+  padding: 13px 15px;
+  font-weight: 750;
+  cursor: pointer;
+}
+.bandiera-custom__contenuto {
+  display: grid;
+  gap: 12px;
+  padding: 0 14px 14px;
+}
+.bandiera-custom__nome {
+  display: grid;
+  gap: 6px;
+  font-weight: 700;
+}
+

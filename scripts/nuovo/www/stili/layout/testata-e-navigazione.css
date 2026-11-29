@@ -1,0 +1,197 @@
+/* ---------- 3 · testata e navigazione ---------- */
+.testata {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: var(--altezza-testata);
+  padding: 10px var(--margine);
+  border-bottom: 1px solid color-mix(in srgb, var(--bordo) 75%, transparent);
+}
+/* lo sfondo sfocato sta in un pseudo-elemento: così il filtro non intrappola la barra fissa in basso su telefono */
+.testata::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--carta) 76%, transparent);
+  backdrop-filter: blur(18px) saturate(1.6);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+}
+.marchio {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.logo {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 13px;
+  background: var(--sfumatura);
+  box-shadow: 0 8px 20px -8px
+    color-mix(in srgb, var(--accento-2) 70%, transparent);
+  transition: transform 0.3s var(--molla);
+}
+.logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.marchio:hover .logo {
+  transform: rotate(-8deg) scale(1.05);
+}
+.radice {
+  display: none;
+}
+.stato-server {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 8px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--carta-2);
+  color: var(--testo-2);
+  font-size: 0.7rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+.stato-server i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ok);
+  animation: pulsa 2.4s ease-out infinite;
+}
+.stato-server[data-stato="off"] {
+  color: var(--errore);
+  background: var(--errore-sfondo);
+}
+.stato-server[data-stato="off"] i {
+  background: var(--errore);
+  animation: none;
+}
+.stato-server[data-live="on"]::after {
+  content: "live";
+  padding: 0 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ok) 18%, transparent);
+  color: var(--ok);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+}
+.stato-server[data-live="off"]::after {
+  content: "riconnessione…";
+  color: var(--avviso);
+  font-size: 0.62rem;
+}
+@keyframes pulsa {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 55%, transparent);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 7px transparent;
+  }
+}
+
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--carta-2);
+  box-shadow: inset 0 0 0 1px var(--bordo);
+}
+.tabs .btn {
+  min-height: 38px;
+  padding: 7px 15px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--testo-2);
+  font-size: 0.9rem;
+}
+.tabs .btn:hover {
+  color: var(--testo);
+  background: color-mix(in srgb, var(--accento) 10%, transparent);
+  transform: none;
+  box-shadow: none;
+}
+.tabs .btn[aria-current="true"] {
+  background: var(--sfumatura);
+  color: var(--accento-testo);
+  box-shadow: 0 8px 18px -8px
+    color-mix(in srgb, var(--accento-2) 75%, transparent);
+}
+.tabs .ico-tab {
+  width: 19px;
+  height: 19px;
+  flex: none;
+}
+.strumenti {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.palette-bottone {
+  color: var(--testo-2);
+}
+.palette-bottone kbd {
+  padding: 1px 7px;
+  border: 1px solid var(--bordo);
+  border-bottom-width: 2px;
+  border-radius: 7px;
+  background: var(--carta-2);
+  font:
+    700 0.68rem ui-monospace,
+    Menlo,
+    monospace;
+}
+.tema-bottone {
+  min-width: 44px;
+  padding-inline: 10px;
+}
+.tema-bottone svg {
+  display: none;
+}
+:root[data-tema="dark"] .tema-bottone .ico-sole {
+  display: block;
+}
+:root[data-tema="light"] .tema-bottone .ico-luna {
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema]) .tema-bottone .ico-sole {
+    display: block;
+  }
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-tema]) .tema-bottone .ico-luna {
+    display: block;
+  }
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.badge-prova {
+  background: var(--avviso-sfondo);
+  color: var(--avviso);
+  border: 1px solid color-mix(in srgb, var(--avviso) 35%, transparent);
+}
+

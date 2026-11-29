@@ -1,0 +1,79 @@
+/* ---------- 10 · palette comandi ---------- */
+dialog.palette {
+  width: min(620px, calc(100vw - 24px));
+  margin: 12vh auto auto;
+  padding: 0;
+  overflow: hidden;
+}
+.palette input {
+  min-height: 58px;
+  padding: 0 22px 0 48px;
+  border: 0;
+  border-bottom: 1px solid var(--bordo);
+  border-radius: 0;
+  box-shadow: none;
+  font-size: 1.05rem;
+  background-position: 18px 50%;
+}
+.palette input:focus {
+  box-shadow: none;
+}
+.palette-lista {
+  max-height: min(52vh, 420px);
+  margin: 0;
+  padding: 8px;
+  overflow: auto;
+  list-style: none;
+}
+.palette-voce {
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--r-s);
+  cursor: pointer;
+}
+.palette-voce.attiva,
+.palette-voce:hover {
+  background: color-mix(in srgb, var(--accento-2) 12%, var(--carta));
+}
+.palette-icona {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--carta-2);
+  color: var(--accento);
+}
+.palette-icona .ico {
+  width: 18px;
+  height: 18px;
+}
+.palette-titolo {
+  overflow: hidden;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.palette-tipo {
+  color: var(--testo-2);
+  font-size: 0.78rem;
+}
+.palette-vuoto {
+  padding: 24px;
+  color: var(--testo-2);
+  text-align: center;
+}
+.palette-aiuto {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding: 10px 18px;
+  border-top: 1px solid var(--bordo);
+  background: var(--carta-2);
+  color: var(--testo-2);
+  font-size: 0.78rem;
+}
+

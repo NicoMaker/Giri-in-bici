@@ -1,0 +1,234 @@
+/* ---------- 8 · filtri e ricerca ---------- */
+.box-filtri {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--bordo);
+  border-radius: var(--r-l);
+  background: var(--carta-2);
+}
+.ricerca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  border: 1.5px solid var(--bordo);
+  border-radius: 999px;
+  background: var(--carta);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.ricerca:focus-within {
+  border-color: var(--accento-2);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accento-2) 16%, transparent);
+}
+.ricerca-ico {
+  display: inline-flex;
+  color: var(--testo-2);
+}
+.ricerca input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  outline: 0;
+}
+.ricerca input:focus {
+  box-shadow: none;
+}
+.ms-riga {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.ms,
+.rs {
+  position: relative;
+}
+.rs {
+  width: 100%;
+}
+.ms-btn,
+.rs-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1.5px solid var(--bordo);
+  background: var(--carta);
+  color: var(--testo);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.ms-btn {
+  padding: 10px 16px;
+  border-radius: 999px;
+}
+.ms-btn b {
+  color: var(--accento-2);
+}
+.rs-btn {
+  width: 100%;
+  justify-content: space-between;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: var(--r-m);
+  font-weight: 500;
+  text-align: left;
+}
+.ms-btn:hover,
+.rs-btn:hover,
+.rs-btn:focus-visible {
+  border-color: var(--accento-2);
+}
+.rs-testo {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rs-nativo {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.ms-panel,
+.rs-panel {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 6px);
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--bordo);
+  border-radius: var(--r-m);
+  background: var(--carta);
+  box-shadow: var(--ombra-l);
+}
+.ms-panel {
+  z-index: 35;
+  width: min(320px, 86vw);
+  max-height: 340px;
+}
+.rs-panel {
+  min-width: 100%;
+  width: max-content;
+  max-width: min(380px, 88vw);
+  max-height: 320px;
+}
+.ms-panel input[type="search"] {
+  width: 100%;
+}
+.ms-azioni {
+  display: flex;
+  gap: 6px;
+}
+.ms-azioni .btn {
+  min-height: 34px;
+  padding: 5px 10px;
+  font-size: 0.82rem;
+}
+.ms-lista,
+.rs-lista {
+  display: grid;
+  gap: 2px;
+  overflow: auto;
+}
+.ms-lista label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.ms-lista label:hover,
+.rs-op:hover,
+.rs-op:focus-visible {
+  background: var(--carta-2);
+}
+.rs-op {
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.rs-op[aria-selected="true"] {
+  background: color-mix(in srgb, var(--accento) 16%, var(--carta));
+  font-weight: 700;
+}
+.rs-vuoto {
+  margin: 6px;
+  color: var(--testo-2);
+}
+.ordina {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+.ordina .btn {
+  justify-content: center;
+  border-radius: 999px;
+  min-height: 40px;
+  padding: 8px 12px;
+}
+.ordina .btn[aria-pressed="true"],
+.sort-controls .btn[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--sfumatura);
+  color: var(--accento-testo);
+}
+.range {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: center;
+}
+.range label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 700;
+}
+.range input {
+  width: 100px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 999px;
+}
+.reset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+.reset .btn {
+  min-height: 38px;
+  border-radius: 999px;
+}
+.filtri {
+  display: grid;
+  grid-template-columns: minmax(200px, 2fr) repeat(2, minmax(130px, 1fr)) auto;
+  gap: 10px;
+  align-items: end;
+  margin: 16px 0;
+}
+.sort-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+

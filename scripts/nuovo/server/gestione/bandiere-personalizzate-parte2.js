@@ -1,0 +1,95 @@
+
+// Modifica una bandiera: nuovo nome (rinomina il file e aggiorna tutti i riferimenti) e/o nuova immagine.
+const modificaBandieraPersonalizzata = (codice, nuovoNome, buffer) => {
+  sincronizzaBandiere();
+  const archivio = leggiBandierePersonalizzate();
+  const vecchia = archivio.find((b) => b.codice === codice);
+  if (!vecchia) throw new Error("Bandiera non trovata nel catalogo.");
+  const { etichetta, base } = validaNomeBandiera(nuovoNome || vecchia.nome);
+  const nuovaImmagine = Buffer.isBuffer(buffer) && buffer.length > 0;
+  if (etichetta === vecchia.nome && !nuovaImmagine)
+    throw new Error(
+      "Nessuna modifica: cambia il nome o scegli una nuova immagine.",
+    );
+  if (nomeGiaUsato(archivio, base, codice))
+    throw new Error(
+      "Esiste già una bandiera con questo nome. Scegline un altro.",
+    );
+  const estensione = nuovaImmagine
+    ? estensioneImmagineBandiera(buffer)
+    : path.extname(vecchia.file).slice(1);
+  const nuovoFile = `${base}.${estensione}`;
+  if (nuovoFile !== vecchia.file && fileConStessoNome(base, vecchia.file))
+    throw new Error(
+      `Esiste già un'immagine chiamata ${base} in ${CARTELLA_BANDIERE}.`,
+    );
+  if (!fs.existsSync(percorsoBandiera(vecchia.file)) && !nuovaImmagine)
+    throw new Error(
+      `Manca il file ${CARTELLA_BANDIERE}/${vecchia.file}: scegli una nuova immagine.`,
+    );
+  const byteVecchi = fs.existsSync(percorsoBandiera(vecchia.file))
+    ? fs.readFileSync(percorsoBandiera(vecchia.file))
+    : null;
+  const rinomina = nuovoFile !== vecchia.file;
+
+  const ripristina = () => {
+    if (rinomina) fs.rmSync(percorsoBandiera(nuovoFile), { force: true });
+    if (byteVecchi)
+      fs.writeFileSync(percorsoBandiera(vecchia.file), byteVecchi);
+  };
+  try {
+    fs.writeFileSync(
+      percorsoBandiera(nuovoFile),
+      nuovaImmagine ? buffer : byteVecchi,
+    );
+
+    // catalogo + tutti i riferimenti nei json/html del sito (anche quelli col vecchio percorso a cartella)
+    const modifiche = new Map([
+      [
+        FILE_BANDIERE_PERSONALIZZATE,
+        formattaJson(
+          archivio.map((b) =>
+            b.codice === codice
+              ? { ...b, nome: etichetta, file: nuovoFile }
+              : b,
+          ),
+        ),
+      ],
+    ]);
+    const vecchioBase = escRegExp(baseFile(vecchia.file));
+    const reUrl = new RegExp(
+      `(/(?:img|Img)/Icons/Bandiere/)(?:${vecchioBase}/)?${vecchioBase}\\.(?:png|jpe?g|webp)(?![\\w.])`,
+      "gi",
+    );
+    const nuovoUrl = urlBandiera(nuovoFile);
+    const reAlt = new RegExp(
+      `(${escRegExp(nuovoUrl)}\\\\?["']\\s+alt=\\\\?["'])${escRegExp(escapeHtml(vecchia.nome))}(?=\\\\?["'])`,
+      "g",
+    );
+    let riferimenti = 0;
+    for (const rel of fileConRiferimenti()) {
+      if (rel === FILE_BANDIERE_PERSONALIZZATE) continue;
+      const testo = fs.readFileSync(assoluto(rel), "utf8");
+      reUrl.lastIndex = 0;
+      if (!reUrl.test(testo)) continue;
+      reUrl.lastIndex = 0;
+      const nuovo = testo
+        .replace(reUrl, () => {
+          riferimenti += 1;
+          return nuovoUrl;
+        })
+        .replace(reAlt, `$1${escapeHtml(etichetta)}`);
+      if (nuovo !== testo) modifiche.set(rel, nuovo);
+    }
+    scriviTransazione(modifiche);
+    if (rinomina) fs.rmSync(percorsoBandiera(vecchia.file), { force: true });
+    return {
+      ok: true,
+      bandiera: bandieraDaCodice(codice),
+      messaggio: `Bandiera "${etichetta}" aggiornata${riferimenti ? ` (${riferimenti} riferimenti sistemati nei giri e nelle pagine)` : ""}.`,
+    };
+  } catch (errore) {
+    ripristina();
+    throw errore;
+  }
+};

@@ -9,8 +9,8 @@ const {
   MESI,
   PERCORSO_STORICO_JSON,
   PERCORSO_STAGIONI_JSON,
-} = require("../base/impostazioni");
-const { validaColore } = require("../base/utilita");
+} = require("../../base/impostazioni");
+const { validaColore } = require("../../base/utilita");
 const {
   verificaBandiere,
   nomeCartella,
@@ -21,7 +21,7 @@ const {
   elencoPaesi: leggiElencoPaesi,
   leggiBandierePersonalizzate,
   sincronizzaBandiere,
-} = require("../base/luogo");
+} = require("../../base/luogo");
 
 const { parseData } = require("./date");
 

@@ -1,5 +1,5 @@
 {
-  "_nota": "Elenco dei casi dell'interfaccia web, raggruppati per 'gruppo'. Il codice di ogni caso è in scripts/nuovo/server/api.js.",
+  "_nota": "Elenco dei casi dell'interfaccia web, raggruppati per 'gruppo'. Il codice di ogni caso è in scripts/nuovo/server/api/.",
   "casi": [
     {
       "id": "giro",

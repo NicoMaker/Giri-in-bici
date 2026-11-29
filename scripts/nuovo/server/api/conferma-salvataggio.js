@@ -5,7 +5,7 @@ const conferma = (azione, dati) => {
     const piano = await costruisciPiano(azione, dati);
     piano.scrivi();
     try {
-      require("../base/readme-automatico").aggiornaReadme();
+      require("../../base/readme-automatico").aggiornaReadme();
     } catch (e) {
       console.error(`Readme non aggiornato: ${e.message}`);
     }
