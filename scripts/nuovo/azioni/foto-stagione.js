@@ -45,7 +45,8 @@ const applicaFoto = (piano, d) => {
     for (const n of nellaCartella) {
       const file = path.join(dirFoto, n);
       if (fs.statSync(file).size !== buf.length) continue;
-      if (!hashCartella.has(n)) hashCartella.set(n, impronta(fs.readFileSync(file)));
+      if (!hashCartella.has(n))
+        hashCartella.set(n, impronta(fs.readFileSync(file)));
       if (hashCartella.get(n) === impronta(buf)) return n;
     }
     return null;
@@ -55,7 +56,8 @@ const applicaFoto = (piano, d) => {
   const riusate = [];
   const gia = [];
   const inserisci = (nome) => {
-    if (inGalleria.has(nome) || daAggiungere.includes(nome)) return gia.push(nome);
+    if (inGalleria.has(nome) || daAggiungere.includes(nome))
+      return gia.push(nome);
     daAggiungere.push(nome);
   };
   for (const nome of d.presenti || []) {
@@ -130,7 +132,9 @@ const applicaFoto = (piano, d) => {
       ? `• copiate in ${cartellaFoto}/: ${nuove.join(", ")}`
       : `• nessuna foto copiata: ${cartellaFoto}/ contiene già tutto`,
     ...(riusate.length
-      ? [`• già nella cartella, uso quelle senza ricopiarle: ${riusate.join(", ")}`]
+      ? [
+          `• già nella cartella, uso quelle senza ricopiarle: ${riusate.join(", ")}`,
+        ]
       : []),
     ...(gia.length ? [`• già in galleria, saltate: ${gia.join(", ")}`] : []),
     `• ${fileHtml}: aggiunti ${daAggiungere.length} blocchi alla galleria`,

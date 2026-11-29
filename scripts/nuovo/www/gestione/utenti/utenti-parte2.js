@@ -227,7 +227,9 @@ const caricaAvatarScelto = async () => {
     url.searchParams.set("username", username);
     const risposta = await fetch(url, {
       method: "POST",
-      headers: { "Content-Type": avatarScelto.type || "application/octet-stream" },
+      headers: {
+        "Content-Type": avatarScelto.type || "application/octet-stream",
+      },
       body: avatarScelto,
     });
     const esito = await risposta.json().catch(() => ({}));
@@ -248,7 +250,9 @@ const caricaAvatarScelto = async () => {
     return false;
   }
 };
-$("#u-file").addEventListener("change", (e) => scegliAvatar(e.target.files?.[0]));
+$("#u-file").addEventListener("change", (e) =>
+  scegliAvatar(e.target.files?.[0]),
+);
 $("#u-drop").addEventListener("dragover", (e) => {
   e.preventDefault();
   $("#u-drop").classList.add("in-trascinamento");

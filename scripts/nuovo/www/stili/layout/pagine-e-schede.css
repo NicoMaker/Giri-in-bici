@@ -139,7 +139,12 @@
   margin: 10px 0 0;
   box-shadow: none;
 }
-.filtri-fissi:has(#g-barra-box:empty, #u-barra-box:empty, #b-barra-box:empty, #p-barra-box:empty) {
+.filtri-fissi:has(
+  #g-barra-box:empty,
+  #u-barra-box:empty,
+  #b-barra-box:empty,
+  #p-barra-box:empty
+) {
   padding-bottom: 0;
 }
 .azioni-barra {

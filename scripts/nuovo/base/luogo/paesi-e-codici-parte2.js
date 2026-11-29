@@ -20,8 +20,10 @@ const sincronizzaBandiere = () => {
   for (const b of catalogo) {
     if (!b.codice.startsWith("CUSTOM_")) continue;
     const nuovo = b.codice.slice(7);
-    if (RE_CODICE_BANDIERA.test(nuovo) && !catalogo.some((x) => x.codice === nuovo))
-    {
+    if (
+      RE_CODICE_BANDIERA.test(nuovo) &&
+      !catalogo.some((x) => x.codice === nuovo)
+    ) {
       b.codice = nuovo;
       migrato = true;
     }

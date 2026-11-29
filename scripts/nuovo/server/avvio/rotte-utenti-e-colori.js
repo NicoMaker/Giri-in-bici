@@ -28,7 +28,10 @@ const rotteUtentiEColori = async (req, res, url) => {
     req.method === "GET" &&
     url.pathname === "/api/gestione/utenti/avatar-presenti"
   )
-    return risposto(res, 200, { ok: true, immagini: gestione.avatarPresenti() });
+    return risposto(res, 200, {
+      ok: true,
+      immagini: gestione.avatarPresenti(),
+    });
   if (
     req.method === "POST" &&
     url.pathname === "/api/gestione/utenti/avatar/elimina"

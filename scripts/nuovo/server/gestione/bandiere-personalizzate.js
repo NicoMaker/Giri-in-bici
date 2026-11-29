@@ -66,7 +66,9 @@ const salvaBandieraPersonalizzata = (nome, buffer, codiceIso) => {
   const { etichetta, base } = validaNomeBandiera(nome);
   const estensione = estensioneImmagineBandiera(buffer);
   // Codice usato nei giri: quello scritto alla creazione (es. ISO "SI") oppure il nome in maiuscolo.
-  const iso = String(codiceIso || "").trim().toUpperCase();
+  const iso = String(codiceIso || "")
+    .trim()
+    .toUpperCase();
   if (iso && !/^[A-Z][A-Z0-9_]{1,15}$/.test(iso))
     throw new Error(
       "Codice non valido: da 2 a 16 caratteri, solo lettere, numeri e _, e deve iniziare con una lettera (es. SI o SVN).",

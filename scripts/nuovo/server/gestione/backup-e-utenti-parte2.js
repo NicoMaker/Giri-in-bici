@@ -104,14 +104,20 @@ const salvaAvatarUtente = (username, buffer) => {
   // Il nome è Avatar<username>.<ext>; se quel file lo usa un altro utente non lo sovrascrivo,
   // altrimenti gli cambierei la foto: ne creo uno nuovo con un numero in fondo.
   let file = `Avatar${nome}.${estensione}`;
-  for (let n = 2; fs.existsSync(path.join(cartella, file)) && utentiCheUsanoAvatar(file, nome).length; n++)
+  for (
+    let n = 2;
+    fs.existsSync(path.join(cartella, file)) &&
+    utentiCheUsanoAvatar(file, nome).length;
+    n++
+  )
     file = `Avatar${nome}-${n}.${estensione}`;
   // Se l'utente aveva già un avatar con questo nome ma un'altra estensione, tolgo quello vecchio
   // (solo se non lo usa nessun altro).
   for (const esistente of fs.readdirSync(cartella))
     if (
       esistente !== file &&
-      path.parse(esistente).name.toLowerCase() === `avatar${nome}`.toLowerCase() &&
+      path.parse(esistente).name.toLowerCase() ===
+        `avatar${nome}`.toLowerCase() &&
       !utentiCheUsanoAvatar(esistente, nome).length
     )
       fs.rmSync(path.join(cartella, esistente), { force: true });

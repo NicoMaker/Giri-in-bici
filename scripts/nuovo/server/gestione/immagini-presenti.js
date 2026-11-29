@@ -1,4 +1,3 @@
-
 // ---------- immagini già presenti nelle cartelle ----------
 // Per ogni cartella di immagini (avatar, bandiere, foto dei periodi) si può:
 //  • vedere cosa c'è già e sceglierlo senza crearne una copia;
@@ -28,18 +27,27 @@ const nomeFileImmagine = (nome, estensioni = ESTENSIONI_IMMAGINE) => {
 const cartellaImmagini = () => (fs.existsSync(assoluto("Img")) ? "Img" : "img");
 
 // File immagine di una cartella (percorso relativo alla radice), in ordine naturale.
-const elencaImmaginiCartella = (cartellaRel, estensioni = ESTENSIONI_IMMAGINE) => {
+const elencaImmaginiCartella = (
+  cartellaRel,
+  estensioni = ESTENSIONI_IMMAGINE,
+) => {
   const cartella = assoluto(cartellaRel);
   if (!fs.existsSync(cartella)) return [];
   return fs
     .readdirSync(cartella, { withFileTypes: true })
-    .filter((d) => d.isFile() && !d.name.startsWith(".") && estensioni.test(d.name))
+    .filter(
+      (d) => d.isFile() && !d.name.startsWith(".") && estensioni.test(d.name),
+    )
     .map((d) => d.name)
     .sort(ordineNomi);
 };
 
 // Cerca nella cartella un file con gli stessi identici byte (prima per dimensione, poi per impronta).
-const trovaImmagineIdentica = (cartellaRel, buffer, estensioni = ESTENSIONI_IMMAGINE) => {
+const trovaImmagineIdentica = (
+  cartellaRel,
+  buffer,
+  estensioni = ESTENSIONI_IMMAGINE,
+) => {
   const cartella = assoluto(cartellaRel);
   let hash = null;
   for (const nome of elencaImmaginiCartella(cartellaRel, estensioni)) {
@@ -59,7 +67,9 @@ const utentiCheUsanoAvatar = (file, tranne) =>
 
 const avatarPresenti = () =>
   elencaImmaginiCartella(CARTELLA_AVATAR).map((file) => {
-    const v = Math.round(fs.statSync(assoluto(`${CARTELLA_AVATAR}/${file}`)).mtimeMs);
+    const v = Math.round(
+      fs.statSync(assoluto(`${CARTELLA_AVATAR}/${file}`)).mtimeMs,
+    );
     return {
       file,
       src: `/img/About_US/${encodeURIComponent(file)}?v=${v}`,
@@ -96,7 +106,10 @@ const eliminaAvatarFile = ({ file, tranne }) => {
     fs.writeFileSync(percorso, byte);
     throw errore;
   }
-  return { ok: true, messaggio: `Immagine ${nome} eliminata da ${CARTELLA_AVATAR}.` };
+  return {
+    ok: true,
+    messaggio: `Immagine ${nome} eliminata da ${CARTELLA_AVATAR}.`,
+  };
 };
 
 // ---------- foto dei periodi (Img/<Stagione>/<periodo>) ----------
@@ -143,12 +156,20 @@ const fotoPeriodo = ({ stagione, periodo }) => {
 const eliminaFotoPeriodo = ({ stagione, periodo, files }) => {
   const d = datiPeriodoFoto(stagione, periodo);
   const nomi = [
-    ...new Set((Array.isArray(files) ? files : []).map((f) => nomeFileImmagine(f, FOTO_JPG))),
+    ...new Set(
+      (Array.isArray(files) ? files : []).map((f) =>
+        nomeFileImmagine(f, FOTO_JPG),
+      ),
+    ),
   ];
   if (!nomi.length) throw new Error("Seleziona almeno una foto da eliminare.");
-  const mancanti = nomi.filter((n) => !fs.existsSync(assoluto(`${d.cartella}/${n}`)));
+  const mancanti = nomi.filter(
+    (n) => !fs.existsSync(assoluto(`${d.cartella}/${n}`)),
+  );
   if (mancanti.length)
-    throw new Error(`Foto non trovate in ${d.cartella}: ${mancanti.join(", ")}.`);
+    throw new Error(
+      `Foto non trovate in ${d.cartella}: ${mancanti.join(", ")}.`,
+    );
   let html = leggiPagina(d.pagina);
   let tolte = 0;
   for (const n of nomi) {

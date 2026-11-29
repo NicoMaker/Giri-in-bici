@@ -1,7 +1,12 @@
 // Galleria per scegliere tra le immagini già presenti in una cartella (senza ricaricarle ne' copiarle).
 // voci: [{ file, src, etichetta?, avviso?, titolo?, bloccata? }]
 // onElimina(voce) (facoltativa): mostra il cestino su ogni immagine; il primo clic chiede conferma, il secondo elimina.
-const galleriaImmagini = ({ multiplo = false, vuoto, onCambio, onElimina } = {}) => {
+const galleriaImmagini = ({
+  multiplo = false,
+  vuoto,
+  onCambio,
+  onElimina,
+} = {}) => {
   const nodo = el("div", { class: "galleria-img" });
   let voci = [];
   const scelte = new Set();
@@ -85,7 +90,12 @@ const galleriaImmagini = ({ multiplo = false, vuoto, onCambio, onElimina } = {})
                 : null,
             );
           })
-        : [el("small", { class: "aiuto", text: vuoto || "Nessuna immagine presente." })]),
+        : [
+            el("small", {
+              class: "aiuto",
+              text: vuoto || "Nessuna immagine presente.",
+            }),
+          ]),
     );
   }
   disegna();
