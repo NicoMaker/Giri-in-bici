@@ -1,6 +1,8 @@
 const disegnaBandiere = () => {
   const q = norm($("#b-filtro").value.trim());
-  const dati = paesi.filter((p) => !q || norm(p.nome).includes(q));
+  const dati = paesi.filter(
+    (p) => !q || norm(p.nome).includes(q) || norm(p.codice).includes(q),
+  );
   $("#b-conteggio").textContent = `${dati.length} di ${paesi.length} bandiere`;
   $("#b-lista").replaceChildren(
     ...(dati.length
@@ -33,7 +35,16 @@ const disegnaBandiere = () => {
             el(
               "div",
               { class: "carta-bandiera__info" },
-              el("strong", { text: p.nome }),
+              el(
+                "div",
+                { class: "carta-bandiera__titolo" },
+                el("strong", { text: p.nome }),
+                el("span", {
+                  class: "carta-bandiera__iso",
+                  title: `Codice ISO: nei giri si scrive {${p.codice}}`,
+                  text: p.codice,
+                }),
+              ),
               el("code", { text: `Img/Icons/Bandiere/${p.file}` }),
               el(
                 "span",

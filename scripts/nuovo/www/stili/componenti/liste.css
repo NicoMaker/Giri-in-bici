@@ -240,6 +240,22 @@
   gap: 6px;
   justify-items: start;
 }
+.carta-bandiera__titolo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.carta-bandiera__iso {
+  padding: 2px 8px;
+  border: 1px solid color-mix(in srgb, var(--accento) 45%, var(--bordo));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accento) 12%, transparent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
 .carta-bandiera__info strong {
   font-size: 1.05rem;
 }
