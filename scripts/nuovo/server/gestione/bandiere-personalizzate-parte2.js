@@ -31,13 +31,14 @@ const modificaBandieraPersonalizzata = (
       "Codice non valido: da 2 a 16 caratteri, solo lettere, numeri e _, e deve iniziare con una lettera (es. SI o SVN).",
     );
   const codiceFinale = iso || codice;
-  if (codiceFinale !== codice && archivio.some((b) => b.codice === codiceFinale))
-    throw new Error(`Il codice ${codiceFinale} è già usato da un'altra bandiera.`);
   if (
-    etichetta === vecchia.nome &&
-    !nuovaImmagine &&
-    codiceFinale === codice
+    codiceFinale !== codice &&
+    archivio.some((b) => b.codice === codiceFinale)
   )
+    throw new Error(
+      `Il codice ${codiceFinale} è già usato da un'altra bandiera.`,
+    );
+  if (etichetta === vecchia.nome && !nuovaImmagine && codiceFinale === codice)
     throw new Error(
       "Nessuna modifica: cambia il nome, il codice o scegli una nuova immagine.",
     );

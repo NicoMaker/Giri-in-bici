@@ -17,11 +17,25 @@
     const impostaData = () => {
       const adesso = new Date();
       const mesi = [
-        "Gennaio", "Febbraio", "Marzo", "Aprile", "Maggio", "Giugno",
-        "Luglio", "Agosto", "Settembre", "Ottobre", "Novembre", "Dicembre",
+        "Gennaio",
+        "Febbraio",
+        "Marzo",
+        "Aprile",
+        "Maggio",
+        "Giugno",
+        "Luglio",
+        "Agosto",
+        "Settembre",
+        "Ottobre",
+        "Novembre",
+        "Dicembre",
       ];
       const testo =
-        adesso.getDate() + " " + mesi[adesso.getMonth()] + " " + adesso.getFullYear();
+        adesso.getDate() +
+        " " +
+        mesi[adesso.getMonth()] +
+        " " +
+        adesso.getFullYear();
 
       elementi.forEach((el) => {
         el.textContent = testo;
