@@ -1,12 +1,12 @@
 [
   {
-    "codice": "AUSTRIA",
+    "codice": "AT",
     "nome": "Austria",
     "sigla": "AT",
     "file": "Austria.png"
   },
   {
-    "codice": "SLOVENIA",
+    "codice": "SI",
     "nome": "Slovenia",
     "sigla": "SI",
     "file": "Slovenia.png"
