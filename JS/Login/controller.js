@@ -5,7 +5,6 @@
 // dentro Login/js/ e viene caricata prima di questo (vedi index.html).
 //   elementi.js         mostrare/nascondere, numeri e colori casuali
 //   dati.js             carica gli utenti dal JSON
-//   cookie.js           banner dei cookie
 //   campi.js            effetti sui campi e occhio della password
 //   notifiche.js        messaggi in cima alla pagina
 //   accesso.js          controllo di nome utente e password
@@ -16,7 +15,6 @@
 // ============================================================
 
 document.addEventListener("DOMContentLoaded", () => {
-  initCookieBanner();
   initLoginSystem();
   initBackgroundAnimation();
   initRippleEffect();

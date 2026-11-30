@@ -1,7 +1,7 @@
 // ============================================================
 // data-attivita.js — Data di oggi nel piè di pagina
 // Riempie ogni elemento con [data-fine-periodo] con la data
-// odierna ("30/05/2026", formato gg/mm/aaaa) e si riaggiorna da solo
+// odierna con il mese per esteso ("29 Novembre 2026") e si riaggiorna da solo
 // allo scoccare della mezzanotte, come anno.js.
 // Nessuna dipendenza.
 // ============================================================
@@ -16,10 +16,12 @@
     // Imposta la data e programma il prossimo aggiornamento
     const impostaData = () => {
       const adesso = new Date();
-      const giorno = String(adesso.getDate()).padStart(2, "0");
-      const mese = String(adesso.getMonth() + 1).padStart(2, "0");
-      const anno = adesso.getFullYear();
-      const testo = giorno + "/" + mese + "/" + anno;
+      const mesi = [
+        "Gennaio", "Febbraio", "Marzo", "Aprile", "Maggio", "Giugno",
+        "Luglio", "Agosto", "Settembre", "Ottobre", "Novembre", "Dicembre",
+      ];
+      const testo =
+        adesso.getDate() + " " + mesi[adesso.getMonth()] + " " + adesso.getFullYear();
 
       elementi.forEach((el) => {
         el.textContent = testo;

@@ -33,7 +33,7 @@ const salvaBandiera = async (e) => {
     );
     url.searchParams.set("nome", nome);
     if (codice) url.searchParams.set("codice", codice);
-    else if ($("#b-iso").value.trim())
+    if ($("#b-iso").value.trim())
       url.searchParams.set("codiceIso", $("#b-iso").value.trim());
     const risposta = await fetch(url, {
       method: "POST",

@@ -25,6 +25,7 @@ const rotteBandiereEEliminazioni = async (req, res, url) => {
         url.searchParams.get("codice"),
         url.searchParams.get("nome"),
         immagine,
+        url.searchParams.get("codiceIso"),
       ),
     );
   }

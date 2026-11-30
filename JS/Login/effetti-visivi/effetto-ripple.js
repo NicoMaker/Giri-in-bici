@@ -4,9 +4,7 @@
 // ============================================================
 
 const initRippleEffect = () => {
-  const buttons = document.querySelectorAll(
-    ".login-btn, #accept-cookies, .revoke-button",
-  );
+  const buttons = document.querySelectorAll(".login-btn");
   buttons.forEach((button) => {
     button.addEventListener("click", function (e) {
       const ripple =

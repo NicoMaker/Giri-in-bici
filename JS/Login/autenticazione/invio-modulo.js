@@ -24,11 +24,6 @@ const initLoginSystem = () => {
 const handleLoginSubmit = async (event) => {
   event.preventDefault();
 
-  if (!hasAcceptedCookies()) {
-    showNotification("⚠️ Devi accettare i cookie per accedere!", "warning");
-    return;
-  }
-
   const username = document.getElementById("username").value.trim(),
     password = document.getElementById("password").value.trim();
 

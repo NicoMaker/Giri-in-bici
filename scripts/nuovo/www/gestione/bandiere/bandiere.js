@@ -39,7 +39,7 @@ const percorsoBandiera = () => {
   }
   const iso = $("#b-iso").value.trim().toUpperCase();
   const codiceFinale =
-    codice || iso || cartella.toUpperCase().replace(/^(?=\d)/, "B_");
+    iso || codice || cartella.toUpperCase().replace(/^(?=\d)/, "B_");
   $("#b-percorso").textContent = cartella
     ? `Verrà salvata in Img/Icons/Bandiere/${cartella}.${estensione} · nei giri: {${codiceFinale}}`
     : "Il file prende il nome che scrivi qui.";
@@ -86,7 +86,8 @@ const modificaBandiera = (p) => {
   azzeraBandiera();
   $("#b-codice").value = p.codice;
   $("#b-nome").value = p.nome;
-  $("#b-iso-campo").hidden = true; // il codice si sceglie solo alla creazione
+  $("#b-iso").value = p.codice; // il codice ISO si può cambiare anche in modifica
+  $("#b-iso-campo").hidden = false;
   $("#b-anteprima").src = p.src;
   $("#b-anteprima").hidden = false;
   $("#b-drop-testo").textContent =
