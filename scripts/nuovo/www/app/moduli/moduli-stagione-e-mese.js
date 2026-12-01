@@ -42,7 +42,11 @@ moduli.giro = () => {
       el("span", { class: "etichetta", text: "Stagione" }),
       st.el,
     ),
-    campo("Data del giro", data),
+    (() => {
+      const c = campo("Data del giro", data);
+      c.append(etichettaDataEstesa(data));
+      return c;
+    })(),
     campo("Distanza (km)", km),
     campo("Luogo", luogo),
     el(

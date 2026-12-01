@@ -26,7 +26,7 @@ const dataConAnno = (dataTesto, urlJson) => {
   if (!anni || meseNumero === 0) return dataTesto;
   const [, primoAnno, secondoAnno] = anni;
   const anno = secondoAnno && meseNumero < 10 ? secondoAnno : primoAnno;
-  return `${giorno.padStart(2, "0")}/${String(meseNumero).padStart(2, "0")}/${anno}`;
+  return `${giorno.padStart(2, "0")} ${mese} ${anno}`;
 };
 
 document.addEventListener("DOMContentLoaded", () => {

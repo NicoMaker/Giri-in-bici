@@ -1,4 +1,19 @@
 {
+  "categorie": [
+    {
+      "id": "mtb",
+      "etichetta": "Mountain bike",
+      "icona": "montagna",
+      "cartella": "MTB"
+    },
+    {
+      "id": "corsa",
+      "etichetta": "Bici da corsa",
+      "icona": "velocita",
+      "cartella": "Corsa"
+    }
+  ],
+  "intro": "La Madonnina in Bici ci ricorda perché pedaliamo: benessere, salute e libertà a ogni giro di pedale.",
   "intestazioni": {
     "home": "/img/Bici/Intestazione/madonnina_Bici.jpg",
     "mtb": [

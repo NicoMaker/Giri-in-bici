@@ -48,6 +48,7 @@ const SORGENTI = {
     "bandiere-personalizzate-parte2.js",
     "bandiere-personalizzate-parte3.js",
     "immagini-presenti.js",
+    "bici.js",
   ],
   "server/avvio": [
     "configurazione.js",
@@ -55,6 +56,7 @@ const SORGENTI = {
     "rotte-bandiere-ed-eliminazioni.js",
     "rotte-utenti-e-colori.js",
     "rotte-giri-stagioni-e-caricamenti.js",
+    "rotte-bici.js",
     "tipi-richiesta.js",
     "avvio.js",
   ],

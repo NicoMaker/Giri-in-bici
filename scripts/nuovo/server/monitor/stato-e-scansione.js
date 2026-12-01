@@ -58,6 +58,7 @@ const area = (rel) => {
   if (/^Img\/Icons\/Bandiere\//i.test(rel) || /^json\/Bandiere-/i.test(rel))
     return "bandiere";
   if (/^(Img|json)\/About_US\//i.test(rel)) return "utenti";
+  if (/^(Img|json)\/Bici\//i.test(rel)) return "bici";
   if (/^json\/Statistiche\//i.test(rel)) return "statistiche";
   if (/^json\//i.test(rel)) return "giri";
   return "immagini";

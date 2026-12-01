@@ -56,7 +56,7 @@ document.addEventListener("keydown", (e) => {
     }
   } else if (e.key === "n") {
     const nuovo = document.querySelector(
-      "[data-sezione]:not([hidden]) #nuovo-giro, [data-sezione]:not([hidden]) #nuova-bandiera, [data-sezione]:not([hidden]) #nuovo-utente, [data-sezione]:not([hidden]) #nuovo-colore",
+      "[data-sezione]:not([hidden]) #nuovo-giro, [data-sezione]:not([hidden]) #nuova-bandiera, [data-sezione]:not([hidden]) #nuova-bici, [data-sezione]:not([hidden]) #nuovo-utente, [data-sezione]:not([hidden]) #nuovo-colore",
     );
     if (nuovo) {
       e.preventDefault();

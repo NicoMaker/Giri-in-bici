@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   Json.leggi("json/Bici/bici.json")
     .then((data) => {
-      B.dati = data;
+      B.dati = B.preparaDati(data);
       B.contenitore = document.getElementById("StampaBici");
 
       window.CalcolaMTB = () => B.mostraBiciFiltrate("mtb");
@@ -21,6 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
       window.CalcolaTutte = () => B.mostraBiciFiltrate("tutte");
       window.Home = B.mostraHome;
 
+      B.disegnaFiltriCategorie();
       B.collegaBarra();
 
       // All'avvio mostra la Madonnina in Bici, non subito tutto il catalogo

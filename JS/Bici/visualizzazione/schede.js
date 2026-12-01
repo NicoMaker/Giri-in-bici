@@ -10,21 +10,62 @@ window.Bici = window.Bici || {};
 ((B) => {
   "use strict";
 
-  B.ETICHETTE_TIPO = { mtb: "Mountain bike", corsa: "Bici da corsa" };
+  // Categorie di default: servono solo se bici.json non ha ancora "categorie"
+  // (le categorie si creano, rinominano ed eliminano dal gestionale).
+  const CATEGORIE_DEFAULT = [
+    { id: "mtb", etichetta: "Mountain bike", icona: "montagna" },
+    { id: "corsa", etichetta: "Bici da corsa", icona: "velocita" },
+  ];
+  const FRASE_HOME =
+    "La Madonnina in Bici ci ricorda perché pedaliamo: benessere, salute e libertà a ogni giro di pedale.";
+
+  // Testo preso dal JSON -> testo sicuro dentro l'HTML.
+  B.esc = (valore) =>
+    String(valore ?? "").replace(
+      /[&<>"']/g,
+      (c) =>
+        ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+          c
+        ],
+    );
+
+  // Completa i dati letti da bici.json: categorie, etichette, intro.
+  B.preparaDati = (data) => {
+    data.intestazioni = data.intestazioni || {};
+    data.bici = Array.isArray(data.bici) ? data.bici : [];
+    const categorie =
+      Array.isArray(data.categorie) && data.categorie.length
+        ? data.categorie.slice()
+        : CATEGORIE_DEFAULT.slice();
+    // una bici con una categoria non elencata non sparisce: la categoria compare da sola
+    data.bici.forEach((b) => {
+      if (b.tipo && !categorie.some((c) => c.id === b.tipo))
+        categorie.push({ id: b.tipo, etichetta: b.tipo, icona: "bici" });
+    });
+    data.categorie = categorie;
+    B.ETICHETTE_TIPO = {};
+    categorie.forEach((c) => {
+      B.ETICHETTE_TIPO[c.id] = c.etichetta || c.id;
+    });
+    data.intro = (data.intro || "").trim() || FRASE_HOME;
+    return data;
+  };
+
+  B.ETICHETTE_TIPO = {};
 
   // Riga di intestazioni AI per la categoria selezionata (3 per riga).
-  // Con "tutte" uniamo le gallerie di mtb e corsa cosi' si vedono tutte
-  // le immagini celebrative, non solo quelle di una categoria.
+  // Con "tutte" uniamo le gallerie di tutte le categorie cosi' si vedono
+  // tutte le immagini celebrative, non solo quelle di una categoria.
   B.renderIntestazioni = (tipo) => {
     const data = B.dati;
     const immagini =
       tipo === "tutte"
-        ? [...(data.intestazioni.mtb || []), ...(data.intestazioni.corsa || [])]
+        ? data.categorie.flatMap((c) => data.intestazioni[c.id] || [])
         : data.intestazioni[tipo];
     if (!immagini || !immagini.length) return "";
     return `
           <div class="bici-hero-row">
-            ${immagini.map((img) => `<img src="${img}" alt="" loading="lazy" />`).join("")}
+            ${immagini.map((img) => `<img src="${B.esc(img)}" alt="" loading="lazy" />`).join("")}
           </div>`;
   };
 
@@ -34,25 +75,25 @@ window.Bici = window.Bici || {};
     return `
           <article class="bici-card">
             <div class="bici-card__media">
-              <img src="${bici.immagine}" alt="${bici.nome}" loading="lazy" />
+              <img src="${B.esc(bici.immagine)}" alt="${B.esc(bici.nome)}" loading="lazy" />
               <span class="bici-card__anno">${bici.anno}</span>
             </div>
             <div class="bici-card__body">
-              <h3 class="bici-card__nome">${bici.nome}</h3>
-              <span class="bici-card__tipo">${B.ETICHETTE_TIPO[bici.tipo] || bici.tipo}</span>
+              <h3 class="bici-card__nome">${B.esc(bici.nome)}</h3>
+              <span class="bici-card__tipo">${B.esc(B.ETICHETTE_TIPO[bici.tipo] || bici.tipo)}</span>
               <ul class="bici-card__specs">
                 <li class="bici-card__spec">
                   <span class="material-icons">adjust</span>
                   <span class="bici-card__spec-text">
                     <span class="bici-card__spec-label">Freni</span>
-                    <span class="bici-card__spec-value">${bici.tipo_freni}</span>
+                    <span class="bici-card__spec-value">${B.esc(bici.tipo_freni)}</span>
                   </span>
                 </li>
                 <li class="bici-card__spec">
                   <span class="material-icons">construction</span>
                   <span class="bici-card__spec-text">
                     <span class="bici-card__spec-label">Materiale</span>
-                    <span class="bici-card__spec-value">${bici.materiale}</span>
+                    <span class="bici-card__spec-value">${B.esc(bici.materiale)}</span>
                   </span>
                 </li>
                 <li class="bici-card__spec">

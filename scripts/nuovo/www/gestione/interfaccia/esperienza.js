@@ -12,6 +12,7 @@ const azioniPalette = () => [
   { t: "Archivio giri", s: "Sezione", i: "folder", f: () => vaiA("archivio") },
   { t: "Utenti", s: "Sezione", i: "users", f: () => vaiA("utenti") },
   { t: "Bandiere", s: "Sezione", i: "flag", f: () => vaiA("bandiere") },
+  { t: "Bici", s: "Sezione", i: "bike", f: () => vaiA("bici") },
   {
     t: "Colori e periodi",
     s: "Sezione",
@@ -29,6 +30,12 @@ const azioniPalette = () => [
     s: "Azione",
     i: "plus",
     f: () => vaiA("bandiere", () => $("#nuova-bandiera").click()),
+  },
+  {
+    t: "Nuova bici",
+    s: "Azione",
+    i: "plus",
+    f: () => vaiA("bici", () => $("#nuova-bici").click()),
   },
   {
     t: "Nuovo utente",

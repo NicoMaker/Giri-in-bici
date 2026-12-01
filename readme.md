@@ -74,7 +74,7 @@ Se preferisci non usare il server, tutto si può fare modificando direttamente i
 
 1. **Aggiorna il file JSON per le statistiche per il 2026**
    - **Percorso:** [`json/Statistiche/anni/2026.json`](json/Statistiche/anni/2026.json)
-   - Modifica i chilometri (km) di Novembre e aggiorna il numero totale di corse dell'anno.
+   - Modifica i chilometri (km) di Dicembre e aggiorna il numero totale di corse dell'anno.
 
 <!-- AUTO:DATI-JSON:FINE -->
 

@@ -5,7 +5,7 @@ const norm = (t) =>
     .replace(/[\u0300-\u036f]/g, "");
 const dataIt = (valore) => {
   const iso = String(valore || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
-  return iso ? `${iso[3]}/${iso[2]}/${iso[1]}` : String(valore || "");
+  return iso ? dataEstesa(valore) : String(valore || "");
 };
 const oggi = () => {
   const d = new Date(),

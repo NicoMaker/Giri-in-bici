@@ -223,7 +223,7 @@ window.ClassificaMesi = window.ClassificaMesi || {};
             const giorno = parseInt(giornoTesto, 10) || 0;
             const meseNum = ConfigMesi.ordine[meseTesto] || 0;
             const anno = annoReale(etichettaPeriodo, meseNum) || 0;
-            const dataCompleta = `${String(giorno).padStart(2, "0")}/${String(meseNum).padStart(2, "0")}/${anno}`;
+            const dataCompleta = `${String(giorno).padStart(2, "0")} ${meseTesto} ${anno}`;
             // Periodo scritto come nei file e nelle pagine del sito:
             // "2026" (Primavera/Estate) oppure "2025-2026" (Autunno ·
             // Inverno, a cavallo di due anni).

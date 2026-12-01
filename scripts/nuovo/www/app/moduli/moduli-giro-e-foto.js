@@ -122,10 +122,10 @@ const sezionePrimoGiro = (chiave) => {
     min: `${annoPeriodo}-01-01`,
     max: `${parseInt(annoPeriodo, 10)}-12-31`,
   });
+  const dataNota = etichettaDataEstesa(data);
   const luogo = casella("text", "", { placeholder: "Luogo" });
-  const link = casella("url", "", {
-    placeholder: "https://www.komoot.com/…",
-  });
+  const bandiere = bandierePicker(luogo);
+  const links = editorLink();
   const km = casella("number", "", {
     min: "0",
     step: "1",
@@ -136,10 +136,31 @@ const sezionePrimoGiro = (chiave) => {
     el(
       "div",
       { class: "griglia" },
-      campo("Data del primo giro", data),
+      (() => {
+        const c = campo("Data del primo giro", data);
+        c.append(dataNota);
+        return c;
+      })(),
       campo("Km", km),
       campo("Luogo", luogo),
-      campo("Link (facoltativo)", link),
+      el(
+        "div",
+        { class: "campo pieno" },
+        el("span", {
+          class: "etichetta",
+          text: "Bandiere nel luogo (facoltative)",
+        }),
+        bandiere.nodo,
+      ),
+      el(
+        "div",
+        { class: "campo pieno" },
+        el("span", {
+          class: "etichetta",
+          text: "Link dei percorsi, ognuno col suo titolo (facoltativi)",
+        }),
+        links.nodo,
+      ),
     ),
   );
   return {
@@ -152,7 +173,7 @@ const sezionePrimoGiro = (chiave) => {
       return {
         data: `${parseInt(parti[3], 10)} ${mese}`,
         luogo: luogo.value,
-        link: link.value,
+        links: links.get(),
         km: km.value,
       };
     },

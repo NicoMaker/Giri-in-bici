@@ -14,11 +14,8 @@ window.Bici = window.Bici || {};
   // Mostra solo l'intestazione Home (schermata di benvenuto)
   B.mostraHome = () => {
     B.contenitore.innerHTML = `
-          <img class="immagini_stagione" src="${B.dati.intestazioni.home}" alt="" />
-          <p class="bici-home-frase">
-            La Madonnina in Bici ci ricorda perch&eacute; pedaliamo: benessere,
-            salute e libert&agrave; a ogni giro di pedale.
-          </p>`;
+          <img class="immagini_stagione" src="${B.esc(B.dati.intestazioni.home)}" alt="" />
+          <p class="bici-home-frase">${B.esc(B.dati.intro)}</p>`;
     B.impostaFiltroAttivo("home");
   };
 

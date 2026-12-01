@@ -110,6 +110,25 @@
           </svg>
           <span class="tab-testo">Bandiere</span>
         </button>
+        <button class="btn" type="button" data-vai="bici">
+          <svg
+            class="ico-tab"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="5.5" cy="17" r="3.5" />
+            <circle cx="18.5" cy="17" r="3.5" />
+            <path d="M5.5 17 9 8h5l4.5 9M9 8 12 17M14 8l-1-3h-2" />
+          </svg>
+          <span class="tab-testo">Bici</span>
+        </button>
         <button class="btn" type="button" data-vai="colori">
           <svg
             class="ico-tab"
@@ -763,6 +782,244 @@
         </div>
         <div id="b-lista" class="griglia-bandiere"></div>
       </section>
+    </section>
+
+    <section
+      class="sezione-pagina"
+      data-sezione="bici"
+      hidden
+      aria-labelledby="t-bici"
+    >
+      <section class="scheda barra-sezione">
+        <div>
+          <h2 id="t-bici" data-ico="bike">Bici</h2>
+          <p class="sotto">
+            Gestisci tutto il catalogo: bici con la loro foto, frase e immagine
+            della schermata iniziale, categorie e immagini d'intestazione. Le
+            immagini stanno in <code>Img/Bici/</code> e i dati in
+            <code>json/Bici/bici.json</code>: la pagina Bici del sito si
+            aggiorna da sola.
+          </p>
+        </div>
+        <div class="azioni">
+          <button
+            class="btn"
+            id="nuova-categoria"
+            type="button"
+            data-ico="plus"
+          >
+            ＋ Nuova categoria
+          </button>
+          <button
+            class="btn primario"
+            id="nuova-bici"
+            type="button"
+            data-ico="plus"
+          >
+            ＋ Nuova bici
+          </button>
+        </div>
+      </section>
+      <section class="scheda">
+        <h2 data-ico="image">Schermata iniziale</h2>
+        <div id="ba-home"></div>
+      </section>
+      <section class="scheda">
+        <h2 data-ico="folder">Categorie e immagini d'intestazione</h2>
+        <div id="ba-categorie"></div>
+      </section>
+      <section class="scheda">
+        <h2 data-ico="bike">Le bici</h2>
+        <div class="filtri-fissi">
+          <label class="campo"
+            ><span class="etichetta">Cerca</span
+            ><input
+              id="ba-filtro"
+              type="search"
+              autocomplete="off"
+              placeholder="Nome, materiale, freni…"
+          /></label>
+          <label class="campo"
+            ><span class="etichetta">Categoria</span
+            ><select id="ba-filtro-cat"></select
+          ></label>
+        </div>
+        <p class="sotto" id="ba-conteggio" role="status"></p>
+        <div id="ba-lista" class="ba-griglia"></div>
+      </section>
+      <dialog id="dlg-bici" aria-labelledby="t-bici-dlg">
+        <div class="dlg-testa">
+          <span class="dlg-icona" data-ico="bike"></span>
+          <h2 id="t-bici-dlg">Nuova bici</h2>
+          <button
+            class="btn"
+            type="button"
+            data-chiudi
+            aria-label="Chiudi"
+            data-ico="close"
+          >
+            ✕
+          </button>
+        </div>
+        <p class="err-dlg" role="alert"></p>
+        <form id="form-bici">
+          <input id="bk-originale" type="hidden" />
+          <div class="griglia">
+            <label class="campo pieno"
+              ><span class="etichetta">Nome</span
+              ><input
+                id="bk-nome"
+                required
+                maxlength="60"
+                autocomplete="off"
+                placeholder="es. La Pimpa"
+            /></label>
+            <label class="campo"
+              ><span class="etichetta">Categoria</span
+              ><select id="bk-tipo" required></select
+            ></label>
+            <label class="campo"
+              ><span class="etichetta">Anno</span
+              ><input
+                id="bk-anno"
+                type="number"
+                required
+                min="1900"
+                max="2100"
+                inputmode="numeric"
+            /></label>
+            <label class="campo"
+              ><span class="etichetta">Freni</span
+              ><input
+                id="bk-freni"
+                required
+                maxlength="40"
+                list="bk-lista-freni"
+                autocomplete="off"
+                placeholder="es. Disco" /><datalist id="bk-lista-freni"></datalist
+            ></label>
+            <label class="campo"
+              ><span class="etichetta">Materiale</span
+              ><input
+                id="bk-materiale"
+                required
+                maxlength="40"
+                list="bk-lista-materiali"
+                autocomplete="off"
+                placeholder="es. Acciaio" /><datalist
+                id="bk-lista-materiali"
+              ></datalist
+            ></label>
+            <label class="campo"
+              ><span class="etichetta">Ruote (pollici)</span
+              ><input
+                id="bk-ruote"
+                type="number"
+                required
+                min="10"
+                max="40"
+                step="any"
+                inputmode="decimal"
+            /></label>
+            <label class="campo"
+              ><span class="etichetta">Corone davanti</span
+              ><input
+                id="bk-avanti"
+                type="number"
+                required
+                min="1"
+                max="5"
+                inputmode="numeric"
+            /></label>
+            <label class="campo"
+              ><span class="etichetta">Pignoni dietro</span
+              ><input
+                id="bk-dietro"
+                type="number"
+                required
+                min="1"
+                max="15"
+                inputmode="numeric"
+            /></label>
+            <div class="campo pieno">
+              <span class="etichetta"
+                >Immagine (PNG, JPG, WebP o GIF, max 15 MB)</span
+              >
+              <label class="bandiera-drop" id="bk-drop">
+                <span id="bk-drop-testo"
+                  >Trascina qui un'immagine oppure scegli un file</span
+                >
+                <input
+                  id="bk-file"
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp,image/gif"
+                />
+              </label>
+              <label class="campo"
+                ><span class="etichetta"
+                  >Oppure scegli tra le immagini già presenti</span
+                ><select id="bk-presenti"></select
+              ></label>
+              <div class="bandiera-anteprima-riga">
+                <img
+                  id="bk-anteprima"
+                  class="ba-anteprima"
+                  alt="Anteprima dell'immagine"
+                  hidden
+                />
+              </div>
+            </div>
+          </div>
+          <div class="azioni">
+            <button class="btn primario" type="submit" data-ico="save">
+              <span id="bk-salva-testo">Salva bici</span></button
+            ><button class="btn" type="button" data-chiudi data-ico="close">
+              Annulla
+            </button>
+          </div>
+        </form>
+      </dialog>
+      <dialog id="dlg-categoria" aria-labelledby="t-categoria-dlg">
+        <div class="dlg-testa">
+          <span class="dlg-icona" data-ico="folder"></span>
+          <h2 id="t-categoria-dlg">Nuova categoria</h2>
+          <button
+            class="btn"
+            type="button"
+            data-chiudi
+            aria-label="Chiudi"
+            data-ico="close"
+          >
+            ✕
+          </button>
+        </div>
+        <p class="err-dlg" role="alert"></p>
+        <form id="form-categoria">
+          <input id="ck-id" type="hidden" />
+          <div class="griglia">
+            <label class="campo pieno"
+              ><span class="etichetta">Nome della categoria</span
+              ><input
+                id="ck-nome"
+                required
+                maxlength="40"
+                autocomplete="off"
+                placeholder="es. Gravel"
+            /></label>
+            <label class="campo pieno"
+              ><span class="etichetta">Icona sul pulsante del sito</span
+              ><select id="ck-icona"></select
+            ></label>
+          </div>
+          <div class="azioni">
+            <button class="btn primario" type="submit" data-ico="save">
+              <span id="ck-salva-testo">Salva categoria</span></button
+            ><button class="btn" type="button" data-chiudi data-ico="close">
+              Annulla
+            </button>
+          </div>
+        </form>
+      </dialog>
     </section>
 
     <section

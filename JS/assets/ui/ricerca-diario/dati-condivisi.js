@@ -58,12 +58,12 @@ window.DatiGiri = window.DatiGiri || {};
   // indietro, i file nuovi vengono letti lo stesso).
   const PRIMO_ANNO = 2020;
 
-  // Data completa nel formato italiano gg/mm/aaaa (es. 06/03/2025).
+  // Data completa con il nome del mese: gg Mese aaaa (es. 06 Marzo 2025).
   D.dataItaliana = (giorno, meseNumero, anno) =>
     String(giorno).padStart(2, "0") +
-    "/" +
-    String(meseNumero).padStart(2, "0") +
-    "/" +
+    " " +
+    D.MESI[meseNumero - 1] +
+    " " +
     anno;
 
   D.primavera = (anno) => ({

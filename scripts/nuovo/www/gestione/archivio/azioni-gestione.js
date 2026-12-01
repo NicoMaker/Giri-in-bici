@@ -2,7 +2,7 @@ $("#form-giro").addEventListener("submit", async (e) => {
   e.preventDefault();
   const id = $("#id").value || undefined;
   const luogo = $("#f-luogo").value.trim();
-  const data = $("#f-data").value.split("-").reverse().join("/");
+  const data = dataIt($("#f-data").value);
   const confermato = await conferma(
     id ? "Confermi le modifiche al giro?" : "Confermi la creazione del giro?",
     `${luogo} · ${data} · ${$("#f-km").value} km. I dati verranno salvati solo dopo questa conferma.`,

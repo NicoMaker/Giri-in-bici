@@ -6,6 +6,7 @@ const NOMI_AREE = {
   bandiere: "bandiere",
   giri: "giri",
   utenti: "utenti",
+  bici: "bici",
   statistiche: "statistiche",
   immagini: "immagini",
 };
