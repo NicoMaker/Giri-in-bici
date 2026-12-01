@@ -48,9 +48,7 @@ const baDisegnaGalleriaBici = () => {
   const voci = baDati.immaginiPresenti
     .filter(
       (im) =>
-        tutte ||
-        im.url === scelta ||
-        im.url.toLowerCase().startsWith(cartella),
+        tutte || im.url === scelta || im.url.toLowerCase().startsWith(cartella),
     )
     .map((im) => ({
       file: im.url,

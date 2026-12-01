@@ -19,14 +19,14 @@ Un piccolo server locale permette di gestire tutto da una pagina web, senza modi
 
 ### Cosa si può fare
 
-| Sezione              | Funzioni                                                                                                                                     |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Inserimento**      | Aggiungi giri, mesi, foto, stagioni e anni con una procedura guidata e anteprima prima di scrivere.                                          |
-| **Archivio giri**    | Cerca, filtra (stagione, anno, mese, km), ordina, modifica ed elimina uno o più giri insieme (casella a sinistra, Maiusc per un intervallo). |
-| **Utenti**           | Elenco con avatar (o icona se manca), modifica ed eliminazione multipla.                                                                     |
-| **Bandiere**         | Crea, sostituisci, rinomina ed elimina bandiere. Si possono eliminare più bandiere insieme; quelle ancora usate nei giri vengono protette.   |
+| Sezione              | Funzioni                                                                                                                                                                                      |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Inserimento**      | Aggiungi giri, mesi, foto, stagioni e anni con una procedura guidata e anteprima prima di scrivere.                                                                                           |
+| **Archivio giri**    | Cerca, filtra (stagione, anno, mese, km), ordina, modifica ed elimina uno o più giri insieme (casella a sinistra, Maiusc per un intervallo).                                                  |
+| **Utenti**           | Elenco con avatar (o icona se manca), modifica ed eliminazione multipla.                                                                                                                      |
+| **Bandiere**         | Crea, sostituisci, rinomina ed elimina bandiere. Si possono eliminare più bandiere insieme; quelle ancora usate nei giri vengono protette.                                                    |
 | **Immagini**         | Madonnina in Bici (sostituisci o elimina), immagini d'intestazione delle categorie, copertine delle stagioni, logo e icone delle Statistiche, loghi, icone delle bandiere e foto dei periodi. |
-| **Colori e periodi** | Nome e colore generale di ogni stagione (es. Estate), colori dei periodi, eliminazione multipla dei periodi.                                 |
+| **Colori e periodi** | Nome e colore generale di ogni stagione (es. Estate), colori dei periodi, eliminazione multipla dei periodi.                                                                                  |
 
 Scorciatoia: `Ctrl + K` apre la ricerca comandi.
 
