@@ -1,4 +1,3 @@
-
 // Sezione BICI: json/Bici/bici.json + immagini in Img/Bici/.
 // Si gestiscono da qui: le bici (crea, modifica, elimina, con la loro foto), la foto e la frase
 // della schermata iniziale, le categorie (Mountain bike, Bici da corsa, ...) e le immagini
@@ -161,7 +160,8 @@ const biciPrevediFile = (cartellaRel, nomeBase, file, modifiche) => {
   let nome = `${base}.${file.estensione}`;
   for (
     let n = 2;
-    fs.existsSync(path.join(dir, nome)) || modifiche.has(`${cartellaRel}/${nome}`);
+    fs.existsSync(path.join(dir, nome)) ||
+    modifiche.has(`${cartellaRel}/${nome}`);
     n++
   )
     nome = `${base}-${n}.${file.estensione}`;
@@ -213,7 +213,12 @@ const biciTesto = (v, etichetta, max) => {
 };
 const biciNumero = (v, etichetta, min, max, intero = true) => {
   const n = Number(String(v ?? "").replace(",", "."));
-  if (!Number.isFinite(n) || (intero && !Number.isInteger(n)) || n < min || n > max)
+  if (
+    !Number.isFinite(n) ||
+    (intero && !Number.isInteger(n)) ||
+    n < min ||
+    n > max
+  )
     throw new Error(
       `${etichetta}: inserisci un numero ${intero ? "intero " : ""}tra ${min} e ${max}.`,
     );
@@ -241,10 +246,7 @@ const elencoBici = () => {
     intro: dati.intro,
     home: immagine(dati.intestazioni.home),
     intestazioni: Object.fromEntries(
-      dati.categorie.map((c) => [
-        c.id,
-        dati.intestazioni[c.id].map(immagine),
-      ]),
+      dati.categorie.map((c) => [c.id, dati.intestazioni[c.id].map(immagine)]),
     ),
     bici: dati.bici.map((b) => ({ ...b, immagineEsiste: esiste(b.immagine) })),
     immaginiPresenti: biciElencoFile().map(immagine),
@@ -265,7 +267,8 @@ const salvaBici = (d) => {
   const nome = biciTesto(d.nome, "Il nome", 60);
   if (
     dati.bici.some(
-      (b, i) => i !== indice && String(b.nome).toLowerCase() === nome.toLowerCase(),
+      (b, i) =>
+        i !== indice && String(b.nome).toLowerCase() === nome.toLowerCase(),
     )
   )
     throw new Error("Esiste già una bici con questo nome.");
@@ -325,10 +328,12 @@ const eliminaBici = (d) => {
   const dati = biciLeggi();
   const nome = String((d && d.nome) || "");
   const indice = dati.bici.findIndex((b) => b.nome === nome);
-  if (indice < 0) throw new Error(`La bici "${nome}" non esiste più nell'elenco.`);
+  if (indice < 0)
+    throw new Error(`La bici "${nome}" non esiste più nell'elenco.`);
   const [tolta] = dati.bici.splice(indice, 1);
   biciScrivi(dati);
-  const immagine = d.eliminaImmagine === false ? 0 : biciEliminaOrfane([tolta.immagine], dati);
+  const immagine =
+    d.eliminaImmagine === false ? 0 : biciEliminaOrfane([tolta.immagine], dati);
   return {
     ok: true,
     messaggio: `Bici eliminata: ${nome}${immagine ? " e la sua immagine" : ""}.`,
@@ -376,7 +381,8 @@ const aggiungiIntestazioniBici = (d) => {
   const dati = biciLeggi();
   const c = biciCategoriaDa(dati, d.categoria);
   const files = Array.isArray(d.files) ? d.files : [];
-  if (!files.length) throw new Error("Seleziona almeno un'immagine da aggiungere.");
+  if (!files.length)
+    throw new Error("Seleziona almeno un'immagine da aggiungere.");
   const modifiche = new Map();
   let aggiunte = 0;
   for (const f of files) {
@@ -439,7 +445,8 @@ const salvaCategoriaBici = (d) => {
   const id = String(d.id || "").trim();
   if (
     dati.categorie.some(
-      (c) => c.id !== id && c.etichetta.toLowerCase() === etichetta.toLowerCase(),
+      (c) =>
+        c.id !== id && c.etichetta.toLowerCase() === etichetta.toLowerCase(),
     )
   )
     throw new Error("Esiste già una categoria con questo nome.");
@@ -453,7 +460,9 @@ const salvaCategoriaBici = (d) => {
   const base = nomeCartella(etichetta);
   const nuovoId = base.toLowerCase();
   if (!base || !nuovoId || nuovoId === "home")
-    throw new Error("Il nome scelto non può diventare un nome valido: cambialo.");
+    throw new Error(
+      "Il nome scelto non può diventare un nome valido: cambialo.",
+    );
   if (
     dati.categorie.some(
       (c) =>

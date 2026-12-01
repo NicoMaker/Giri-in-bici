@@ -20,5 +20,9 @@ const rotteBici = async (req, res, url) => {
   };
   const azione = AZIONI[p];
   if (!azione) return false;
-  return risposto(res, 200, azione(await leggiJsonRichiesta(req, MAX_BICI_JSON)));
+  return risposto(
+    res,
+    200,
+    azione(await leggiJsonRichiesta(req, MAX_BICI_JSON)),
+  );
 };

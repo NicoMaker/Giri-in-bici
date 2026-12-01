@@ -60,11 +60,7 @@ window.DatiGiri = window.DatiGiri || {};
 
   // Data completa con il nome del mese: gg Mese aaaa (es. 06 Marzo 2025).
   D.dataItaliana = (giorno, meseNumero, anno) =>
-    String(giorno).padStart(2, "0") +
-    " " +
-    D.MESI[meseNumero - 1] +
-    " " +
-    anno;
+    String(giorno).padStart(2, "0") + " " + D.MESI[meseNumero - 1] + " " + anno;
 
   D.primavera = (anno) => ({
     stagione: "Primavera",

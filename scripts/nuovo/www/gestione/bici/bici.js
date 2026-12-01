@@ -33,7 +33,10 @@ const baImmagine = (immagine, classe, alt) => {
       "div",
       {
         class: `${classe} ba-img-mancante`,
-        title: immagine && immagine.url ? `Non trovo ${immagine.url}` : "Nessuna immagine",
+        title:
+          immagine && immagine.url
+            ? `Non trovo ${immagine.url}`
+            : "Nessuna immagine",
       },
       ico("image"),
     );
@@ -113,7 +116,10 @@ const baDisegnaHome = () => {
         el(
           "label",
           { class: "campo" },
-          el("span", { class: "etichetta", text: "Frase della schermata iniziale" }),
+          el("span", {
+            class: "etichetta",
+            text: "Frase della schermata iniziale",
+          }),
           intro,
           contatore,
         ),
@@ -130,7 +136,12 @@ const baDisegnaHome = () => {
         el(
           "div",
           { class: "azioni" },
-          baBottone("save", "Salva schermata iniziale", baSalvaHome, "btn primario"),
+          baBottone(
+            "save",
+            "Salva schermata iniziale",
+            baSalvaHome,
+            "btn primario",
+          ),
           baBottone(
             "refresh",
             "Ripristina la frase di default",
@@ -203,7 +214,12 @@ const baNodoCategoria = (c) => {
         { class: "azioni" },
         baBottone("plus", "Aggiungi immagini", () => aggiungi.click()),
         baBottone("edit", "Modifica", () => baApriCategoria(c)),
-        baBottone("trash", "Elimina", () => baEliminaCategoria(c), "btn danger"),
+        baBottone(
+          "trash",
+          "Elimina",
+          () => baEliminaCategoria(c),
+          "btn danger",
+        ),
         aggiungi,
       ),
     ),
@@ -341,12 +357,20 @@ const baApriCategoria = (c) => {
   $("#ck-nome").value = c ? c.etichetta : "";
   $("#ck-icona").replaceChildren(
     ...baDati.icone.map((i) =>
-      el("option", { value: i, text: i, selected: c ? c.icona === i : i === "bici" }),
+      el("option", {
+        value: i,
+        text: i,
+        selected: c ? c.icona === i : i === "bici",
+      }),
     ),
   );
   $("#ck-icona").value = c ? c.icona : "bici";
   $("#ck-salva-testo").textContent = c ? "Salva modifiche" : "Salva categoria";
-  apriDlg("dlg-categoria", c ? "Modifica categoria" : "Nuova categoria", "t-categoria-dlg");
+  apriDlg(
+    "dlg-categoria",
+    c ? "Modifica categoria" : "Nuova categoria",
+    "t-categoria-dlg",
+  );
   $("#ck-nome").focus();
 };
 
@@ -359,7 +383,13 @@ const baVisibili = () => {
       (!cat || b.tipo === cat) &&
       (!q ||
         norm(
-          [b.nome, b.tipo_freni, b.materiale, b.anno, baEtichettaCategoria(b.tipo)].join(" "),
+          [
+            b.nome,
+            b.tipo_freni,
+            b.materiale,
+            b.anno,
+            baEtichettaCategoria(b.tipo),
+          ].join(" "),
         ).includes(q)),
   );
 };
@@ -372,14 +402,23 @@ const baDisegnaLista = () => {
   $("#ba-lista").replaceChildren(
     ...(visibili.length
       ? visibili.map(baNodoBici)
-      : [el("p", { class: "sotto", text: "Nessuna bici corrisponde alla ricerca." })]),
+      : [
+          el("p", {
+            class: "sotto",
+            text: "Nessuna bici corrisponde alla ricerca.",
+          }),
+        ]),
   );
 };
 const baNodoBici = (b) =>
   el(
     "article",
     { class: "ba-card" },
-    baImmagine({ url: b.immagine, esiste: b.immagineEsiste }, "ba-card-img", b.nome),
+    baImmagine(
+      { url: b.immagine, esiste: b.immagineEsiste },
+      "ba-card-img",
+      b.nome,
+    ),
     el(
       "div",
       { class: "ba-card-corpo" },
@@ -405,7 +444,11 @@ const baEliminaBici = async (b) => {
     ))
   )
     return;
-  await chiama("/api/gestione/bici/elimina", { nome: b.nome, eliminaImmagine: true }, baCarica);
+  await chiama(
+    "/api/gestione/bici/elimina",
+    { nome: b.nome, eliminaImmagine: true },
+    baCarica,
+  );
 };
 
 // ---------- caricamento e ridisegno ----------
@@ -414,7 +457,9 @@ const baDisegna = () => {
   const scelta = filtro.value;
   filtro.replaceChildren(
     el("option", { value: "", text: "Tutte le categorie" }),
-    ...baDati.categorie.map((c) => el("option", { value: c.id, text: c.etichetta })),
+    ...baDati.categorie.map((c) =>
+      el("option", { value: c.id, text: c.etichetta }),
+    ),
   );
   filtro.value = baDati.categorie.some((c) => c.id === scelta) ? scelta : "";
   baDisegnaHome();

@@ -1,7 +1,17 @@
 // Data ISO (aaaa-mm-gg) -> "10 Aprile 2025". Se non e' una data valida restituisce il testo com'e'.
 const MESI_PER_ESTESO = [
-  "Gennaio", "Febbraio", "Marzo", "Aprile", "Maggio", "Giugno",
-  "Luglio", "Agosto", "Settembre", "Ottobre", "Novembre", "Dicembre",
+  "Gennaio",
+  "Febbraio",
+  "Marzo",
+  "Aprile",
+  "Maggio",
+  "Giugno",
+  "Luglio",
+  "Agosto",
+  "Settembre",
+  "Ottobre",
+  "Novembre",
+  "Dicembre",
 ];
 const dataEstesa = (valore) => {
   const iso = String(valore || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
