@@ -77,4 +77,5 @@ const GRUPPI_ROTTE_API = [
   rotteUtentiEColori,
   rotteGiriStagioniECaricamenti,
   rotteBici,
+  rotteImmagini,
 ];

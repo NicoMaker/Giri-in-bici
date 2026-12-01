@@ -12,9 +12,11 @@ window.Bici = window.Bici || {};
   "use strict";
 
   // Mostra solo l'intestazione Home (schermata di benvenuto)
+  // Se l'immagine della Madonnina è stata eliminata dal gestionale resta solo la frase.
   B.mostraHome = () => {
+    const immagine = B.dati.intestazioni.home;
     B.contenitore.innerHTML = `
-          <img class="immagini_stagione" src="${B.esc(B.dati.intestazioni.home)}" alt="" />
+          ${immagine ? `<img class="immagini_stagione" src="${B.esc(immagine)}" alt="" />` : ""}
           <p class="bici-home-frase">${B.esc(B.dati.intro)}</p>`;
     B.impostaFiltroAttivo("home");
   };

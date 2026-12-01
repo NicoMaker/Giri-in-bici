@@ -66,7 +66,9 @@ const mostraSezione = (nome) => {
     );
   if (
     location.hash.slice(1) !== nome &&
-    ["archivio", "utenti", "bandiere", "bici", "colori"].includes(nome)
+    ["archivio", "utenti", "bandiere", "bici", "immagini", "colori"].includes(
+      nome,
+    )
   )
     history.replaceState(null, "", `#${nome}`);
   document.dispatchEvent(new CustomEvent("sezione", { detail: nome }));
@@ -90,7 +92,9 @@ const mostraSezione = (nome) => {
       b.addEventListener("click", () => mostraSezione(b.dataset.vai)),
     );
   const h = location.hash.slice(1);
-  if (["archivio", "utenti", "bandiere", "bici", "colori"].includes(h)) {
+  if (
+    ["archivio", "utenti", "bandiere", "bici", "immagini", "colori"].includes(h)
+  ) {
     apriCaso("giro");
     mostraSezione(h);
   } else {

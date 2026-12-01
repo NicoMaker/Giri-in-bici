@@ -27,13 +27,52 @@ const baAggiornaAnteprimaBici = () => {
     img.hidden = true;
   }
 };
+// Galleria con le miniature: scegli l'immagine da un elenco e la vedi subito.
+// Il menu nascosto #bk-presenti resta il "contenitore" del valore scelto.
+const baGalleriaBici = galleriaImmagini({
+  vuoto: "Nessuna immagine in questa categoria: caricane una qui sopra.",
+  onCambio: ([url]) => {
+    $("#bk-presenti").value = url || "";
+    baFileBici = null;
+    $("#bk-file").value = "";
+    baAggiornaAnteprimaBici();
+  },
+});
+$("#bk-galleria").replaceChildren(baGalleriaBici.el);
+// Mostra le immagini della cartella della categoria scelta (più quella già scelta, sempre visibile).
+const baDisegnaGalleriaBici = () => {
+  const cat = baDati.categorie.find((c) => c.id === $("#bk-tipo").value);
+  const cartella = cat ? `/img/Bici/${cat.cartella}/`.toLowerCase() : "";
+  const scelta = $("#bk-presenti").value;
+  const tutte = $("#bk-tutte").checked;
+  const voci = baDati.immaginiPresenti
+    .filter(
+      (im) =>
+        tutte ||
+        im.url === scelta ||
+        im.url.toLowerCase().startsWith(cartella),
+    )
+    .map((im) => ({
+      file: im.url,
+      src: `${encodeURI(im.url)}?v=${baVersione}`,
+      etichetta: im.usi ? "" : "Non usata",
+      avviso: !im.usi,
+      titolo: baSottopercorso(im.url),
+    }));
+  baGalleriaBici.imposta(voci, scelta ? [scelta] : []);
+};
+$("#bk-tipo").addEventListener("change", baDisegnaGalleriaBici);
+$("#bk-tutte").addEventListener("change", baDisegnaGalleriaBici);
 const baScegliFileBici = (file) => {
   if (file && !/^image\/(png|jpeg|webp|gif)$/.test(file.type)) {
     avvisa("Usa un'immagine PNG, JPG, WebP o GIF.", true);
     return;
   }
   baFileBici = file || null;
-  if (baFileBici) $("#bk-presenti").value = "";
+  if (baFileBici) {
+    $("#bk-presenti").value = "";
+    baGalleriaBici.svuotaSelezione();
+  }
   baAggiornaAnteprimaBici();
 };
 const baApriBici = (b) => {
@@ -94,6 +133,8 @@ const baApriBici = (b) => {
     );
     presenti.value = b.immagine;
   }
+  $("#bk-tutte").checked = false;
+  baDisegnaGalleriaBici();
   $("#bk-salva-testo").textContent = b ? "Salva modifiche" : "Salva bici";
   apriDlg("dlg-bici", b ? "Modifica bici" : "Nuova bici", "t-bici-dlg");
   baAggiornaAnteprimaBici();

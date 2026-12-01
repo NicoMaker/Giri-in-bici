@@ -25,6 +25,7 @@ Un piccolo server locale permette di gestire tutto da una pagina web, senza modi
 | **Archivio giri**    | Cerca, filtra (stagione, anno, mese, km), ordina, modifica ed elimina uno o più giri insieme (casella a sinistra, Maiusc per un intervallo). |
 | **Utenti**           | Elenco con avatar (o icona se manca), modifica ed eliminazione multipla.                                                                     |
 | **Bandiere**         | Crea, sostituisci, rinomina ed elimina bandiere. Si possono eliminare più bandiere insieme; quelle ancora usate nei giri vengono protette.   |
+| **Immagini**         | Madonnina in Bici (sostituisci o elimina), immagini d'intestazione delle categorie, copertine delle stagioni, logo e icone delle Statistiche, loghi, icone delle bandiere e foto dei periodi. |
 | **Colori e periodi** | Nome e colore generale di ogni stagione (es. Estate), colori dei periodi, eliminazione multipla dei periodi.                                 |
 
 Scorciatoia: `Ctrl + K` apre la ricerca comandi.
@@ -48,6 +49,16 @@ In ogni punto dove si carica un'immagine puoi anche **scegliere tra quelle già 
 - **Avatar** (Utenti → Nuovo/Modifica): sotto "Carica un'immagine" c'è la galleria di `Img/About_US`. Un clic assegna l'immagine all'utente (non si copia nulla); il cestino (due clic per confermare) elimina il file dalla cartella. Se la usa un altro utente il server si ferma e lo dice; se la usa solo l'utente che stai modificando gli toglie il riferimento. Se carichi un file identico a uno già presente viene riusato quello.
 - **Bandiere**: se carichi un'immagine identica a una già in `Img/Icons/Bandiere` non viene creato nulla e ti viene indicata la bandiera che esiste già (vale anche in modifica, dove non si può duplicare l'immagine di un'altra bandiera). L'eliminazione resta protetta per le bandiere usate nei giri.
 - **Foto dei periodi** (Inserimento → Aggiungi foto): sotto l'area di caricamento compaiono le foto già nella cartella del periodo, con l'etichetta _In galleria_ / _Non in galleria_. Quelle non in galleria si scelgono con un clic e vengono aggiunte senza copiarle; un file caricato identico a uno già presente non viene ricopiato; il cestino toglie la foto dalla galleria e cancella il file.
+
+### Immagini del sito
+
+La sezione **Immagini** raccoglie in un posto solo tutte le immagini del sito: ognuna si può **sostituire** ed **eliminare**.
+
+- **Madonnina in Bici**: la sostituisci con un'altra o la elimini (anche dalla sezione Bici). Se la elimini la pagina Bici mostra solo la frase.
+- **Immagini d'intestazione delle categorie**: le aggiungi con "Aggiungi immagini" e finiscono da sole nella cartella della categoria (`Img/Bici/Intestazione/AI/<categoria>/`, creata se manca); le sposti o le elimini dalle miniature.
+- **Copertine delle stagioni, Statistiche, loghi**: sostituzione con anteprima. Se cambi formato (per esempio da `.jpg` a `.png`) il file prende la nuova estensione e tutti i riferimenti nelle pagine vengono aggiornati. Un'immagine ancora usata dal sito non si può eliminare: il server dice dove è usata.
+- **Icone delle bandiere**: sostituisci l'icona o elimina la bandiera (quelle usate nei giri restano protette).
+- **Foto dei periodi**: scegli stagione e periodo e carica i `.jpg`: vanno in `Img/<Stagione>/<periodo>/` (per esempio `Img/Estate/2020/`), la cartella viene creata se non esiste e la galleria della pagina del periodo si aggiorna da sola.
 
 ### Stagioni
 

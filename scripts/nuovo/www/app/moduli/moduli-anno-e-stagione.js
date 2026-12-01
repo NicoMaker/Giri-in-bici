@@ -1,3 +1,18 @@
+// Periodo da creare: quello in cui cade OGGI se non esiste ancora, altrimenti il successivo.
+// (Stessa regola di periodoDelGiro sul server: Autunno-Inverno cambia a Settembre.)
+const periodoProposto = (chiave) => {
+  const s = stato.stagioni[chiave];
+  const anno = parseInt(stato.oggi.slice(0, 4), 10);
+  const mese = parseInt(stato.oggi.slice(5, 7), 10); // 1-12
+  const attuale =
+    s.formato === "anno"
+      ? String(anno)
+      : mese >= 9
+        ? `${anno}-${anno + 1}`
+        : `${anno - 1}-${anno}`;
+  return s.periodi.includes(attuale) ? s.prossimo : attuale;
+};
+
 moduli.stagione = () => {
   let colore = null;
   let primoGiro = null;
@@ -14,15 +29,17 @@ moduli.stagione = () => {
     sotto:
       "Verranno copiate come 1.jpg, 2.jpg… e la galleria della pagina verrà costruita automaticamente.",
   });
-  const st = segmentato(opzioniStagioni(), "Primavera", (k) => costruisci(k));
+  const st = segmentato(opzioniStagioni(), stagioneDaMese(stato.oggi), (k) =>
+    costruisci(k),
+  );
   const costruisci = (chiave) => {
     const s = stato.stagioni[chiave];
-    periodo.value = s.prossimo;
+    periodo.value = periodoProposto(chiave);
     colore = campoColore(
       `Colore di ${s.testo} (nome CSS o #esadecimale)`,
       s.colori,
     );
-    primoGiro = sezionePrimoGiro(chiave);
+    primoGiro = sezionePrimoGiro(chiave, periodo.value);
     contenitore.replaceChildren(
       el(
         "div",
@@ -38,6 +55,10 @@ moduli.stagione = () => {
     );
   };
   costruisci(st.get());
+  // se cambi il periodo a mano, il primo giro segue (limiti e data di oggi)
+  periodo.addEventListener("change", () =>
+    primoGiro.impostaPeriodo(periodo.value),
+  );
   return {
     nodo: contenitore,
     raccogli: async () => ({

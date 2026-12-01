@@ -142,6 +142,14 @@ const baDisegnaHome = () => {
             baSalvaHome,
             "btn primario",
           ),
+          baDati.home && baDati.home.url
+            ? baBottone(
+                "trash",
+                "Elimina immagine",
+                imEliminaMadonnina,
+                "btn danger",
+              )
+            : null,
           baBottone(
             "refresh",
             "Ripristina la frase di default",
@@ -475,4 +483,5 @@ const baCarica = async () => {
   baDati = r;
   baVersione = Date.now();
   baDisegna();
+  window.dispatchEvent(new Event("bici:caricata")); // la sezione Immagini si ridisegna
 };

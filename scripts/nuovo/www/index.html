@@ -129,6 +129,25 @@
           </svg>
           <span class="tab-testo">Bici</span>
         </button>
+        <button class="btn" type="button" data-vai="immagini">
+          <svg
+            class="ico-tab"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="3" y="4" width="18" height="16" rx="2" />
+            <circle cx="9" cy="10" r="1.6" />
+            <path d="m21 16-5-5-8 8" />
+          </svg>
+          <span class="tab-testo">Immagini</span>
+        </button>
         <button class="btn" type="button" data-vai="colori">
           <svg
             class="ico-tab"
@@ -957,11 +976,17 @@
                   accept="image/png,image/jpeg,image/webp,image/gif"
                 />
               </label>
-              <label class="campo"
-                ><span class="etichetta"
+              <div class="campo">
+                <span class="etichetta"
                   >Oppure scegli tra le immagini già presenti</span
-                ><select id="bk-presenti"></select
-              ></label>
+                >
+                <div id="bk-galleria"></div>
+                <label class="aiuto"
+                  ><input type="checkbox" id="bk-tutte" /> Mostra anche le
+                  immagini delle altre categorie</label
+                >
+              </div>
+              <select id="bk-presenti" hidden style="display: none"></select>
               <div class="bandiera-anteprima-riga">
                 <img
                   id="bk-anteprima"
@@ -1022,6 +1047,59 @@
           </div>
         </form>
       </dialog>
+    </section>
+
+    <section
+      class="sezione-pagina"
+      data-sezione="immagini"
+      hidden
+      aria-labelledby="t-immagini"
+    >
+      <section class="scheda barra-sezione">
+        <div>
+          <h2 id="t-immagini" data-ico="image">Immagini</h2>
+          <p class="sotto">
+            Tutte le immagini del sito in un posto solo: Madonnina in Bici,
+            intestazioni delle categorie, copertine, statistiche, loghi, icone
+            delle bandiere e foto dei periodi. Puoi sostituirle ed eliminarle;
+            le cartelle mancanti (per esempio <code>Img/Estate/2020</code>) le
+            crea il server e le pagine del sito si aggiornano da sole.
+          </p>
+        </div>
+      </section>
+      <section class="scheda">
+        <h2 data-ico="image">Madonnina in Bici</h2>
+        <div id="im-madonnina"></div>
+      </section>
+      <section class="scheda">
+        <h2 data-ico="folder">Immagini d'intestazione delle categorie</h2>
+        <div id="im-categorie"></div>
+      </section>
+      <div id="im-gruppi"></div>
+      <section class="scheda">
+        <h2 data-ico="flag">Icone delle bandiere</h2>
+        <p class="sotto">
+          Per aggiungere una bandiera nuova usa la sezione Bandiere; qui puoi
+          sostituire o eliminare l'icona di quelle che ci sono.
+        </p>
+        <div id="im-bandiere" class="im-griglia"></div>
+      </section>
+      <section class="scheda">
+        <h2 data-ico="image">Foto dei periodi</h2>
+        <div class="filtri-fissi">
+          <label class="campo"
+            ><span class="etichetta">Stagione</span
+            ><select id="im-foto-stagione"></select
+          ></label>
+          <label class="campo"
+            ><span class="etichetta">Periodo</span
+            ><select id="im-foto-periodo"></select
+          ></label>
+        </div>
+        <p class="sotto" id="im-foto-cartella" role="status"></p>
+        <div class="azioni" id="im-foto-aggiungi"></div>
+        <div id="im-foto-lista" class="ba-miniature"></div>
+      </section>
     </section>
 
     <section

@@ -1,0 +1,62 @@
+/* Sezione "Immagini" del gestionale: schede delle immagini con anteprima, percorso e azioni. */
+.im-griglia {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px;
+}
+.im-carta {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid var(--bordo);
+  border-radius: var(--r-m);
+  background: var(--carta-2);
+}
+.im-carta--rotta {
+  border-color: var(--avviso, #d97706);
+}
+.im-carta-img {
+  display: grid;
+  place-items: center;
+  height: 140px;
+  overflow: hidden;
+  border-radius: var(--r-s, 8px);
+  background: var(--carta);
+}
+.im-carta-img--bandiera {
+  height: 90px;
+}
+.im-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.im-carta-info {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  min-width: 0;
+}
+.im-carta-info code {
+  overflow-wrap: anywhere;
+  font-size: 0.78rem;
+}
+.im-carta-azioni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.im-file {
+  display: inline-flex;
+}
+#im-gruppi {
+  display: grid;
+  gap: 16px;
+}
+@media (max-width: 560px) {
+  .im-griglia {
+    grid-template-columns: 1fr;
+  }
+}

@@ -13,6 +13,7 @@ const azioniPalette = () => [
   { t: "Utenti", s: "Sezione", i: "users", f: () => vaiA("utenti") },
   { t: "Bandiere", s: "Sezione", i: "flag", f: () => vaiA("bandiere") },
   { t: "Bici", s: "Sezione", i: "bike", f: () => vaiA("bici") },
+  { t: "Immagini", s: "Sezione", i: "image", f: () => vaiA("immagini") },
   {
     t: "Colori e periodi",
     s: "Sezione",

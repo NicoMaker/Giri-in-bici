@@ -93,34 +93,35 @@ moduli.foto = () => {
   };
 };
 
-const sezionePrimoGiro = (chiave) => {
+// Intervallo di date (ISO) valido per un periodo: "2026" -> 2026, "2026-2027" -> da Gen 2026 a Dic 2027.
+const intervalloPeriodo = (testo) => {
+  const anni = String(testo || "").match(/\d{4}/g);
+  if (!anni) return null;
+  const a = parseInt(anni[0], 10);
+  const b = parseInt(anni[anni.length - 1], 10);
+  return { min: `${a}-01-01`, max: `${b}-12-31`, primoAnno: a };
+};
+
+// Data proposta per il primo giro: OGGI (letta dal server) se cade nel periodo,
+// altrimenti il primo del mese iniziale della stagione nel primo anno del periodo.
+const dataPrimoGiro = (periodo, meseIniziale) => {
+  const r = intervalloPeriodo(periodo);
+  if (!r) return stato.oggi;
+  if (stato.oggi >= r.min && stato.oggi <= r.max) return stato.oggi;
+  const mese = Math.max(0, stato.mesi.indexOf(meseIniziale)) + 1;
+  return `${r.primoAnno}-${String(mese).padStart(2, "0")}-01`;
+};
+
+const sezionePrimoGiro = (chiave, periodoIniziale) => {
   const s = stato.stagioni[chiave];
-  const annoPeriodo =
-    String(s.ultimo || stato.ultimoAnno || stato.oggi.slice(0, 4)).match(
-      /\d{4}/,
-    )?.[0] || stato.oggi.slice(0, 4);
-  const mesi = [
-    "Gennaio",
-    "Febbraio",
-    "Marzo",
-    "Aprile",
-    "Maggio",
-    "Giugno",
-    "Luglio",
-    "Agosto",
-    "Settembre",
-    "Ottobre",
-    "Novembre",
-    "Dicembre",
-  ];
-  const meseIndice = Math.max(
-    0,
-    mesi.findIndex((m) => m === s.meseIniziale),
-  );
-  const giornoData = `${annoPeriodo}-${String(meseIndice + 1).padStart(2, "0")}-01`;
-  const data = casella("date", giornoData, {
-    min: `${annoPeriodo}-01-01`,
-    max: `${parseInt(annoPeriodo, 10)}-12-31`,
+  const mesi = stato.mesi;
+  const r0 = intervalloPeriodo(periodoIniziale) || {
+    min: `${stato.oggi.slice(0, 4)}-01-01`,
+    max: `${stato.oggi.slice(0, 4)}-12-31`,
+  };
+  const data = casella("date", dataPrimoGiro(periodoIniziale, s.meseIniziale), {
+    min: r0.min,
+    max: r0.max,
   });
   const dataNota = etichettaDataEstesa(data);
   const luogo = casella("text", "", { placeholder: "Luogo" });
@@ -165,6 +166,15 @@ const sezionePrimoGiro = (chiave) => {
   );
   return {
     el: sez.el,
+    // Chiamata quando cambi il periodo: aggiorna i limiti e riporta la data a oggi (se rientra).
+    impostaPeriodo: (periodo) => {
+      const r = intervalloPeriodo(periodo);
+      if (!r) return;
+      data.min = r.min;
+      data.max = r.max;
+      data.value = dataPrimoGiro(periodo, s.meseIniziale);
+      data.dispatchEvent(new Event("change"));
+    },
     leggi: () => {
       if (!sez.attivo()) return null;
       const parti = String(data.value).match(/^(\d{4})-(\d{2})-(\d{2})$/);
