@@ -126,7 +126,8 @@
 .im-zona:focus-visible {
   border-color: var(--accento-2);
   background: color-mix(in srgb, var(--accento-2) 10%, var(--carta));
-  box-shadow: 0 12px 28px -16px color-mix(in srgb, var(--accento-2) 70%, transparent);
+  box-shadow: 0 12px 28px -16px
+    color-mix(in srgb, var(--accento-2) 70%, transparent);
 }
 .im-zona--sopra {
   border-style: solid;
@@ -143,7 +144,8 @@
   border-radius: 14px;
   background: var(--sfumatura);
   color: var(--accento-testo);
-  box-shadow: 0 10px 22px -10px color-mix(in srgb, var(--accento-2) 80%, transparent);
+  box-shadow: 0 10px 22px -10px
+    color-mix(in srgb, var(--accento-2) 80%, transparent);
 }
 .im-zona-ico .ico {
   width: 24px;
@@ -199,8 +201,8 @@
 }
 .im-carta-img,
 .ba-home-anteprima {
-  background:
-    repeating-conic-gradient(var(--carta-2) 0 25%, var(--carta) 0 50%) 0 0 / 16px 16px;
+  background: repeating-conic-gradient(var(--carta-2) 0 25%, var(--carta) 0 50%)
+    0 0 / 16px 16px;
 }
 .ba-home {
   grid-template-columns: minmax(160px, 300px) 1fr;

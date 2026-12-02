@@ -153,7 +153,8 @@
             nomeSi ? ctx.measureText(testo).width : 0,
           );
           return (
-            corda >= righe * f + 2 && Math.max(corda, spessore) >= Math.min(w, f * 2.2)
+            corda >= righe * f + 2 &&
+            Math.max(corda, spessore) >= Math.min(w, f * 2.2)
           );
         };
         if (testo) {
@@ -385,9 +386,7 @@
     }
 
     // 2) nome sotto il punto (se sotto non c'e' posto, sopra i km)
-    const daScrivere = perPunto
-      ? punti
-      : [punti[punti.length - 1]]; // etichetta di serie: solo l'ultimo punto
+    const daScrivere = perPunto ? punti : [punti[punti.length - 1]]; // etichetta di serie: solo l'ultimo punto
     impostaFont(ctx, font);
     for (const { punto, i } of daScrivere) {
       const testo = testoDi(ds, perPunto ? i : 0);
