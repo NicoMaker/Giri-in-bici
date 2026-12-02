@@ -178,6 +178,19 @@ Per eliminarla fai il contrario: togli la voce dal JSON, cancella l'immagine e r
 
 ---
 
+## 🖼 Icone (favicon) degli anni
+
+Ogni anno ha la sua icona in `Img/Statistiche/Anni`, collegata con `<link rel="icon">` nella pagina `Statistiche/Anni/<anno>.html`.
+
+Dal server (`node scripts/server.js`):
+
+- **Nuovo anno**: sotto il colore compaiono le icone già presenti nella cartella. Se ne scegli una la uso così com'è, senza copiarla (se c'è già un file col nome dell'anno lo scelgo io). Se non c'è nulla, carichi la tua oppure la creo io con l'anno scritto sul colore.
+- **Immagini › Icone (favicon) degli anni**: per ogni anno puoi scegliere un'altra icona tra le presenti, caricarne una nuova, farla creare in automatico o eliminarla (se era in uso la pagina passa all'icona automatica).
+
+## 📊 Anno scritto nei grafici
+
+Il plugin `JS/chart/plugin-etichette-anno.js` scrive l'anno dentro fette, barre e punti, non solo come colore. Nei grafici a barre dei mesi il nome del mese è scritto dentro la barra e i km sopra, dove c'è spazio. Nel grafico dello storico totale l'anno compare dove inizia (anche con i filtri attivi).
+
 ## 🔐 Credenziali
 
 1. **Nome Utente**

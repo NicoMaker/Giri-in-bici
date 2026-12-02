@@ -19,6 +19,12 @@ UniversalChartRenderer.prototype.processTotalHistoryData = async (data) => {
         fill: false,
         data: values,
         percentuali: percentuali,
+        // l'anno compare solo dove inizia (anche con i filtri attivi)
+        etichetteTesto: data.anni.map((anno, i) =>
+          i === 0 || String(anno) !== String(data.anni[i - 1])
+            ? String(anno)
+            : "",
+        ),
       },
     ],
   };
@@ -59,6 +65,9 @@ UniversalChartRenderer.prototype.processMonthlyHistoryData = async (data) => {
           borderWidth: 1,
           data: values,
           percentuali: percentuali,
+          etichetteTesto: labels, // mese dentro la barra
+          testoRuotato: true,
+          mostraValore: true, // km sopra la barra, dove c'è spazio
         },
       ],
     };

@@ -33,7 +33,7 @@
   }
 }
 
-body {
+body::before {
   animation: derivaSfondo 28s var(--ease) infinite;
 }
 

@@ -51,6 +51,7 @@ const SORGENTI = {
     "bici.js",
     "immagini-sito.js",
     "immagini-sito-parte2.js",
+    "icone-anni.js",
   ],
   "server/avvio": [
     "configurazione.js",

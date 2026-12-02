@@ -19,6 +19,7 @@ const imCarica = async () => {
   if (stagioni.ok) imPeriodi = stagioni.stagioni;
   imDisegna();
   imDisegnaSelettoriFoto();
+  await iaCarica();
 };
 $("#im-foto-stagione").addEventListener("change", imDisegnaPeriodi);
 $("#im-foto-periodo").addEventListener("change", imCaricaFoto);

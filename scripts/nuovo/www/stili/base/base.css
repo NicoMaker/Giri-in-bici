@@ -24,6 +24,19 @@ body {
   font-size: 16px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  background: var(--sfondo);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+/* Sfumatura: strato fisso dietro la pagina (background-attachment: fixed
+   non funziona su telefono/Safari e scrollando la sfumatura spariva). */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background:
     radial-gradient(
       1000px 480px at 92% -12%,
@@ -34,12 +47,7 @@ body {
       800px 440px at -8% -6%,
       color-mix(in srgb, var(--accento-2) 13%, transparent),
       transparent 62%
-    ),
-    var(--sfondo);
-  background-attachment: fixed;
-  transition:
-    background-color 0.25s ease,
-    color 0.25s ease;
+    );
 }
 h1,
 h2,

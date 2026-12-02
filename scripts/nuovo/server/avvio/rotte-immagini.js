@@ -4,11 +4,16 @@
 const MAX_IMMAGINI_JSON = 24 * 1024 * 1024;
 const rotteImmagini = async (req, res, url) => {
   const p = url.pathname;
-  if (!p.startsWith("/api/gestione/immagini")) return false;
+  if (!p.startsWith("/api/gestione/immagini") && !p.startsWith("/api/gestione/icone-anni"))
+    return false;
   if (req.method === "GET" && p === "/api/gestione/immagini")
     return risposto(res, 200, gestione.elencoImmaginiSito());
+  if (req.method === "GET" && p === "/api/gestione/icone-anni")
+    return risposto(res, 200, gestione.iconeAnniPresenti());
   if (req.method !== "POST") return false;
   const AZIONI = {
+    "/api/gestione/icone-anni/imposta": gestione.impostaIconaAnno,
+    "/api/gestione/icone-anni/elimina": gestione.eliminaIconaAnno,
     "/api/gestione/immagini/sostituisci": gestione.sostituisciImmagineSito,
     "/api/gestione/immagini/elimina": gestione.eliminaImmagineSito,
   };

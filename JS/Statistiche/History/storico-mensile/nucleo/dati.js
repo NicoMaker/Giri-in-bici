@@ -21,6 +21,8 @@ window.StoricoMensile = window.StoricoMensile || {};
       borderColor: yearColor,
       borderWidth: 3,
       data: data,
+      // l'anno scritto dentro il grafico, non solo il colore
+      etichettaSerie: String(yearLabel),
     };
   };
 })(window.StoricoMensile);

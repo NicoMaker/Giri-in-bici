@@ -60,3 +60,47 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- icone (favicon) degli anni ---------- */
+.ia-griglia {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+}
+.ia-scheda {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.75rem;
+  border: 1px solid var(--bordo, rgba(128, 128, 128, 0.3));
+  border-radius: 0.75rem;
+}
+.ia-testa {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.ia-img {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 0.6rem;
+  object-fit: cover;
+  flex: none;
+}
+.ia-manca {
+  display: grid;
+  place-items: center;
+  border: 1px dashed currentColor;
+}
+.ia-info {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+.ia-info code {
+  overflow-wrap: anywhere;
+}
+.ia-colore {
+  width: 1.4rem;
+  height: 0.4rem;
+  border-radius: 99px;
+}

@@ -32,6 +32,7 @@ UniversalChartRenderer.prototype.processSeasonData = async (
           pointHoverRadius: 8,
           tension: 0.35,
           fill: false,
+          etichetteTesto: labels,
         },
       ],
       metadata: { season, image, path, cssclass },
@@ -47,6 +48,7 @@ UniversalChartRenderer.prototype.processSeasonData = async (
         borderColor: ["black"],
         borderWidth: 1,
         data: values,
+        etichetteTesto: labels,
       },
     ],
     metadata: { season, image, path, cssclass },
@@ -78,6 +80,7 @@ UniversalChartRenderer.prototype.processGeneralStatsData = async (
           pointHoverRadius: 8,
           tension: 0.35,
           fill: false,
+          etichetteTesto: labels.map(String),
         },
       ],
     };
@@ -92,6 +95,7 @@ UniversalChartRenderer.prototype.processGeneralStatsData = async (
         borderColor: ["black"],
         borderWidth: 1,
         data: values,
+        etichetteTesto: labels.map(String),
       },
     ],
   };
@@ -133,6 +137,9 @@ UniversalChartRenderer.prototype.processYearData = async (data, chartType) => {
         borderColor: "black",
         borderWidth: 1,
         data: values,
+        etichetteTesto: labels, // mese dentro la barra
+        testoRuotato: true,
+        mostraValore: true, // km sopra la barra, dove c'è spazio
       },
     ],
   };

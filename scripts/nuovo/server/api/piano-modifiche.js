@@ -42,6 +42,9 @@ const datiAnno = (piano, d) => {
     `Anno ${anno}`,
   );
   const icona = fotoCaricate(d.iconaSid, "icona")[0] || null;
+  const iconaEsistente = d.iconaFile
+    ? path.basename(String(d.iconaFile))
+    : null;
 
   let mese = "Gennaio";
   let km = 0;
@@ -57,7 +60,7 @@ const datiAnno = (piano, d) => {
     corse = interoNonNegativo(d.primoMese.corse, "Corse dell'anno");
     esempio = false;
   }
-  return { anno, colore, icona, mese, km, corse, esempio, ultimo };
+  return { anno, colore, icona, iconaEsistente, mese, km, corse, esempio, ultimo };
 };
 
 // ---------- costruzione del piano ----------

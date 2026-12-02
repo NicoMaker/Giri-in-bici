@@ -23,6 +23,19 @@ body {
   line-height: 1.6;
   color: var(--ink);
   background: var(--bg-1);
+  overflow-x: clip;
+}
+
+/* Sfondo sfumato: uno strato fisso a tutto schermo dietro la pagina.
+   Prima era "background-attachment: fixed" sul body: su telefono/Safari
+   non funziona (e con l'animazione dello sfondo) e scrollando in giù la
+   sfumatura spariva. Così resta sempre visibile, su ogni dispositivo. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background-image:
     radial-gradient(
       1100px 620px at 12% -8%,
@@ -40,8 +53,7 @@ body {
       transparent 62%
     ),
     linear-gradient(180deg, var(--bg-3), var(--bg-2));
-  background-attachment: fixed;
-  overflow-x: clip;
+  background-repeat: no-repeat;
 }
 
 img {
