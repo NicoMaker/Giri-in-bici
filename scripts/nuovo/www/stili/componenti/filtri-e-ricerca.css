@@ -174,15 +174,18 @@
   color: var(--testo-2);
 }
 .ordina {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 .ordina .btn {
+  flex: 1 1 auto;
   justify-content: center;
   border-radius: 999px;
-  min-height: 40px;
-  padding: 8px 12px;
+  min-height: 38px;
+  padding: 7px 14px;
+  font-size: 0.9rem;
+  white-space: nowrap;
 }
 .ordina .btn[aria-pressed="true"],
 .sort-controls .btn[aria-pressed="true"] {

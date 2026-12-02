@@ -57,13 +57,13 @@ const imDisegnaMadonnina = () => {
         el(
           "div",
           { class: "azioni" },
-          imBottoneFile(
-            home.url ? "Sostituisci" : "Aggiungi immagine",
-            "upload",
+          imZona(
+            home.url ? "Sostituisci l'immagine" : "Aggiungi un'immagine",
+            "Trascina qui un file oppure clicca · PNG, JPG, WebP, GIF",
             IM_ACCETTA,
             false,
             imSalvaMadonnina,
-            "btn primario",
+            true,
           ),
           home.url
             ? baBottone("trash", "Elimina", imEliminaMadonnina, "btn danger")
@@ -116,8 +116,13 @@ const imDisegnaCategorie = () => {
               text: `Le immagini nuove vanno in Img/Bici/Intestazione/AI/${c.cartella}/ (la cartella si crea da sola)`,
             }),
           ),
-          imBottoneFile("Aggiungi immagini", "plus", IM_ACCETTA, true, (f) =>
-            baAggiungiIntestazioni(c, f),
+          imZona(
+            "Aggiungi immagini",
+            "Trascina qui più file o clicca",
+            IM_ACCETTA,
+            true,
+            (f) => baAggiungiIntestazioni(c, f),
+            true,
           ),
         ),
         immagini.length

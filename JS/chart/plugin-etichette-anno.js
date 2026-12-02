@@ -1,18 +1,23 @@
 // ============================================================
-// plugin-etichette-anno.js — Scrive l'anno (o il testo scelto) DENTRO i grafici
+// plugin-etichette-anno.js — Scrive nomi e km DENTRO i grafici
 //
-// Prima gli anni si capivano solo dal colore: ora il testo compare
-// anche sopra la fetta, la barra o il punto, così il grafico si legge
-// senza guardare la legenda.
+// Cosa si vede:
+//   Barre      nome (mese/anno) DENTRO la barra, km SOPRA la barra
+//   Linee      km SOPRA ogni punto, nome (mese) SOTTO il punto
+//   Ciambella  nome dentro la fetta, km sotto il nome
+//
+// I km compaiono di default su tutti i grafici a barre, a linea e a
+// ciambella; il testo che si sovrapporrebbe a un altro viene saltato
+// (niente scritte una sopra l'altra).
 //
 // Come si usa (nel dataset di Chart.js):
-//   etichetteTesto: ["2024", "2025", ...]  un testo per ogni fetta/barra/punto
-//   etichettaSerie: "2025"                 un solo testo per tutta la serie
-//                                          (linea: sull'ultimo punto;
-//                                           barre: dentro ogni barra)
-//
-//   testoRuotato: true                     testo sempre in verticale dentro la barra
-//   mostraValore: true                     km sopra ogni barra, solo dove c'è spazio
+//   etichetteTesto: ["Gennaio", ...]   un testo per ogni fetta/barra/punto
+//                                      ("riga1\nriga2" = due righe sotto un punto)
+//   etichettaSerie: "2025"             un solo testo per tutta la serie
+//                                      (linea: sotto l'ultimo punto;
+//                                       barre: dentro ogni barra)
+//   testoRuotato: true                 testo sempre in verticale dentro la barra
+//   mostraValore: false                spegne i km su quel dataset
 //
 // Per spegnerlo in un grafico:  options.plugins.etichetteAnno.display = false
 //
@@ -22,6 +27,15 @@
 (() => {
   "use strict";
   if (typeof Chart === "undefined") return;
+
+  // Un po' di aria sopra la barra/punto piu' alto, cosi' i km ci stanno
+  // sempre (lo zero resta fisso: beginAtZero non viene toccato).
+  try {
+    const lineare = Chart.defaults.scales && Chart.defaults.scales.linear;
+    if (lineare && !lineare.grace) lineare.grace = "18%";
+  } catch {
+    /* versione di Chart.js senza grace: i km restano comunque leggibili */
+  }
 
   // Colore del testo leggibile sopra uno sfondo qualsiasi (hex, rgb, nome CSS).
   const coloreTesto = (sfondo, predefinito) => {
@@ -63,14 +77,51 @@
     return ds.etichettaSerie ? String(ds.etichettaSerie) : "";
   };
 
+  const formatoKm = (v) =>
+    Number(v).toLocaleString("it-IT", { maximumFractionDigits: 1 });
+
   const dimensioneFont = (chart, max = 13, min = 9) =>
     Math.max(min, Math.min(max, Math.round(chart.width / 38)));
 
-  // ---------- ciambella / torta ----------
-  const disegnaArchi = (chart, ctx, ds, meta, font) => {
+  const impostaFont = (ctx, f) => {
+    ctx.font = `700 ${f}px ${Chart.defaults.font.family}`;
+  };
+
+  // ---------- spazio occupato: evita che due scritte si sovrappongano ----------
+  const rettangolo = (cx, cy, w, h) => ({
+    l: cx - w / 2 - 1,
+    r: cx + w / 2 + 1,
+    t: cy - h / 2 - 1,
+    b: cy + h / 2 + 1,
+  });
+  const sovrappone = (occupati, q) =>
+    occupati.some((o) => q.l < o.r && q.r > o.l && q.t < o.b && q.b > o.t);
+
+  // Scrive un testo (con un contorno chiaro/scuro per leggerlo sopra le linee).
+  const scrivi = (ctx, testo, x, y, colore, alone, ruotato) => {
+    ctx.save();
+    ctx.translate(x, y);
+    if (ruotato) ctx.rotate(-Math.PI / 2);
+    if (alone) {
+      ctx.lineWidth = 3;
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = alone;
+      ctx.strokeText(testo, 0, 0);
+    }
+    ctx.fillStyle = colore;
+    ctx.fillText(testo, 0, 0);
+    ctx.restore();
+  };
+
+  // ---------- ciambella / torta: nome + km dentro la fetta ----------
+  const disegnaArchi = (chart, ctx, ds, meta, font, st) => {
+    const conKm = ds.mostraValore !== false;
     meta.data.forEach((arco, i) => {
+      if (arco.hidden) return;
       const testo = testoDi(ds, i);
-      if (!testo || arco.hidden) return;
+      const v = ds.data[i];
+      const km = conKm && v ? formatoKm(v) : "";
+      if (!testo && !km) return;
       const props = arco.getProps(
         ["x", "y", "startAngle", "endAngle", "innerRadius", "outerRadius"],
         true,
@@ -79,149 +130,298 @@
       if (!(ampiezza > 0)) return;
       const raggio = (props.innerRadius + props.outerRadius) / 2;
       const spessore = props.outerRadius - props.innerRadius;
-      const larghezza = ctx.measureText(testo).width;
-      // la fetta deve avere spazio per il testo (corda e spessore)
       const corda = 2 * raggio * Math.sin(Math.min(ampiezza, Math.PI) / 2);
-      if (Math.max(corda, spessore) < Math.min(larghezza, font * 2.2)) return;
-      if (corda < font + 2) return;
       const angolo = (props.startAngle + props.endAngle) / 2;
       const x = props.x + Math.cos(angolo) * raggio;
       const y = props.y + Math.sin(angolo) * raggio;
+
+      impostaFont(ctx, font);
+      const larghezzaNome = testo ? ctx.measureText(testo).width : 0;
+      const larghezzaKm = km ? ctx.measureText(km).width : 0;
+      const ci = (larghezza) =>
+        Math.max(corda, spessore) >= Math.min(larghezza, font * 2.2);
+
       ctx.fillStyle = coloreTesto(perIndice(ds.backgroundColor, i), "#111");
-      ctx.fillText(testo, x, y);
+      // i km stanno SEMPRE dentro la fetta: nome + km su due righe, riducendo
+      // il font (fino a 7px) se la fetta e' piccola; se nemmeno cosi' ci
+      // stanno entrambi, restano i km (anche a font piccolo).
+      if (km) {
+        const entra = (f, righe, nomeSi) => {
+          impostaFont(ctx, f);
+          const w = Math.max(
+            ctx.measureText(km).width,
+            nomeSi ? ctx.measureText(testo).width : 0,
+          );
+          return (
+            corda >= righe * f + 2 && Math.max(corda, spessore) >= Math.min(w, f * 2.2)
+          );
+        };
+        if (testo) {
+          for (let f = font; f >= 7; f--) {
+            if (!entra(f, 2, true)) continue;
+            impostaFont(ctx, f);
+            ctx.fillText(testo, x, y - f * 0.6);
+            ctx.fillText(km, x, y + f * 0.6);
+            return;
+          }
+        }
+        let f = font;
+        while (f > 6 && !entra(f, 1, false)) f--;
+        impostaFont(ctx, f);
+        ctx.fillText(km, x, y);
+        return;
+      }
+      // senza km: solo il nome, come prima
+      if (testo && ci(larghezzaNome) && corda >= font + 2)
+        ctx.fillText(testo, x, y);
     });
   };
 
-  // ---------- barre ----------
-  const disegnaBarre = (chart, ctx, ds, meta, font, area) => {
-    const colorePagina = Chart.defaults.color || "#222";
+  // Prova a far stare un testo sopra la barra: orizzontale (riducendo il
+  // font fino a 8px) oppure in verticale se la barra e' troppo stretta.
+  const misuraSopra = (ctx, testo, font, banda) => {
+    for (let f = font; f >= 8; f--) {
+      impostaFont(ctx, f);
+      const w = ctx.measureText(testo).width;
+      if (w <= banda - 2) return { f, w, h: f, ruotato: false };
+    }
+    const f = Math.max(8, Math.min(font, Math.floor(banda - 2)));
+    impostaFont(ctx, f);
+    return { f, w: ctx.measureText(testo).width, h: f, ruotato: true };
+  };
+
+  // ---------- barre: km e nome DENTRO (km sopra solo se non ci stanno) ----------
+  const disegnaBarre = (chart, ctx, ds, meta, font, st) => {
+    const { area, colorePagina, alone, occupati } = st;
+    const orizzontale = chart.options.indexAxis === "y";
+    const nBarre = chart.data.datasets.filter(
+      (d, k) =>
+        chart.isDatasetVisible(k) && chart.getDatasetMeta(k).type === "bar",
+    ).length;
+    const banda = meta.data.length
+      ? (area.right - area.left) / meta.data.length / Math.max(nBarre, 1)
+      : 0;
+    const conKm = ds.mostraValore !== false;
+
     meta.data.forEach((barra, i) => {
-      const testo = testoDi(ds, i);
       const valore = ds.data[i];
-      if (!testo || valore === null || valore === undefined || valore === 0)
-        return;
+      if (valore === null || valore === undefined) return;
+      const nome = valore === 0 ? "" : testoDi(ds, i);
+      const km = conKm ? formatoKm(valore) : "";
       const p = barra.getProps(["x", "y", "base", "width", "height"], true);
-      const orizzontale = chart.options.indexAxis === "y";
       const lunghezza = orizzontale
         ? Math.abs(p.x - p.base)
         : Math.abs(p.base - p.y);
       const spessore = orizzontale ? p.height : p.width;
-      if (!(lunghezza > 0) || spessore < 8) return;
-      const f = Math.max(8, Math.min(font, Math.floor(spessore - 2)));
-      ctx.font = `700 ${f}px ${Chart.defaults.font.family}`;
-      const larghezza = ctx.measureText(testo).width;
+      if (!(lunghezza > 0) && valore !== 0) return;
       const sfondo = perIndice(ds.backgroundColor, i);
+      const suBarra = coloreTesto(sfondo, "#111");
 
+      // ----- barre orizzontali (non usate oggi, ma restano funzionanti) -----
       if (orizzontale) {
-        const dentro = lunghezza >= larghezza + 8;
-        const cx = dentro
-          ? (p.x + p.base) / 2
-          : Math.max(p.x, p.base) + larghezza / 2 + 4;
-        ctx.fillStyle = dentro ? coloreTesto(sfondo, "#111") : colorePagina;
-        ctx.fillText(testo, cx, p.y);
+        const f = Math.max(8, Math.min(font, Math.floor(spessore - 2)));
+        impostaFont(ctx, f);
+        const lNome = nome ? ctx.measureText(nome).width : 0;
+        const dentro = nome && spessore >= 8 && lunghezza >= lNome + 8;
+        if (dentro) {
+          ctx.fillStyle = suBarra;
+          ctx.fillText(nome, (p.x + p.base) / 2, p.y);
+        }
+        if (km) {
+          const lKm = ctx.measureText(km).width;
+          ctx.fillStyle = colorePagina;
+          ctx.fillText(km, Math.max(p.x, p.base) + lKm / 2 + 4, p.y);
+        }
         return;
       }
 
-      // barra verticale: testo orizzontale se ci sta, altrimenti ruotato
-      const centroY = (p.y + p.base) / 2;
-      ctx.save();
-      if (!ds.testoRuotato && spessore >= larghezza + 6 && lunghezza >= f + 6) {
-        ctx.fillStyle = coloreTesto(sfondo, "#111");
-        ctx.fillText(testo, p.x, centroY);
-      } else if (lunghezza >= larghezza + 8) {
-        ctx.translate(p.x, centroY);
-        ctx.rotate(-Math.PI / 2);
-        ctx.fillStyle = coloreTesto(sfondo, "#111");
-        ctx.fillText(testo, 0, 0);
-      } else if (!ds.mostraValore) {
-        // barra bassa: scrivo sopra la barra (se c'e' posto nel grafico)
-        const sopra = Math.min(p.y, p.base) - larghezza / 2 - 4;
-        if (sopra - larghezza / 2 >= area.top - 2) {
-          ctx.translate(p.x, sopra);
-          ctx.rotate(-Math.PI / 2);
-          ctx.fillStyle = colorePagina;
-          ctx.fillText(testo, 0, 0);
+      // ----- barre verticali -----
+      const cima = Math.min(p.y, p.base);
+      const fondo = Math.max(p.y, p.base);
+      let nomeDentro = false;
+
+      // i km vanno DENTRO la barra, in alto, se c'e' posto (larghezza e altezza)
+      let kmDentro = false;
+      let riserva = 0; // altezza presa dai km in cima alla barra
+      if (km && lunghezza > 0) {
+        for (let f = font; f >= 8 && !kmDentro; f--) {
+          impostaFont(ctx, f);
+          const w = ctx.measureText(km).width;
+          if (spessore >= w + 4 && lunghezza >= f + 8) {
+            scrivi(ctx, km, p.x, cima + f / 2 + 3, suBarra, null, false);
+            kmDentro = true;
+            riserva = f + 6;
+          }
         }
       }
-      ctx.restore();
-    });
-  };
 
-  // ---------- km sopra le barre (solo dove c'e' spazio) ----------
-  const disegnaValoriBarre = (chart, ctx, ds, meta, font, area) => {
-    const colorePagina = Chart.defaults.color || "#222";
-    const n = meta.data.length;
-    const banda = n ? (area.right - area.left) / n : 0;
-    meta.data.forEach((barra, i) => {
-      const v = ds.data[i];
-      if (v === null || v === undefined || v === 0) return;
-      const p = barra.getProps(["x", "y", "base"], true);
-      const testo = Number(v).toLocaleString("it-IT", {
-        maximumFractionDigits: 1,
-      });
-      let f = font;
-      ctx.font = `700 ${f}px ${Chart.defaults.font.family}`;
-      while (f > 9 && ctx.measureText(testo).width > banda - 4) {
-        f -= 1;
-        ctx.font = `700 ${f}px ${Chart.defaults.font.family}`;
+      // il nome si scrive sempre dentro la barra, anche sottile (font fino a 6px),
+      // nello spazio che resta sotto i km
+      const lib = lunghezza - riserva;
+      const centroY = (cima + riserva + fondo) / 2;
+      if (nome && spessore >= 5) {
+        const f0 = Math.max(6, Math.min(font, Math.floor(spessore - 1)));
+        for (let f = f0; f >= 6 && !nomeDentro; f--) {
+          impostaFont(ctx, f);
+          const w = ctx.measureText(nome).width;
+          // orizzontale se ci sta (e non e' richiesto in verticale)
+          if (
+            f === f0 &&
+            !ds.testoRuotato &&
+            spessore >= w + 6 &&
+            lib >= f + 6
+          ) {
+            scrivi(ctx, nome, p.x, centroY, suBarra, null, false);
+            nomeDentro = true;
+          } else if (lib >= w + 8) {
+            scrivi(ctx, nome, p.x, centroY, suBarra, null, true);
+            nomeDentro = true;
+          }
+        }
       }
-      if (ctx.measureText(testo).width > banda - 4) return; // niente spazio
-      const y = Math.min(p.y, p.base) - f / 2 - 3;
-      if (y - f / 2 < area.top - 4) return; // barra piu' alta del grafico
-      ctx.fillStyle = colorePagina;
-      ctx.fillText(testo, p.x, y);
+
+      // ----- sopra la barra: i km solo se dentro non ci stavano; il nome se non entra -----
+      const pila = [];
+      if (km && !kmDentro)
+        pila.push({ testo: km, colore: colorePagina, essenziale: true });
+      // il nome sale sopra la barra solo se e' un nome per barra (es. il mese);
+      // l'anno di una serie, se non entra nella barra sottile, non si ripete
+      if (nome && !nomeDentro && Array.isArray(ds.etichetteTesto))
+        pila.push({ testo: nome, colore: colorePagina });
+
+      let bordo = cima - 3;
+      for (const voce of pila) {
+        const m = misuraSopra(ctx, voce.testo, font, Math.max(banda, 14));
+        const estensione = m.ruotato ? m.w : m.h;
+        let cy = bordo - estensione / 2;
+        const faRect = () =>
+          m.ruotato
+            ? rettangolo(p.x, cy, m.h, m.w)
+            : rettangolo(p.x, cy, m.w, m.h);
+        let rect = faRect();
+        if (voce.essenziale) {
+          // i km non si saltano mai: se c'e' una scritta sopra, salgo un po'
+          for (let t = 0; t < 8 && sovrappone(occupati, rect); t++) {
+            cy -= estensione + 2;
+            rect = faRect();
+          }
+          if (rect.t < 0) {
+            cy += -rect.t; // mai fuori dal canvas
+            rect = faRect();
+          }
+        } else if (rect.t < 0 || sovrappone(occupati, rect)) {
+          break; // il nome sopra la barra si salta se non c'e' posto
+        }
+        impostaFont(ctx, m.f);
+        scrivi(ctx, voce.testo, p.x, cy, voce.colore, alone, m.ruotato);
+        occupati.push(rect);
+        bordo = cy - estensione / 2 - 3;
+      }
     });
   };
 
-  // ---------- linee e punti ----------
-  const disegnaPunti = (chart, ctx, ds, meta, font, area) => {
-    const colorePagina = Chart.defaults.color || "#222";
+  // Un nome lungo (es. "Settembre") se non ci sta diventa "Set";
+  // gli anni e i testi corti restano com'e'.
+  const varianti = (testo) => {
+    const lista = [testo];
+    if (!testo.includes("\n") && testo.length > 4 && !/\d/.test(testo))
+      lista.push(testo.slice(0, 3));
+    return lista;
+  };
+
+  // ---------- linee e punti: km SOPRA, nome SOTTO ----------
+  const disegnaPunti = (chart, ctx, ds, meta, font, st) => {
+    const { area, colorePagina, alone, occupati } = st;
     const colore =
-      (typeof ds.borderColor === "string" && ds.borderColor) || colorePagina;
+      (typeof ds.borderColor === "string" &&
+        ds.borderColor !== "transparent" &&
+        ds.borderColor) ||
+      colorePagina;
+    const conKm = ds.mostraValore !== false;
+    const perPunto = Array.isArray(ds.etichetteTesto);
+    const altezzaRiga = font + 1;
+
     const punti = meta.data
       .map((punto, i) => ({ punto, i, v: ds.data[i] }))
-      .filter((q) => q.v !== null && q.v !== undefined && !q.punto.skip);
+      .filter(
+        (q) =>
+          q.v !== null &&
+          q.v !== undefined &&
+          !q.punto.skip &&
+          Number.isFinite(q.punto.x) &&
+          Number.isFinite(q.punto.y),
+      );
     if (!punti.length) return;
 
-    // un solo testo per tutta la linea: lo scrivo sull'ultimo punto
-    if (!Array.isArray(ds.etichetteTesto)) {
-      const testo = testoDi(ds, 0);
-      if (!testo) return;
-      const ultimo = punti[punti.length - 1].punto;
-      const larghezza = ctx.measureText(testo).width;
-      let x = ultimo.x;
-      x = Math.min(
-        Math.max(x, area.left + larghezza / 2),
-        area.right - larghezza / 2,
-      );
-      const y = Math.max(ultimo.y - font - 2, area.top + font / 2);
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = "rgba(255,255,255,.85)";
-      ctx.strokeText(testo, x, y);
-      ctx.fillStyle = colore === "transparent" ? colorePagina : colore;
-      ctx.fillText(testo, x, y);
-      return;
+    const raggio = (punto) =>
+      (punto.options && Number(punto.options.radius)) || 4;
+    const dentroX = (x, w) =>
+      Math.min(Math.max(x, area.left + w / 2), area.right - w / 2);
+
+    // 1) km sopra il punto (se in alto non c'e' posto, sotto)
+    const cimaKm = new Map(); // indice punto -> bordo alto della scritta dei km
+    if (conKm) {
+      impostaFont(ctx, font);
+      for (const { punto, i, v } of punti) {
+        const testo = formatoKm(v);
+        const w = ctx.measureText(testo).width;
+        const x = dentroX(punto.x, w);
+        let y = punto.y - raggio(punto) - font / 2 - 3;
+        if (y - font / 2 < 1) y = punto.y + raggio(punto) + font / 2 + 3;
+        let rect = rettangolo(x, y, w, font);
+        // i km non si saltano mai: se c'e' una scritta, salgo un po'
+        for (let t = 0; t < 8 && sovrappone(occupati, rect); t++) {
+          y -= font + 2;
+          rect = rettangolo(x, y, w, font);
+        }
+        if (rect.t < 0) {
+          y += -rect.t;
+          rect = rettangolo(x, y, w, font);
+        }
+        scrivi(ctx, testo, x, y, colorePagina, alone, false);
+        occupati.push(rect);
+        cimaKm.set(i, rect.t);
+      }
     }
 
-    // un testo per punto: salto quelli che si sovrapporrebbero
-    let finoA = -Infinity;
-    for (const { punto, i } of punti) {
-      const testo = testoDi(ds, i);
+    // 2) nome sotto il punto (se sotto non c'e' posto, sopra i km)
+    const daScrivere = perPunto
+      ? punti
+      : [punti[punti.length - 1]]; // etichetta di serie: solo l'ultimo punto
+    impostaFont(ctx, font);
+    for (const { punto, i } of daScrivere) {
+      const testo = testoDi(ds, perPunto ? i : 0);
       if (!testo) continue;
-      const larghezza = ctx.measureText(testo).width;
-      const sinistra = punto.x - larghezza / 2;
-      if (sinistra < finoA + 4) continue;
-      const x = Math.min(
-        Math.max(punto.x, area.left + larghezza / 2),
-        area.right - larghezza / 2,
-      );
-      const y = Math.max(punto.y - font - 4, area.top + font / 2);
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = "rgba(255,255,255,.85)";
-      ctx.strokeText(testo, x, y);
-      ctx.fillStyle = colorePagina;
-      ctx.fillText(testo, x, y);
-      finoA = x + larghezza / 2;
+      for (const variante of varianti(testo)) {
+        const righe = variante.split("\n");
+        const w = Math.max(...righe.map((r) => ctx.measureText(r).width));
+        const h = righe.length * altezzaRiga;
+        const x = dentroX(punto.x, w);
+        let y = punto.y + raggio(punto) + h / 2 + 3;
+        if (y + h / 2 > area.bottom - 1) {
+          // punto vicino all'asse: il nome va sopra i km
+          const cima = cimaKm.has(i)
+            ? cimaKm.get(i)
+            : punto.y - raggio(punto) - 3;
+          y = cima - h / 2 - 2;
+        }
+        const rect = rettangolo(x, y, w, h);
+        if (rect.t < 0 || sovrappone(occupati, rect)) continue;
+        const col = perPunto ? colorePagina : colore;
+        righe.forEach((riga, k) => {
+          scrivi(
+            ctx,
+            riga,
+            x,
+            y - h / 2 + altezzaRiga * (k + 0.5),
+            col,
+            alone,
+            false,
+          );
+        });
+        occupati.push(rect);
+        break;
+      }
     }
   };
 
@@ -233,35 +433,39 @@
       if (!area) return;
       const font = (opzioni && opzioni.size) || dimensioneFont(chart);
       const ctx = chart.ctx;
+      const colorePagina = Chart.defaults.color || "#222";
+      const st = {
+        area,
+        colorePagina,
+        // contorno chiaro se il testo e' scuro, scuro se il testo e' chiaro
+        alone:
+          coloreTesto(colorePagina, "#111") === "#fff"
+            ? "rgba(255,255,255,.85)"
+            : "rgba(0,0,0,.6)",
+        occupati: [],
+      };
 
       chart.data.datasets.forEach((ds, indice) => {
-        if (
-          !ds ||
-          (!ds.etichetteTesto && !ds.etichettaSerie && !ds.mostraValore)
-        )
-          return;
+        if (!ds) return;
         if (!chart.isDatasetVisible(indice)) return;
         const meta = chart.getDatasetMeta(indice);
         if (!meta || !meta.data || meta.hidden) return;
 
         ctx.save();
-        ctx.font = `700 ${font}px ${Chart.defaults.font.family}`;
+        impostaFont(ctx, font);
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        // il testo non esce mai dall'area del grafico
+        // il testo non esce mai dal canvas
         ctx.beginPath();
         ctx.rect(0, 0, chart.width, chart.height);
         ctx.clip();
         try {
           if (meta.type === "doughnut" || meta.type === "pie")
-            disegnaArchi(chart, ctx, ds, meta, font);
-          else if (meta.type === "bar") {
-            if (ds.etichetteTesto || ds.etichettaSerie)
-              disegnaBarre(chart, ctx, ds, meta, font, area);
-            if (ds.mostraValore)
-              disegnaValoriBarre(chart, ctx, ds, meta, font, area);
-          } else if (meta.type === "line")
-            disegnaPunti(chart, ctx, ds, meta, font, area);
+            disegnaArchi(chart, ctx, ds, meta, font, st);
+          else if (meta.type === "bar")
+            disegnaBarre(chart, ctx, ds, meta, font, st);
+          else if (meta.type === "line")
+            disegnaPunti(chart, ctx, ds, meta, font, st);
         } catch (errore) {
           console.warn("etichetteAnno:", errore);
         }

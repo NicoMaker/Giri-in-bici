@@ -39,6 +39,7 @@ window.Stagioni = window.Stagioni || {};
             pointHoverRadius: 8,
             tension: 0.35,
             fill: false,
+            etichetteTesto: labels, // stagione sotto il punto, km sopra
           },
         ],
       },
@@ -93,6 +94,7 @@ window.Stagioni = window.Stagioni || {};
             borderColor: S.CHART_CONFIG.borderColor || "black",
             borderWidth: S.CHART_CONFIG.borderWidth || 1,
             data: chartData,
+            etichetteTesto: labels, // stagione dentro la fetta, km sotto
           },
         ],
       },

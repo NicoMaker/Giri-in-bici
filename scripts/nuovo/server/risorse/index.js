@@ -45,6 +45,7 @@ const PACCHETTI = {
       "bandiere/bandiere-parte3.js",
       "bici/bici.js",
       "bici/bici-parte2.js",
+      "immagini/zona-caricamento.js",
       "immagini/immagini.js",
       "immagini/immagini-parte2.js",
       "immagini/immagini-bandiere.js",

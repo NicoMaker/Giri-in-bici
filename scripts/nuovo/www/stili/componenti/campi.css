@@ -559,3 +559,38 @@ a.ride-tag:hover {
 .gi-scegli:disabled img {
   opacity: 0.8;
 }
+
+/* campo "scegli file": stesso stile della zona di caricamento */
+input[type="file"] {
+  width: 100%;
+  padding: 8px;
+  border: 2px dashed color-mix(in srgb, var(--accento-2) 40%, var(--bordo));
+  border-radius: var(--r-m);
+  background: color-mix(in srgb, var(--accento-2) 5%, var(--carta));
+  color: var(--testo-2);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+input[type="file"]:hover {
+  border-color: var(--accento-2);
+  background: color-mix(in srgb, var(--accento-2) 10%, var(--carta));
+}
+input[type="file"]::file-selector-button {
+  margin-right: 12px;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--sfumatura);
+  color: var(--accento-testo);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.18s;
+}
+input[type="file"]::file-selector-button:hover {
+  filter: brightness(1.08);
+}

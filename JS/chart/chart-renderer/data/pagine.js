@@ -123,6 +123,7 @@ UniversalChartRenderer.prototype.processYearData = async (data, chartType) => {
           pointHoverRadius: 8,
           tension: 0.35,
           fill: false,
+          etichetteTesto: labels, // mese sotto il punto, km sopra
         },
       ],
     };
@@ -137,9 +138,8 @@ UniversalChartRenderer.prototype.processYearData = async (data, chartType) => {
         borderColor: "black",
         borderWidth: 1,
         data: values,
-        etichetteTesto: labels, // mese dentro la barra
+        etichetteTesto: labels, // mese dentro la barra, km sopra
         testoRuotato: true,
-        mostraValore: true, // km sopra la barra, dove c'è spazio
       },
     ],
   };

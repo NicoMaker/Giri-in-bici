@@ -36,8 +36,8 @@
 }
 .scheda {
   min-width: 0;
-  padding: clamp(18px, 2.4vw, 28px);
-  border: 1px solid var(--bordo);
+  padding: clamp(18px, 2.4vw, 30px);
+  border: 1px solid color-mix(in srgb, var(--bordo) 80%, transparent);
   border-radius: var(--r-l);
   background: var(--carta);
   box-shadow: var(--ombra);
@@ -51,13 +51,10 @@
 .barra-sezione {
   /* resta sempre visibile sotto la testata: dice in che sezione sei e tiene a portata i pulsanti principali */
   position: sticky;
-  top: calc(var(--altezza-testata) + 8px);
+  top: calc(var(--altezza-testata) - 1px);
   z-index: 20;
-  padding-block: 12px;
-  /* riempie la fessura sopra la barra, così la lista non si vede passare tra testata e titolo */
-  box-shadow:
-    0 -8px 0 0 var(--sfondo),
-    var(--ombra);
+  padding-block: 14px;
+  box-shadow: var(--ombra);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -103,7 +100,7 @@
 /* Filtri fissi: ricerca, conteggio e barra di selezione restano sotto la barra del titolo mentre scorri la lista. */
 .filtri-fissi {
   position: sticky;
-  top: calc(var(--altezza-testata) + var(--altezza-barra, 0px) + 8px);
+  top: calc(var(--altezza-testata) + var(--altezza-barra, 0px) - 1px);
   z-index: 15;
   margin: 0 0 14px;
   padding: 10px 0 2px;
@@ -356,4 +353,25 @@
   color: var(--testo-2);
   font-size: 0.9rem;
   text-align: center;
+}
+
+/* titoli delle schede: icona in tessera colorata, ben staccata dal testo */
+.scheda > h2[data-ico],
+.scheda > .scheda-testa h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+}
+.scheda > h2[data-ico] .ico {
+  width: 1.9em;
+  height: 1.9em;
+  padding: 0.42em;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--accento) 14%, var(--carta-2));
+  color: var(--accento);
+}
+.scheda > h2[data-ico] + .sotto {
+  margin-top: -2px;
 }
