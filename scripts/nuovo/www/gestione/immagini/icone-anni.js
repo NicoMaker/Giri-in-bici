@@ -16,7 +16,8 @@ const iaCarica = async () => {
   iaDisegna();
 };
 // Dopo ogni modifica ricarico tutta la sezione Immagini (le miniature cambiano anche là sotto).
-const iaFatto = () => (typeof imCarica === "function" ? imCarica() : iaCarica());
+const iaFatto = () =>
+  typeof imCarica === "function" ? imCarica() : iaCarica();
 const iaImposta = (corpo) =>
   chiama("/api/gestione/icone-anni/imposta", corpo, iaFatto);
 
@@ -50,7 +51,8 @@ const iaCaricaFile = async (anno, [file]) => {
 const iaGalleria = (a) => {
   const g = galleriaImmagini({
     vuoto: `Nessuna icona in ${iaDati.cartella}: caricane una o creala con l'anno.`,
-    onCambio: ([file]) => file && file !== a.file && iaImposta({ anno: a.anno, file }),
+    onCambio: ([file]) =>
+      file && file !== a.file && iaImposta({ anno: a.anno, file }),
     onElimina: (v) => {
       const i = iaImmagine(v.file);
       return iaElimina(v.file, i ? i.usatoDa : []);
@@ -73,7 +75,11 @@ const iaScheda = (a) => {
   const usatoDa = a.file ? [a.anno] : [];
   const anteprima = img
     ? el("img", { class: "ia-img", src: img.src, alt: `Icona ${a.anno}` })
-    : el("span", { class: "ia-img ia-manca", title: "Icona mancante" }, ico("alert"));
+    : el(
+        "span",
+        { class: "ia-img ia-manca", title: "Icona mancante" },
+        ico("alert"),
+      );
   return el(
     "article",
     { class: "ia-scheda" },
@@ -92,7 +98,10 @@ const iaScheda = (a) => {
           title: `Colore dell'anno ${a.colore}`,
         }),
         !a.esiste && a.file
-          ? el("small", { class: "aiuto", text: "Il file non c'è nella cartella." })
+          ? el("small", {
+              class: "aiuto",
+              text: "Il file non c'è nella cartella.",
+            })
           : null,
       ),
     ),
@@ -130,10 +139,7 @@ const iaDisegna = () => {
   if (!box) return;
   box.replaceChildren(
     ...(iaDati.anni.length
-      ? iaDati.anni
-          .slice()
-          .reverse()
-          .map(iaScheda)
+      ? iaDati.anni.slice().reverse().map(iaScheda)
       : [el("p", { class: "sotto", text: "Nessun anno nelle statistiche." })]),
   );
 };

@@ -9,7 +9,8 @@
 const { creaIconaAnno } = require("../../immagini/icona-anno");
 
 const ICA_FILE = /\.(?:png|jpe?g|webp|gif)$/i;
-const ICA_LINK = /(<link\s+rel="icon"\s+href="\/img\/Statistiche\/Anni\/)([^"]+)(")/i;
+const ICA_LINK =
+  /(<link\s+rel="icon"\s+href="\/img\/Statistiche\/Anni\/)([^"]+)(")/i;
 const icaCartella = () => `${cartellaImmagini()}/Statistiche/Anni`;
 const icaPagina = (anno) => `Statistiche/Anni/${anno}.html`;
 
@@ -31,7 +32,9 @@ const icaDatiAnno = (anno) => {
 // Nome del file di icona collegato nella pagina dell'anno (null se manca il link).
 const icaCorrente = (anno, html) => {
   const m = ICA_LINK.exec(
-    html === undefined ? fs.readFileSync(assoluto(icaPagina(anno)), "utf8") : html,
+    html === undefined
+      ? fs.readFileSync(assoluto(icaPagina(anno)), "utf8")
+      : html,
   );
   return m ? decodeURIComponent(m[2]) : null;
 };
@@ -65,7 +68,9 @@ const iconeAnniPresenti = () => {
 const icaPreparaFile = (d, dati, modifiche) => {
   const cartella = icaCartella();
   const altriUsano = (nome) =>
-    iconeAnniPresenti().anni.some((a) => a.anno !== dati.anno && a.file === nome);
+    iconeAnniPresenti().anni.some(
+      (a) => a.anno !== dati.anno && a.file === nome,
+    );
   if (d.file) {
     const nome = nomeFileImmagine(d.file, ICA_FILE);
     if (!fs.existsSync(assoluto(`${cartella}/${nome}`)))
@@ -86,7 +91,8 @@ const icaPreparaFile = (d, dati, modifiche) => {
   }
   // <anno>.<ext>; se quel nome serve a un altro anno ne cerco uno libero
   let nome = `${dati.anno}.${estensione}`;
-  for (let n = 2; altriUsano(nome); n++) nome = `${dati.anno}-${n}.${estensione}`;
+  for (let n = 2; altriUsano(nome); n++)
+    nome = `${dati.anno}-${n}.${estensione}`;
   modifiche.set(`${cartella}/${nome}`, buffer);
   return { nome, nuovo: true };
 };
@@ -139,10 +145,16 @@ const eliminaIconaAnno = (d) => {
         `${nome} è già l'icona creata in automatico per il ${a.anno}: scegline prima un'altra.`,
       );
     if (!fs.existsSync(assoluto(`${cartella}/${automatica}`)))
-      modifiche.set(`${cartella}/${automatica}`, creaIconaAnno(a.anno, a.colore));
+      modifiche.set(
+        `${cartella}/${automatica}`,
+        creaIconaAnno(a.anno, a.colore),
+      );
     modifiche.set(
       icaPagina(a.anno),
-      icaImposta(fs.readFileSync(assoluto(icaPagina(a.anno)), "utf8"), automatica),
+      icaImposta(
+        fs.readFileSync(assoluto(icaPagina(a.anno)), "utf8"),
+        automatica,
+      ),
     );
   }
   if (modifiche.size) scriviTransazione(modifiche);

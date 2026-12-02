@@ -30,7 +30,10 @@
       c.fillStyle = "#000";
       c.fillStyle = String(sfondo);
       const v = c.fillStyle; // il browser lo riscrive come #rrggbb o rgba(...)
-      let r, g, b, a = 1;
+      let r,
+        g,
+        b,
+        a = 1;
       if (v.startsWith("#")) {
         r = parseInt(v.slice(1, 3), 16);
         g = parseInt(v.slice(3, 5), 16);
@@ -84,10 +87,7 @@
       const angolo = (props.startAngle + props.endAngle) / 2;
       const x = props.x + Math.cos(angolo) * raggio;
       const y = props.y + Math.sin(angolo) * raggio;
-      ctx.fillStyle = coloreTesto(
-        perIndice(ds.backgroundColor, i),
-        "#111",
-      );
+      ctx.fillStyle = coloreTesto(perIndice(ds.backgroundColor, i), "#111");
       ctx.fillText(testo, x, y);
     });
   };
@@ -156,7 +156,9 @@
       const v = ds.data[i];
       if (v === null || v === undefined || v === 0) return;
       const p = barra.getProps(["x", "y", "base"], true);
-      const testo = Number(v).toLocaleString("it-IT", { maximumFractionDigits: 1 });
+      const testo = Number(v).toLocaleString("it-IT", {
+        maximumFractionDigits: 1,
+      });
       let f = font;
       ctx.font = `700 ${f}px ${Chart.defaults.font.family}`;
       while (f > 9 && ctx.measureText(testo).width > banda - 4) {
@@ -188,7 +190,10 @@
       const ultimo = punti[punti.length - 1].punto;
       const larghezza = ctx.measureText(testo).width;
       let x = ultimo.x;
-      x = Math.min(Math.max(x, area.left + larghezza / 2), area.right - larghezza / 2);
+      x = Math.min(
+        Math.max(x, area.left + larghezza / 2),
+        area.right - larghezza / 2,
+      );
       const y = Math.max(ultimo.y - font - 2, area.top + font / 2);
       ctx.lineWidth = 3;
       ctx.strokeStyle = "rgba(255,255,255,.85)";
@@ -230,7 +235,10 @@
       const ctx = chart.ctx;
 
       chart.data.datasets.forEach((ds, indice) => {
-        if (!ds || (!ds.etichetteTesto && !ds.etichettaSerie && !ds.mostraValore))
+        if (
+          !ds ||
+          (!ds.etichetteTesto && !ds.etichettaSerie && !ds.mostraValore)
+        )
           return;
         if (!chart.isDatasetVisible(indice)) return;
         const meta = chart.getDatasetMeta(indice);
@@ -242,12 +250,7 @@
         ctx.textBaseline = "middle";
         // il testo non esce mai dall'area del grafico
         ctx.beginPath();
-        ctx.rect(
-          0,
-          0,
-          chart.width,
-          chart.height,
-        );
+        ctx.rect(0, 0, chart.width, chart.height);
         ctx.clip();
         try {
           if (meta.type === "doughnut" || meta.type === "pie")
@@ -257,8 +260,7 @@
               disegnaBarre(chart, ctx, ds, meta, font, area);
             if (ds.mostraValore)
               disegnaValoriBarre(chart, ctx, ds, meta, font, area);
-          }
-          else if (meta.type === "line")
+          } else if (meta.type === "line")
             disegnaPunti(chart, ctx, ds, meta, font, area);
         } catch (errore) {
           console.warn("etichetteAnno:", errore);

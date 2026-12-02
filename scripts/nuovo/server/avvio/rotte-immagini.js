@@ -4,7 +4,10 @@
 const MAX_IMMAGINI_JSON = 24 * 1024 * 1024;
 const rotteImmagini = async (req, res, url) => {
   const p = url.pathname;
-  if (!p.startsWith("/api/gestione/immagini") && !p.startsWith("/api/gestione/icone-anni"))
+  if (
+    !p.startsWith("/api/gestione/immagini") &&
+    !p.startsWith("/api/gestione/icone-anni")
+  )
     return false;
   if (req.method === "GET" && p === "/api/gestione/immagini")
     return risposto(res, 200, gestione.elencoImmaginiSito());

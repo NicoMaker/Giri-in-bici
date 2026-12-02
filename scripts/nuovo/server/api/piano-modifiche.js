@@ -60,7 +60,17 @@ const datiAnno = (piano, d) => {
     corse = interoNonNegativo(d.primoMese.corse, "Corse dell'anno");
     esempio = false;
   }
-  return { anno, colore, icona, iconaEsistente, mese, km, corse, esempio, ultimo };
+  return {
+    anno,
+    colore,
+    icona,
+    iconaEsistente,
+    mese,
+    km,
+    corse,
+    esempio,
+    ultimo,
+  };
 };
 
 // ---------- costruzione del piano ----------

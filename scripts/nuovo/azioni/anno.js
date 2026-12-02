@@ -24,42 +24,59 @@ const applicaAnno = (piano, d) => {
   // 3) file <anno>.jpg/.png... già presente in cartella  4) icona creata con l'anno sul colore.
   const img = cartellaImg();
   const cartellaIcone = `${img}/Statistiche/Anni`;
-  const linkIcona = /(<link\s+rel="icon"\s+href="\/img\/Statistiche\/Anni\/)[^"]+(")/i;
+  const linkIcona =
+    /(<link\s+rel="icon"\s+href="\/img\/Statistiche\/Anni\/)[^"]+(")/i;
   if (!linkIcona.test(nuovoHtml))
     throw new Error(
       `Nel modello ${modello} non trovo il link dell'icona dell'anno.`,
     );
   const nomeIcona = (nome) => nome.replace(/[^\w.\- ]/g, "_");
   let fileIcona;
-  const presente = (n) => fs.existsSync(piano.assoluto(`${cartellaIcone}/${n}`));
+  const presente = (n) =>
+    fs.existsSync(piano.assoluto(`${cartellaIcone}/${n}`));
   if (d.iconaEsistente) {
     if (!presente(d.iconaEsistente))
-      throw new Error(`L'icona ${d.iconaEsistente} non c'è in ${cartellaIcone}.`);
+      throw new Error(
+        `L'icona ${d.iconaEsistente} non c'è in ${cartellaIcone}.`,
+      );
     fileIcona = d.iconaEsistente;
-    piano.note.push(`Uso l'icona già presente ${cartellaIcone}/${fileIcona} (nessuna copia).`);
+    piano.note.push(
+      `Uso l'icona già presente ${cartellaIcone}/${fileIcona} (nessuna copia).`,
+    );
   } else if (d.icona) {
     fileIcona = `${d.anno}.jpg`;
     if (presente(fileIcona))
       throw new Error(
         `${cartellaIcone}/${fileIcona} esiste già: sceglila dalle icone presenti, oppure eliminala dalla sezione Immagini.`,
       );
-    piano.creaBinario(`${cartellaIcone}/${fileIcona}`, fs.readFileSync(d.icona));
+    piano.creaBinario(
+      `${cartellaIcone}/${fileIcona}`,
+      fs.readFileSync(d.icona),
+    );
   } else {
     const gia = ["jpg", "jpeg", "png", "webp"]
       .map((e) => `${d.anno}.${e}`)
       .find(presente);
     if (gia) {
       fileIcona = gia;
-      piano.note.push(`In ${cartellaIcone} c'è già ${gia}: la uso come icona del ${d.anno}.`);
+      piano.note.push(
+        `In ${cartellaIcone} c'è già ${gia}: la uso come icona del ${d.anno}.`,
+      );
     } else {
       fileIcona = `${d.anno}.png`;
-      piano.creaBinario(`${cartellaIcone}/${fileIcona}`, creaIconaAnno(d.anno, d.colore));
+      piano.creaBinario(
+        `${cartellaIcone}/${fileIcona}`,
+        creaIconaAnno(d.anno, d.colore),
+      );
       piano.promemoria.push(
         `Icona del ${d.anno} creata in ${cartellaIcone}/${fileIcona} (l'anno scritto sul colore ${d.colore}). Puoi cambiarla quando vuoi dalla sezione Immagini › Icone degli anni.`,
       );
     }
   }
-  nuovoHtml = nuovoHtml.replace(linkIcona, (_, a, c) => a + encodeURI(nomeIcona(fileIcona)) + c);
+  nuovoHtml = nuovoHtml.replace(
+    linkIcona,
+    (_, a, c) => a + encodeURI(nomeIcona(fileIcona)) + c,
+  );
   piano.crea(`Statistiche/Anni/${d.anno}.html`, nuovoHtml);
   if (d.esempio) piano.esempio = true;
 
