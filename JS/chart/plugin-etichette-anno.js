@@ -19,6 +19,8 @@
 //   testoRuotato: true                 testo sempre in verticale dentro la barra
 //   mostraValore: false                spegne i km su quel dataset
 //
+//   options.plugins.etichetteAnno.unita = ""     toglie "km" accanto ai numeri (di default c'e')
+//
 // Per spegnerlo in un grafico:  options.plugins.etichetteAnno.display = false
 //
 // Dipendenze: Chart.js (caricato prima di questo file)
@@ -77,8 +79,12 @@
     return ds.etichettaSerie ? String(ds.etichettaSerie) : "";
   };
 
+  // unita' scritta accanto ai numeri (es. " km"): arriva da
+  // options.plugins.etichetteAnno.unita e vale per il grafico che si sta disegnando.
+  let unitaCorrente = "";
   const formatoKm = (v) =>
-    Number(v).toLocaleString("it-IT", { maximumFractionDigits: 1 });
+    Number(v).toLocaleString("it-IT", { maximumFractionDigits: 1 }) +
+    unitaCorrente;
 
   const dimensioneFont = (chart, max = 13, min = 9) =>
     Math.max(min, Math.min(max, Math.round(chart.width / 38)));
@@ -153,8 +159,7 @@
             nomeSi ? ctx.measureText(testo).width : 0,
           );
           return (
-            corda >= righe * f + 2 &&
-            Math.max(corda, spessore) >= Math.min(w, f * 2.2)
+            corda >= righe * f + 2 && Math.max(corda, spessore) >= Math.min(w, f * 2.2)
           );
         };
         if (testo) {
@@ -386,7 +391,9 @@
     }
 
     // 2) nome sotto il punto (se sotto non c'e' posto, sopra i km)
-    const daScrivere = perPunto ? punti : [punti[punti.length - 1]]; // etichetta di serie: solo l'ultimo punto
+    const daScrivere = perPunto
+      ? punti
+      : [punti[punti.length - 1]]; // etichetta di serie: solo l'ultimo punto
     impostaFont(ctx, font);
     for (const { punto, i } of daScrivere) {
       const testo = testoDi(ds, perPunto ? i : 0);
@@ -430,6 +437,9 @@
       if (opzioni && opzioni.display === false) return;
       const area = chart.chartArea;
       if (!area) return;
+      // di default " km" (tutti i grafici del sito misurano km); "" lo spegne
+      unitaCorrente =
+        opzioni && typeof opzioni.unita === "string" ? opzioni.unita : " km";
       const font = (opzioni && opzioni.size) || dimensioneFont(chart);
       const ctx = chart.ctx;
       const colorePagina = Chart.defaults.color || "#222";

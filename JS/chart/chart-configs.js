@@ -42,7 +42,7 @@ const ChartConfigs = {
         y: {
           beginAtZero: true,
           title: { display: true, text: "Chilometri" },
-          ticks: { callback: (value) => formatItalianNumber(value) },
+          ticks: { callback: (value) => `${formatItalianNumber(value)} km` },
         },
         x: { title: { display: true } },
       },
@@ -72,7 +72,7 @@ const ChartConfigs = {
         y: {
           beginAtZero: true,
           title: { display: true, text: "Chilometri" },
-          ticks: { callback: (value) => formatItalianNumber(value) },
+          ticks: { callback: (value) => `${formatItalianNumber(value)} km` },
         },
         x: { title: { display: true } },
       },

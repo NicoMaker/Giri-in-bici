@@ -98,8 +98,8 @@ window.StoricoMensile = window.StoricoMensile || {};
         const tdVal = document.createElement("td");
         tdVal.textContent = visibile
           ? raw > 0
-            ? formatNumber(raw)
-            : "0"
+            ? `${formatNumber(raw)} km`
+            : "0 km"
           : "—";
         tdVal.className = visibile && raw !== 0 ? "valore" : "valore zero";
         row.appendChild(tdVal);
@@ -146,7 +146,7 @@ window.StoricoMensile = window.StoricoMensile || {};
 
     totals.forEach((total, yearIndex) => {
       const tdTot = document.createElement("td");
-      tdTot.textContent = formatNumber(total);
+      tdTot.textContent = `${formatNumber(total)} km`;
       tdTot.className = "valore totale-valore";
       footRow.appendChild(tdTot);
 

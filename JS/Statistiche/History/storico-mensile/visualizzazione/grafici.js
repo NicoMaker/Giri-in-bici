@@ -16,7 +16,8 @@ window.StoricoMensile = window.StoricoMensile || {};
       scales: {
         y: {
           beginAtZero: true,
-          ticks: { callback: (value) => formatNumber(value) },
+          title: { display: true, text: "Chilometri (km)" },
+          ticks: { callback: (value) => `${formatNumber(value)} km` },
         },
         x: {
           title: { display: true, text: "Mesi" },
@@ -28,10 +29,12 @@ window.StoricoMensile = window.StoricoMensile || {};
             label: (context) => {
               const label = context.dataset.label || "";
               const value = context.parsed.y;
-              return `${label}: ${formatNumber(value)}`;
+              return `${label}: ${formatNumber(value)} km`;
             },
           },
         },
+        // i km scritti dentro il grafico portano la loro unita'
+        etichetteAnno: { unita: " km" },
       },
     },
   });
