@@ -101,7 +101,11 @@ const leggiColore = (valore) => {
 
   // rgb(...) / rgba(...)  oppure semplicemente "255, 0, 96"
   const funz = v.match(/^(rgba?|hsla?)\(\s*([^)]*?)\s*\)$/);
-  const tipo = funz ? funz[1].slice(0, 3) : /^[\d.%\s,+-]+$/.test(v) ? "rgb" : null;
+  const tipo = funz
+    ? funz[1].slice(0, 3)
+    : /^[\d.%\s,+-]+$/.test(v)
+      ? "rgb"
+      : null;
   if (!tipo) return null;
   const p = parti(funz ? funz[2] : v);
   if (p.length < 3 || p.length > 4) return null;

@@ -49,13 +49,17 @@ const aHex = (c) => {
 // Colore scritto a mano (#esadecimale, rgb(), hsl(), "255,0,96", nome CSS) -> "#rrggbb"
 // oppure "#rrggbbaa" se c'è trasparenza. Se non è un colore valido torna null.
 const coloreCompleto = (testo) => {
-  let v = String(testo || "").trim().toLowerCase();
+  let v = String(testo || "")
+    .trim()
+    .toLowerCase();
   if (!v) return null;
   if (/^[0-9a-f]{3,4}$|^[0-9a-f]{6}$|^[0-9a-f]{8}$/.test(v)) v = `#${v}`;
-  if (/^\d+(\.\d+)?\s*,\s*\d+(\.\d+)?\s*,\s*\d+(\.\d+)?$/.test(v)) v = `rgb(${v})`;
+  if (/^\d+(\.\d+)?\s*,\s*\d+(\.\d+)?\s*,\s*\d+(\.\d+)?$/.test(v))
+    v = `rgb(${v})`;
   const hex = v.match(/^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/);
   if (hex) {
-    const h = hex[1].length <= 4 ? [...hex[1]].map((x) => x + x).join("") : hex[1];
+    const h =
+      hex[1].length <= 4 ? [...hex[1]].map((x) => x + x).join("") : hex[1];
     return `#${h}`;
   }
   if (!CSS.supports("color", v)) return null;
@@ -75,7 +79,10 @@ const coloreCompleto = (testo) => {
 // esadecimale, rgb, hsl o nome CSS. I due restano sincronizzati e input.value
 // restituisce il colore completo (anche con trasparenza). Torna il contenitore da inserire.
 const conTesto = (input) => {
-  const nativo = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value");
+  const nativo = Object.getOwnPropertyDescriptor(
+    HTMLInputElement.prototype,
+    "value",
+  );
   const leggiPicker = () => nativo.get.call(input);
   let pieno = null; // colore con trasparenza, che il selettore non può mostrare
   let interno = false; // true mentre sono io a scatenare gli eventi
@@ -85,7 +92,8 @@ const conTesto = (input) => {
     placeholder: "#ff0060, rgb(255, 0, 96)…",
     spellcheck: "false",
     autocomplete: "off",
-    "aria-label": input.getAttribute("aria-label") || "Colore (scrivilo a mano)",
+    "aria-label":
+      input.getAttribute("aria-label") || "Colore (scrivilo a mano)",
   });
   const applica = (colore) => {
     pieno = colore.length > 7 ? colore : null;
@@ -156,7 +164,8 @@ const campoColore = (etichetta, usati) => {
       v && CSS.supports("color", v) ? v : "transparent";
     const valido = v && CSS.supports("color", v);
     const doppio =
-      valido && usati.some((u) => aHex(u).toLowerCase() === aHex(v).toLowerCase());
+      valido &&
+      usati.some((u) => aHex(u).toLowerCase() === aHex(v).toLowerCase());
     nota.className = doppio ? "aiuto avv" : "aiuto";
     nota.textContent = doppio
       ? "Questo colore è già usato da un altro periodo."
