@@ -1,9 +1,4 @@
-const zonaFile = ({
-  multiplo,
-  titolo,
-  sotto,
-  presenti,
-}) => {
+const zonaFile = ({ multiplo, titolo, sotto, presenti }) => {
   let files = [];
   const input = el("input", {
     type: "file",

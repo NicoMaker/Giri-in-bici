@@ -81,8 +81,10 @@ window.GraficoTotale = window.GraficoTotale || {};
   function mostra(elenco) {
     box.querySelector(".colpo").hidden = vista !== "colpo";
     elenco.hidden = vista !== "elenco";
-    box.querySelectorAll("[data-vista]").forEach((b) =>
-      b.setAttribute("aria-pressed", String(b.dataset.vista === vista)),
-    );
+    box
+      .querySelectorAll("[data-vista]")
+      .forEach((b) =>
+        b.setAttribute("aria-pressed", String(b.dataset.vista === vista)),
+      );
   }
 })(window.GraficoTotale);

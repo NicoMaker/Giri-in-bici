@@ -164,7 +164,10 @@
       const dentro = p.riquadro.contains(attivo);
       const libero = !attivo || attivo === document.body;
       const frecciaLaterale = e.key.startsWith("Arrow");
-      if (!dentro && !(libero && frecciaLaterale && visibileAbbastanza(p.vista)))
+      if (
+        !dentro &&
+        !(libero && frecciaLaterale && visibileAbbastanza(p.vista))
+      )
         continue;
       e.preventDefault();
       const v = p.vista;

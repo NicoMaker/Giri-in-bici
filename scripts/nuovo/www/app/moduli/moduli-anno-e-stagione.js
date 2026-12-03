@@ -39,10 +39,7 @@ moduli.stagione = () => {
   const costruisci = (chiave) => {
     const s = stato.stagioni[chiave];
     periodo.value = periodoProposto(chiave);
-    colore = campoColore(
-      `Colore di ${s.testo} (HEX)`,
-      s.colori,
-    );
+    colore = campoColore(`Colore di ${s.testo} (HEX)`, s.colori);
     primoGiro = sezionePrimoGiro(chiave, periodo.value);
     contenitore.replaceChildren(
       el(
@@ -117,10 +114,7 @@ const sezionePrimoMese = () => {
 
 moduli.anno = () => {
   const anno = casella("text", stato.prossimoAnno);
-  const colore = campoColore(
-    "Colore dell'anno (HEX)",
-    stato.coloriAnni,
-  );
+  const colore = campoColore("Colore dell'anno (HEX)", stato.coloriAnni);
   const icona = zonaFile({
     multiplo: false,
     titolo: "Icona dell'anno (.jpg): trascinala qui o clicca",

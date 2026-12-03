@@ -26,7 +26,9 @@ const { cartellaImg, ordineNaturale } = require("../immagini/foto");
 const { aggiungiAArray, aggiungiAOggetto } = require("../json/json-chirurgico");
 
 const costruisciGalleria = (html, s, periodo, nomi) => {
-  const gal = html.match(/(<div class="gallery">)([\s\S]*?)(\n[ \t]*<\/div>|<\/div>)/);
+  const gal = html.match(
+    /(<div class="gallery">)([\s\S]*?)(\n[ \t]*<\/div>|<\/div>)/,
+  );
   if (!gal)
     throw new Error('Nel modello HTML non trovo <div class="gallery">.');
   const rientroDiv = html.slice(
