@@ -39,7 +39,7 @@ window.Stagioni = window.Stagioni || {};
             pointHoverRadius: 8,
             tension: 0.35,
             fill: false,
-            etichetteTesto: labels, // stagione sotto il punto, km sopra
+            zeroSenzaDati: true, // stagione esclusa dai filtri: non entra nella media
           },
         ],
       },

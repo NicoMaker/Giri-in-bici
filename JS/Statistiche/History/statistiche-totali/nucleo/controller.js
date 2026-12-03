@@ -116,7 +116,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           : 0;
         scorriEl.style.setProperty(
           "--larghezza-mesi",
-          Math.max(mesi.length * 30, larghezzaMinima) + "px",
+          Math.max(mesi.length * 40, larghezzaMinima) + "px",
         );
       }
       await window.chartRenderer.createChart(

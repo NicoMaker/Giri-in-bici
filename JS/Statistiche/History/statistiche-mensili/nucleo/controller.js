@@ -79,7 +79,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         (a, j) => a + (j.numberOfRaces || 0),
         0,
       );
-      const media = formatNumber(mesi.length ? totale / mesi.length : 0);
+      // stessa media della riga nel grafico: contano solo i mesi con dati
+      const mesiConDati = chilometri.filter((km) => km > 0).length;
+      const media = formatNumber(mesiConDati ? totale / mesiConDati : 0);
       const mediaCorse = completo ? GTM.getMediaPer12(totaleCorse) : "n/d";
 
       const chartData = {

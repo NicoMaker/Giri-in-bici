@@ -1,3 +1,8 @@
+/* Chart.js misura il contenitore: e' lui che deve essere largo. */
+.grafico-tutti-mesi__scorri {
+  width: var(--larghezza-mesi, 100%);
+}
+
 .grafico-tutti-mesi__scorri > canvas {
   width: var(--larghezza-mesi, 100%) !important;
   height: 100% !important;

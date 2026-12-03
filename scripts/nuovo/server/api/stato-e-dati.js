@@ -42,7 +42,7 @@ const controllaColore = (piano, colore, usati, nome) => {
   const errore = validaColore(colore);
   if (errore) throw new ErroreDati(errore);
   const c = normalizzaColore(colore);
-  if (usati.some((u) => String(u).toLowerCase() === c.toLowerCase()))
+  if (usati.some((u) => coloreInHex(u) === c))
     piano.avvisi.push(
       `${nome}: il colore ${c} è già usato da un altro periodo.`,
     );

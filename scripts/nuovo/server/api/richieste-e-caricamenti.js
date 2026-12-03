@@ -22,6 +22,7 @@ const {
   ordinaPeriodi,
   periodoSuccessivo,
   validaColore,
+  coloreInHex,
   validaPeriodo,
 } = require("../../base/utilita");
 const { applicaAnno } = require("../../azioni/anno");
@@ -47,10 +48,7 @@ const validaSid = (sid) => /^[A-Za-z0-9-]{8,64}$/.test(String(sid || ""));
 
 const nuovoPiano = () => new Piano();
 
-const normalizzaColore = (v) => {
-  const t = String(v || "").trim();
-  return COLORI_CSS[t.toLowerCase()] ? t.toLowerCase() : t;
-};
+const normalizzaColore = (v) => coloreInHex(v);
 
 const interoNonNegativo = (v, nome) => {
   const t = String(v ?? "").trim();

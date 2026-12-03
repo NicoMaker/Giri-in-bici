@@ -6,38 +6,28 @@ const aggiornaPeriodoColore = () => {
     $("#col-periodo"),
     s.map((x) => [x.periodo, x.periodo]),
   );
-  if (s[0]) $("#colore").value = s[0].colore;
+  if (s[0]) $("#colore").value = aHex(s[0].colore);
 };
-const cartaColore = (titolo, valore, url, campo) =>
-  el(
+const cartaColore = (titolo, valore, url, campo) => {
+  const codice = el("code", { text: aHex(valore) });
+  return el(
     "label",
     { class: "colore-stat-card" },
     el("span", { text: titolo }),
     el("input", {
       type: "color",
-      value: valore,
+      value: aHex(valore),
+      oninput: (e) => (codice.textContent = e.target.value),
       onchange: (e) =>
         chiama(url, { [campo]: titolo, colore: e.target.value }, dopoModifica),
     }),
+    codice,
   );
+};
 const COLORI_STAGIONE_PREDEFINITI = {
   Primavera: "#0ca678",
   Estate: "#f76707",
   Autunno_Inverno: "#1971c2",
-};
-const aHex = (c) => {
-  // il selettore colore accetta solo #rrggbb: converto #abc e i nomi CSS (gold, teal…)
-  const v = String(c || "").trim();
-  if (/^#[0-9a-f]{6}$/i.test(v)) return v.toLowerCase();
-  if (/^#[0-9a-f]{3}$/i.test(v))
-    return `#${[...v.slice(1)].map((x) => x + x).join("")}`.toLowerCase();
-  const prova = document.createElement("canvas").getContext?.("2d");
-  if (prova) {
-    prova.fillStyle = "#000";
-    prova.fillStyle = v;
-    if (/^#[0-9a-f]{6}$/i.test(prova.fillStyle)) return prova.fillStyle;
-  }
-  return "#2dd4bf";
 };
 const disegnaStagioni = () => {
   const box = $("#stagioni-box");
