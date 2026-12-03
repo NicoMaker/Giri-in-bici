@@ -23,7 +23,7 @@ const createStampa = (
         const percCorse = prevData
           ? Variazioni.calcVariazione(corse, prevData.numberOfRaces)
           : null;
-        const kmMediCorsa = km / corse;
+        const kmMediCorsa = corse ? km / corse : 0;
         const percKmMediCorsa =
           prevData && prevData.numberOfRaces
             ? Variazioni.calcVariazione(

@@ -35,7 +35,9 @@ document.addEventListener("DOMContentLoaded", async () => {
       0,
     );
     const avgValues = labels.map((label) => {
-      const pct = (subPeriodData[label].totalDistance / totale) * 100;
+      const pct = totale
+        ? (subPeriodData[label].totalDistance / totale) * 100
+        : 0;
       return formatNumber(pct);
     });
     const totalePeriodi = labels.length;

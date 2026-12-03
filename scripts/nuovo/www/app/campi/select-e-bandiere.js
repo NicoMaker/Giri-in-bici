@@ -33,7 +33,11 @@ const senzaBandiere = (t) =>
     .replace(/\s*\{[A-Z][A-Z0-9_]{1,63}\}/g, "")
     .trim();
 const bandierePicker = (input) => {
-  const sel = el("select", { "aria-label": "Inserisci una bandiera" });
+  const scelte = el("div", {
+    class: "bandiere-scelta",
+    role: "group",
+    "aria-label": "Inserisci una bandiera",
+  });
   const anteprima = el("div", { class: "anteprima-luogo", hidden: true });
   const gestisci = el(
     "button",
@@ -48,20 +52,6 @@ const bandierePicker = (input) => {
     ico("flag"),
     " Crea o modifica le bandiere",
   );
-  const ricarica = () =>
-    sel.replaceChildren(
-      el("option", {
-        value: "",
-        text: paesi.length
-          ? "Scegli una bandiera…"
-          : "Nessuna bandiera: creala nella sezione Bandiere",
-      }),
-      ...paesi.map((p) => el("option", { value: p.codice, text: p.nome })),
-    );
-  const aggiorna = () => {
-    anteprima.replaceChildren(...luogoNodi(input.value));
-    anteprima.hidden = !/\{[A-Z][A-Z0-9_]{1,63}\}/.test(input.value);
-  };
   const inserisci = (codice) => {
     const token = `{${codice}}`;
     const a = input.selectionStart ?? input.value.length;
@@ -70,27 +60,53 @@ const bandierePicker = (input) => {
     input.focus();
     input.setSelectionRange(a + token.length, a + token.length);
     input.dispatchEvent(new Event("input", { bubbles: true }));
-    aggiorna();
+  };
+  const ricarica = () =>
+    scelte.replaceChildren(
+      ...(paesi.length
+        ? paesi.map((p) =>
+            el(
+              "button",
+              {
+                type: "button",
+                class: "bandiera-scelta",
+                title: `Inserisci ${p.nome}`,
+                onclick: () => inserisci(p.codice),
+              },
+              el("img", { src: p.src, alt: "", loading: "lazy" }),
+              el("span", { text: p.nome }),
+            ),
+          )
+        : [
+            el("small", {
+              class: "aiuto",
+              text: "Nessuna bandiera: creala nella sezione Bandiere.",
+            }),
+          ]),
+    );
+  const aggiorna = () => {
+    const c_e = /\{[A-Z][A-Z0-9_]{1,63}\}/.test(input.value);
+    anteprima.replaceChildren(
+      el("span", { class: "aiuto", text: "Come si vedrà: " }),
+      ...luogoNodi(input.value),
+    );
+    anteprima.hidden = !c_e;
   };
   window.addEventListener("bandiere:aggiornate", () => {
     ricarica();
     aggiorna();
   });
-  sel.addEventListener("change", () => {
-    if (!sel.value) return;
-    inserisci(sel.value);
-    sel.value = "";
-  });
   input.addEventListener("input", aggiorna);
   ricarica();
+  aggiorna();
   return {
     nodo: el(
       "div",
       { class: "bandiere" },
-      sel,
+      scelte,
       el("small", {
         class: "aiuto",
-        text: "La bandiera viene inserita nel punto in cui si trova il cursore.",
+        text: "Tocca una bandiera: viene inserita nel punto in cui si trova il cursore.",
       }),
       anteprima,
       gestisci,

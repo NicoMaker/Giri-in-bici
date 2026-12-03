@@ -26,6 +26,10 @@ moduli.stagione = () => {
   const zona = zonaFile({
     multiplo: true,
     titolo: "Foto della stagione (.jpg): trascinale qui o clicca",
+    presenti: () => ({
+      cartella: `${st.get()}/`,
+      prima: `/${periodo.value}/`,
+    }),
     sotto:
       "Verranno copiate come 1.jpg, 2.jpg… e la galleria della pagina verrà costruita automaticamente.",
   });
@@ -36,7 +40,7 @@ moduli.stagione = () => {
     const s = stato.stagioni[chiave];
     periodo.value = periodoProposto(chiave);
     colore = campoColore(
-      `Colore di ${s.testo} (#esadecimale, rgb, hsl o nome CSS)`,
+      `Colore di ${s.testo} (HEX)`,
       s.colori,
     );
     primoGiro = sezionePrimoGiro(chiave, periodo.value);
@@ -114,7 +118,7 @@ const sezionePrimoMese = () => {
 moduli.anno = () => {
   const anno = casella("text", stato.prossimoAnno);
   const colore = campoColore(
-    "Colore dell'anno (#esadecimale, rgb, hsl o nome CSS)",
+    "Colore dell'anno (HEX)",
     stato.coloriAnni,
   );
   const icona = zonaFile({

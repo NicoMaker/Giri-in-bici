@@ -199,7 +199,33 @@ const eliminaFotoPeriodo = ({ stagione, periodo, files }) => {
   };
 };
 
+// ---------- tutte le immagini di Img, per sceglierne una già presente ----------
+const tutteLeImmagini = () => {
+  const radice = cartellaImmagini();
+  const trovate = [];
+  const visita = (sotto) => {
+    const voci = fs.readdirSync(assoluto(`${radice}${sotto}`), {
+      withFileTypes: true,
+    });
+    for (const v of voci) {
+      if (v.name.startsWith(".")) continue;
+      if (v.isDirectory()) visita(`${sotto}/${v.name}`);
+      else if (ESTENSIONI_IMMAGINE.test(v.name))
+        trovate.push(`${sotto}/${v.name}`.slice(1));
+    }
+  };
+  visita("");
+  return {
+    ok: true,
+    immagini: trovate.sort(ordineNomi).map((file) => ({
+      file,
+      src: `/img/${file.split("/").map(encodeURIComponent).join("/")}`,
+    })),
+  };
+};
+
 Object.assign(module.exports, {
+  tutteLeImmagini,
   avatarPresenti,
   eliminaAvatarFile,
   fotoPeriodo,

@@ -1,4 +1,9 @@
-const zonaFile = ({ multiplo, titolo, sotto }) => {
+const zonaFile = ({
+  multiplo,
+  titolo,
+  sotto,
+  presenti,
+}) => {
   let files = [];
   const input = el("input", {
     type: "file",
@@ -29,7 +34,7 @@ const zonaFile = ({ multiplo, titolo, sotto }) => {
             class: "mini altro",
             text: `+${files.length - mostrate.length}`,
           })
-        : null,
+        : "",
     );
     info.textContent = files.length
       ? `${files.length} foto pronte${multiplo ? " · numerate nell'ordine dei nomi dei file" : ""}`
@@ -72,7 +77,20 @@ const zonaFile = ({ multiplo, titolo, sotto }) => {
   );
   input.addEventListener("change", () => imposta(input.files));
   return {
-    el: el("div", { class: "campo" }, zona, input, info, miniature),
+    el: el(
+      "div",
+      { class: "campo" },
+      zona,
+      input,
+      presenti
+        ? bottonePresenti(
+            () => ({ accetta: /\.jpe?g$/i, multiplo, ...presenti() }),
+            (scelte) => imposta(multiplo ? [...files, ...scelte] : scelte),
+          )
+        : "",
+      info,
+      miniature,
+    ),
     files: () => files,
   };
 };

@@ -280,6 +280,9 @@ window.ContenutiAnimati = window.ContenutiAnimati || {};
     // preferenze di movimento.
     const daOsservare = [];
     elementi.forEach((el) => {
+      // nelle tabelle a colpo d'occhio i numeri restano fermi: si leggono subito
+      if (el.closest(".storico-compatta") || el.querySelector(".pct"))
+        return;
       const voci = costruisciNumeri(el);
       if (!voci.length) return;
       if (vociPerElemento) vociPerElemento.set(el, voci);

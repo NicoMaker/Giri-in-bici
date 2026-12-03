@@ -1,6 +1,6 @@
 // ---------- zona di caricamento file (clic o trascinamento) usata dalla sezione Immagini ----------
 // Zona di caricamento: clic oppure trascina i file. Sostituisce il vecchio pulsante nudo.
-const imZona = (titolo, aiuto, accept, multiplo, dopo, compatta = false) => {
+const imZona = (titolo, aiuto, accept, multiplo, dopo, compatta = false, presenti) => {
   const campo = el("input", {
     type: "file",
     accept,
@@ -50,5 +50,11 @@ const imZona = (titolo, aiuto, accept, multiplo, dopo, compatta = false) => {
     ),
     campo,
   );
-  return zona;
+  if (!presenti) return zona;
+  return el(
+    "div",
+    { class: "campo" },
+    zona,
+    bottonePresenti({ multiplo, ...presenti }, dopo),
+  );
 };

@@ -402,7 +402,7 @@
     const box = scorrevole(chart);
     if (box) {
       const visibile =
-        box.getBoundingClientRect().right -
+        (box.querySelector(".gs-vista") || box).getBoundingClientRect().right -
         chart.canvas.getBoundingClientRect().left;
       if (visibile < x + m.w) {
         const scritta = `- - Media ${m.testo}`;

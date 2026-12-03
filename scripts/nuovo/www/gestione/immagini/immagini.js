@@ -14,6 +14,7 @@ const imBottoneFile = (
   multiplo,
   dopo,
   classe = "btn",
+  presenti,
 ) => {
   const campo = el("input", {
     type: "file",
@@ -30,6 +31,15 @@ const imBottoneFile = (
     "span",
     { class: "im-file" },
     baBottone(icona, testo, () => campo.click(), classe),
+    presenti
+      ? baBottone("image", "Dalle presenti", async () => {
+          const scelti = await scegliImmaginiPresenti({
+            multiplo,
+            ...(typeof presenti === "function" ? presenti() : presenti),
+          });
+          if (scelti.length) dopo(scelti);
+        })
+      : "",
     campo,
   );
 };
@@ -64,6 +74,7 @@ const imDisegnaMadonnina = () => {
             false,
             imSalvaMadonnina,
             true,
+            { cartella: "Bici/Intestazione/" },
           ),
           home.url
             ? baBottone("trash", "Elimina", imEliminaMadonnina, "btn danger")

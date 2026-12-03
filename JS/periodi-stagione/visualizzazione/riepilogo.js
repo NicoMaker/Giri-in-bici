@@ -4,8 +4,8 @@
 // ============================================================
 
 const renderSeasonSummary = (season, totale, totalePeriodi, totalRaces) => {
-  const avgseason = formatNumber(totale / totalePeriodi);
-  const avgcorsa = formatNumber(totale / totalRaces);
+  const avgseason = formatNumber(totalePeriodi ? totale / totalePeriodi : 0);
+  const avgcorsa = formatNumber(totalRaces ? totale / totalRaces : 0);
   const formattedTotalRaces = formatItalianNumber(totalRaces);
 
   document.getElementById("totale").innerHTML = `

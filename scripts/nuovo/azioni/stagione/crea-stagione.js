@@ -3,6 +3,7 @@
 // Nuova STAGIONE (Primavera / Estate / Autunno-Inverno).
 
 const fs = require("fs");
+const path = require("path");
 const {
   MESI,
   PERCORSO_STAGIONI_JSON,
@@ -21,43 +22,91 @@ const {
   controllaCoerenza,
   leggiDataSalvata,
 } = require("../calcoli/giri-e-statistiche");
-const { cartellaImg, elencaFoto } = require("../immagini/foto");
+const { cartellaImg, ordineNaturale } = require("../immagini/foto");
 const { aggiungiAArray, aggiungiAOggetto } = require("../json/json-chirurgico");
 
-const costruisciGalleria = (html, vecchio, s, periodo, nFoto) => {
-  const gal = html.match(/(<div class="gallery">)([\s\S]*?)(<\/div>)/);
+const costruisciGalleria = (html, s, periodo, nomi) => {
+  const gal = html.match(/(<div class="gallery">)([\s\S]*?)(\n[ \t]*<\/div>|<\/div>)/);
   if (!gal)
     throw new Error('Nel modello HTML non trovo <div class="gallery">.');
   const rientroDiv = html.slice(
     html.lastIndexOf("\n", gal.index) + 1,
     gal.index,
   );
-  const rientroFigli = `${rientroDiv}  `;
-
-  let nuovo;
-  if (nFoto === 0) {
-    nuovo = `\n${rientroFigli}<!-- Foto: aggiungi qui un blocco <a class="shot"> per ogni foto (vedi gli altri periodi).\n${rientroFigli}     Le immagini vanno in /img/${s.cartella}/${periodo}/1.jpg, 2.jpg, ... -->\n${rientroDiv}`;
-  } else {
-    const modello = gal[2].match(/<a\s+class="shot"[\s\S]*?<\/a>/);
-    if (!modello)
-      throw new Error('Nel modello HTML non trovo il blocco <a class="shot">.');
-    const blocco = modello[0].split(vecchio).join(periodo);
-    const rientroBlocco = gal[2].match(/\n([ \t]*)<a\s+class="shot"/)[1];
-    const copie = [];
-    for (let i = 1; i <= nFoto; i++) {
-      copie.push(
-        `${rientroBlocco}${blocco.replace(/\/1\.jpg/g, `/${i}.jpg`).replace(/numero 1\b/g, `numero ${i}`)}`,
-      );
-    }
-    nuovo = `\n${copie.join("\n")}\n${rientroDiv}`;
-  }
+  const r1 = `${rientroDiv}  `;
+  const r2 = `${r1}  `;
+  const blocchi = nomi.map((nome) => {
+    const src = `/img/${s.cartella}/${periodo}/${encodeURIComponent(nome)}`;
+    return [
+      `${r1}<a`,
+      `${r2}class="shot"`,
+      `${r2}href="${src}"`,
+      `${r2}download`,
+      `${r2}target="_blank"`,
+      `${r2}rel="noopener"`,
+      `${r1}>`,
+      `${r2}<img`,
+      `${r2}  class="immagine"`,
+      `${r2}  src="${src}"`,
+      `${r2}  alt="Foto ${s.testo} ${periodo} numero ${nome.replace(/\.jpe?g$/i, "")}"`,
+      `${r2}  loading="lazy"`,
+      `${r2}/>`,
+      `${r1}</a>`,
+    ].join("\n");
+  });
+  const nuovo = nomi.length
+    ? `\n${blocchi.join("\n")}\n${rientroDiv}`
+    : `\n${r1}<!-- Foto: aggiungile dal gestionale (Aggiungi foto). -->\n${rientroDiv}`;
   return (
     html.slice(0, gal.index) +
     gal[1] +
     nuovo +
-    gal[3] +
+    "</div>" +
     html.slice(gal.index + gal[0].length)
   );
+};
+
+// Quali file mostrare in galleria. Le foto già nella cartella del periodo non vengono ricopiate;
+// le altre prendono il primo numero libero, senza sovrascrivere nulla.
+const pianificaFoto = (cartella, daCopiare, nFoto) => {
+  const presenti = fs.existsSync(cartella)
+    ? fs
+        .readdirSync(cartella)
+        .filter((n) => /\.jpe?g$/i.test(n))
+        .sort(ordineNaturale)
+    : [];
+  const nomi = [];
+  const copie = [];
+  let numero = 0;
+  const libero = () => {
+    let nome;
+    do nome = `${++numero}.jpg`;
+    while (presenti.includes(nome) || nomi.includes(nome));
+    return nome;
+  };
+  for (const origine of daCopiare) {
+    const byte = fs.readFileSync(origine);
+    const uguale = presenti.find((n) =>
+      fs.readFileSync(path.join(cartella, n)).equals(byte),
+    );
+    if (uguale) {
+      if (!nomi.includes(uguale)) nomi.push(uguale);
+      continue;
+    }
+    const nome = libero();
+    nomi.push(nome);
+    copie.push({ nome, byte });
+  }
+  const attese = [];
+  if (!daCopiare.length) {
+    nomi.push(...presenti.slice(0, nFoto || presenti.length));
+    while (nomi.length < nFoto) {
+      const nome = libero();
+      nomi.push(nome);
+      attese.push(nome);
+    }
+  }
+  return { nomi, copie, attese };
 };
 
 // Il primo giro inserito insieme alla nuova stagione va contato anche nelle statistiche

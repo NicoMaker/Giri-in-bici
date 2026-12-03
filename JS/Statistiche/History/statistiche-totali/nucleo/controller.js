@@ -122,7 +122,10 @@ document.addEventListener("DOMContentLoaded", async () => {
       await window.chartRenderer.createChart(
         "graficoTotale",
         { labels: mesi, values: chilometri, anni, percentuali },
-        { scales: { x: { title: { text: "Mesi" } } } },
+        {
+          scales: { x: { title: { text: "Mesi" } } },
+          plugins: { legend: { display: false } },
+        },
       );
       if (tableElement)
         tableElement.innerHTML = GT.createTable(

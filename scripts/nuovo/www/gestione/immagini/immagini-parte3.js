@@ -31,6 +31,11 @@ $("#im-foto-aggiungi").replaceChildren(
     true,
     imAggiungiFoto,
     "btn primario",
+    () => ({
+      accetta: /\.jpe?g$/i,
+      cartella: `${imScelta().stagione}/`,
+      prima: `/${imScelta().periodo}/`,
+    }),
   ),
 );
 document.addEventListener("sezione", (e) => {

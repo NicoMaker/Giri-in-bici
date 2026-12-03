@@ -8,27 +8,6 @@
   height: 100% !important;
 }
 
-/* Sfuma i bordi su schermi stretti, cosi' si capisce che si puo'
-   scorrere anche prima di provarci col dito. */
-@media (max-width: 900px) {
-  .grafico-tutti-mesi {
-    -webkit-mask-image: linear-gradient(
-      to right,
-      transparent 0,
-      black 14px,
-      black calc(100% - 14px),
-      transparent 100%
-    );
-    mask-image: linear-gradient(
-      to right,
-      transparent 0,
-      black 14px,
-      black calc(100% - 14px),
-      transparent 100%
-    );
-  }
-}
-
 /* Messaggio di errore al posto di un riquadro bianco vuoto */
 .errore-grafico {
   max-width: 940px;

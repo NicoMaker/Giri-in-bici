@@ -132,7 +132,7 @@ const leggiColore = (valore) => {
 const validaColore = (v) => {
   if (!v) return "Il colore lo scegli tu: scrivi un esadecimale (es. #ff0060).";
   if (leggiColore(v)) return null;
-  return `"${v}" non è un colore valido: usa un esadecimale (es. #ff0060), un nome CSS inglese (es. gold, tomato, teal), rgb (es. rgb(255, 0, 96)) oppure hsl (es. hsl(340, 100%, 50%)).`;
+  return `"${v}" non è un colore valido: scrivilo in HEX, es. #ff0060.`;
 };
 
 // Il formato con cui i colori si salvano: sempre esadecimale minuscolo

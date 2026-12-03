@@ -7,23 +7,23 @@ const applicaStagione = (piano, d) => {
 
   // 1. HTML: copia dell'ultimo periodo con il nuovo periodo, galleria svuotata
   let nuovoHtml = html.split(d.ultimo).join(d.periodo);
-  nuovoHtml = costruisciGalleria(nuovoHtml, d.periodo, s, d.periodo, d.nFoto);
+  const img = cartellaImg();
+  const cartellaFoto = `${img}/${s.cartella}/${d.periodo}`;
+  const foto = pianificaFoto(
+    piano.assoluto(cartellaFoto),
+    d.fotoDaCopiare || [],
+    d.nFoto,
+  );
+  nuovoHtml = costruisciGalleria(nuovoHtml, s, d.periodo, foto.nomi);
   // la galleria è già stata portata al nuovo periodo: il vecchio non deve restare da nessuna parte
   if (nuovoHtml.includes(d.ultimo))
     throw new Error(`Nel nuovo HTML è rimasto "${d.ultimo}".`);
   piano.crea(`${s.cartella}/${d.periodo}.html`, nuovoHtml);
 
-  // 2. JSON del periodo: un solo giro con le caratteristiche giuste
-  if (!d.giro) piano.esempio = true;
-  const giro = d.giro || {
-    date: `01 ${s.meseIniziale}`,
-    place:
-      '<a href="https://www.komoot.com/it-it" target="_blank">Nome del luogo</a>',
-    distance: 0,
-  };
+  // 2. JSON del periodo: il primo giro se l'hai scritto, altrimenti vuoto (nessun giro d'esempio)
   piano.crea(
     `json/${s.cartella}/Periodi/${d.periodo}.json`,
-    JSON.stringify([giro], null, 2) + "\n",
+    JSON.stringify(d.giro ? [d.giro] : [], null, 2) + "\n",
   );
 
   // 3. generale.json: subPeriods + colors
@@ -56,23 +56,14 @@ const applicaStagione = (piano, d) => {
 
   // 4b. il primo giro inserito conta anche nelle statistiche dell'anno (dopo aver registrato il periodo)
   if (d.giro) contaGiroInStatistiche(piano, d.chiave, d.periodo, d.giro);
-  // 5. foto: copiate come 1.jpg, 2.jpg... (così i blocchi della galleria puntano a file veri)
-  if (d.fotoDaCopiare && d.fotoDaCopiare.length) {
-    const img = cartellaImg();
-    d.fotoDaCopiare.forEach((origine, i) => {
-      piano.creaBinario(
-        `${img}/${s.cartella}/${d.periodo}/${i + 1}.jpg`,
-        fs.readFileSync(origine),
-      );
-    });
-  } else if (d.nFoto > 0) {
-    piano.cartella(`${cartellaImg()}/${s.cartella}/${d.periodo}`);
+  // 5. foto: copio solo quelle che non sono già nella cartella del periodo
+  foto.copie.forEach((c) =>
+    piano.creaBinario(`${cartellaFoto}/${c.nome}`, c.byte),
+  );
+  if (foto.attese.length) {
+    piano.cartella(cartellaFoto);
     piano.promemoria.push(
-      `Aggiungi le ${d.nFoto} foto in ${cartellaImg()}/${s.cartella}/${d.periodo}/ (1.jpg … ${d.nFoto}.jpg)`,
-    );
-  } else {
-    piano.promemoria.push(
-      `Quando hai le foto: ${cartellaImg()}/${s.cartella}/${d.periodo}/1.jpg, 2.jpg… e un blocco <a class="shot"> per ognuna nella pagina ${s.cartella}/${d.periodo}.html`,
+      `Aggiungi le foto in ${cartellaFoto}/: ${foto.attese.join(", ")}`,
     );
   }
 };

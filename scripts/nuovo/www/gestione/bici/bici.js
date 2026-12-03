@@ -131,6 +131,9 @@ const baDisegnaHome = () => {
             text: "Sostituisci l'immagine (PNG, JPG, WebP o GIF, max 15 MB)",
           }),
           file,
+          bottonePresenti({ cartella: "Bici/Intestazione/" }, (f) =>
+            mettiNelCampoFile(file, f),
+          ),
           stato,
         ),
         el(

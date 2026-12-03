@@ -9,6 +9,8 @@ const rotteImmagini = async (req, res, url) => {
     !p.startsWith("/api/gestione/icone-anni")
   )
     return false;
+  if (req.method === "GET" && p === "/api/gestione/immagini-tutte")
+    return risposto(res, 200, gestione.tutteLeImmagini());
   if (req.method === "GET" && p === "/api/gestione/immagini")
     return risposto(res, 200, gestione.elencoImmaginiSito());
   if (req.method === "GET" && p === "/api/gestione/icone-anni")

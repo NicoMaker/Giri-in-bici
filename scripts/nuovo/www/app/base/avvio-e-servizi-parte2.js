@@ -76,7 +76,7 @@ const coloreCompleto = (testo) => {
 };
 
 // Affianca al selettore grafico (input type="color") un campo dove SCRIVERE il colore:
-// esadecimale, rgb, hsl o nome CSS. I due restano sincronizzati e input.value
+// in HEX. I due restano sincronizzati e input.value
 // restituisce il colore completo (anche con trasparenza). Torna il contenitore da inserire.
 const conTesto = (input) => {
   const nativo = Object.getOwnPropertyDescriptor(
@@ -89,7 +89,7 @@ const conTesto = (input) => {
   const testo = el("input", {
     type: "text",
     class: "colore-testo__campo",
-    placeholder: "#ff0060, rgb(255, 0, 96)…",
+    placeholder: "#ff0060",
     spellcheck: "false",
     autocomplete: "off",
     "aria-label":
@@ -153,58 +153,45 @@ const conTesto = (input) => {
 };
 const campoColore = (etichetta, usati) => {
   const testo = casella("text", "", {
-    placeholder: "es. #ff0060, rgb(255, 0, 96) o gold",
+    placeholder: "#ff0060",
+    class: "colore-testo__campo",
+    spellcheck: "false",
+    autocomplete: "off",
+    "aria-label": `${etichetta}: codice HEX`,
   });
-  const scelta = casella("color", "#2dd4bf");
-  const campione = el("span", { class: "campione" }, el("i"));
+  const scelta = casella("color", "#2dd4bf", {
+    "aria-label": `${etichetta}: selettore`,
+  });
   const nota = el("small", { class: "aiuto" });
   const aggiorna = () => {
-    const v = testo.value.trim();
-    campione.firstChild.style.background =
-      v && CSS.supports("color", v) ? v : "transparent";
-    const valido = v && CSS.supports("color", v);
-    const doppio =
-      valido &&
-      usati.some((u) => aHex(u).toLowerCase() === aHex(v).toLowerCase());
+    const c = coloreCompleto(testo.value);
+    testo.classList.toggle("non-valido", !!testo.value.trim() && !c);
+    if (c) scelta.value = c.slice(0, 7);
+    const doppio = c && usati.some((u) => coloreCompleto(u) === c);
     nota.className = doppio ? "aiuto avv" : "aiuto";
     nota.textContent = doppio
       ? "Questo colore è già usato da un altro periodo."
       : "";
   };
   testo.addEventListener("input", aggiorna);
-  // uscendo dal campo, un nome (gold) diventa il suo esadecimale
+  // uscendo dal campo il colore diventa un HEX pulito (ff0060 -> #ff0060)
   testo.addEventListener("change", () => {
-    const v = testo.value.trim();
-    if (v && CSS.supports("color", v)) testo.value = aHex(v);
+    const c = coloreCompleto(testo.value);
+    if (c) testo.value = c;
     aggiorna();
   });
   scelta.addEventListener("input", () => {
     testo.value = scelta.value;
     aggiorna();
   });
-  const chips = usati.length
-    ? el(
-        "div",
-        { class: "usati" },
-        el("span", { class: "aiuto", text: "Già usati:" }),
-        usati.map((u) =>
-          el(
-            "span",
-            { class: "chip", title: u },
-            el("i", { style: `background:${u}` }),
-          ),
-        ),
-      )
-    : null;
   return {
     el: el(
       "div",
       { class: "campo" },
       el("span", { class: "etichetta", text: etichetta }),
-      el("div", { class: "riga-colore" }, campione, testo, scelta),
+      el("div", { class: "riga-colore colore-testo" }, scelta, testo),
       nota,
-      chips,
     ),
-    get: () => testo.value.trim(),
+    get: () => coloreCompleto(testo.value) || testo.value.trim(),
   };
 };

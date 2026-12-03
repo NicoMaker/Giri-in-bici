@@ -12,6 +12,7 @@ moduli.foto = () => {
   const zona = zonaFile({
     multiplo: true,
     titolo: "Trascina qui le foto .jpg o clicca per sceglierle",
+    presenti: () => ({ cartella: `${st.get()}/`, prima: `/${periodo.value}/` }),
     sotto:
       "Continuano la numerazione e non sovrascrivono nulla. Se una foto è già nella cartella del periodo non la copio di nuovo.",
   });
@@ -133,7 +134,7 @@ const sezionePrimoGiro = (chiave, periodoIniziale) => {
     placeholder: "km",
   });
   const sez = opzionale(
-    "Inserisci subito il primo giro (altrimenti metto un giro d'esempio da sostituire)",
+    "Inserisci subito il primo giro (facoltativo: la stagione si può creare anche senza giri)",
     el(
       "div",
       { class: "griglia" },

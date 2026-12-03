@@ -23,8 +23,15 @@ const imCarta = (f) =>
     el(
       "div",
       { class: "im-carta-azioni" },
-      imBottoneFile("Sostituisci", "upload", IM_ACCETTA, false, (x) =>
-        imSostituisci(f, x),
+      imBottoneFile(
+        "Sostituisci",
+        "upload",
+        IM_ACCETTA,
+        false,
+        (x) => imSostituisci(f, x),
+        "btn",
+        // solo la cartella di questa immagine (es. Img/Statistiche/Anni/)
+        { cartella: f.rel.slice(4, f.rel.lastIndexOf("/") + 1), soloQui: true },
       ),
       el(
         "button",
