@@ -83,6 +83,22 @@ input[type="file"] {
   align-items: center;
   gap: 8px;
 }
+.colore-testo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.colore-testo input[type="text"] {
+  width: 15ch;
+  min-width: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+}
+.colore-testo input[type="text"].non-valido {
+  border-color: #e03131;
+  box-shadow: 0 0 0 3px rgba(224, 49, 49, 0.18);
+}
 .campione {
   position: relative;
   flex: none;

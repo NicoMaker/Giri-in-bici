@@ -36,7 +36,7 @@ moduli.stagione = () => {
     const s = stato.stagioni[chiave];
     periodo.value = periodoProposto(chiave);
     colore = campoColore(
-      `Colore di ${s.testo} (nome CSS o #esadecimale)`,
+      `Colore di ${s.testo} (#esadecimale, rgb, hsl o nome CSS)`,
       s.colori,
     );
     primoGiro = sezionePrimoGiro(chiave, periodo.value);
@@ -114,7 +114,7 @@ const sezionePrimoMese = () => {
 moduli.anno = () => {
   const anno = casella("text", stato.prossimoAnno);
   const colore = campoColore(
-    "Colore dell'anno (nome CSS o #esadecimale)",
+    "Colore dell'anno (#esadecimale, rgb, hsl o nome CSS)",
     stato.coloriAnni,
   );
   const icona = zonaFile({

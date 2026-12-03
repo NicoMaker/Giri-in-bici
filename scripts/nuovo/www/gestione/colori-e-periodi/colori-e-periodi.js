@@ -1,3 +1,5 @@
+// campo di testo accanto al selettore del colore del periodo (finestra "Colore del periodo")
+conTesto($("#colore"));
 // ---------- colori e periodi ----------
 let colori = { anni: [], mesi: [] };
 const aggiornaPeriodoColore = () => {
@@ -6,22 +8,23 @@ const aggiornaPeriodoColore = () => {
     $("#col-periodo"),
     s.map((x) => [x.periodo, x.periodo]),
   );
-  if (s[0]) $("#colore").value = aHex(s[0].colore);
+  if (s[0]) $("#colore").value = s[0].colore;
 };
 const cartaColore = (titolo, valore, url, campo) => {
-  const codice = el("code", { text: aHex(valore) });
+  const scelta = el("input", {
+    type: "color",
+    value: aHex(valore),
+    "aria-label": `Colore ${titolo}`,
+    onchange: (e) =>
+      chiama(url, { [campo]: titolo, colore: e.target.value }, dopoModifica),
+  });
+  const riga = conTesto(scelta);
+  scelta.value = valore; // così resta anche l'eventuale trasparenza
   return el(
     "label",
     { class: "colore-stat-card" },
     el("span", { text: titolo }),
-    el("input", {
-      type: "color",
-      value: aHex(valore),
-      oninput: (e) => (codice.textContent = e.target.value),
-      onchange: (e) =>
-        chiama(url, { [campo]: titolo, colore: e.target.value }, dopoModifica),
-    }),
-    codice,
+    riga,
   );
 };
 const COLORI_STAGIONE_PREDEFINITI = {
@@ -72,12 +75,7 @@ const disegnaStagioni = () => {
           "label",
           { class: "campo" },
           el("span", { class: "etichetta", text: "Colore della stagione" }),
-          el(
-            "span",
-            { class: "riga-colore" },
-            colore,
-            el("code", { text: colore.value }),
-          ),
+          el("span", { class: "riga-colore" }, conTesto(colore)),
         ),
         el(
           "button",
@@ -102,7 +100,6 @@ const disegnaStagioni = () => {
         "--stagione-colore",
         c.value,
       );
-      c.nextElementSibling.textContent = c.value;
     }),
   );
 };
