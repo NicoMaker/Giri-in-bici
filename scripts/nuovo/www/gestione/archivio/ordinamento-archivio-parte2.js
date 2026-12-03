@@ -34,7 +34,10 @@ const disegnaGiri = () => {
   }[ordine];
   dati.sort(cmp);
   $("#conteggio").textContent =
-    `${dati.length} di ${giri.length} giri · ${dati.reduce((s, g) => s + g.km, 0).toLocaleString("it-IT")} km`;
+    `${dati.length} di ${giri.length} giri · ${numeroIt(
+      dati.reduce((s, g) => s + g.km, 0),
+      2,
+    )} km`;
   $("#lista").replaceChildren(
     ...(dati.length
       ? dati.slice(0, 200).map((g) =>

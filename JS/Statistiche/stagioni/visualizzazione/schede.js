@@ -202,7 +202,7 @@ window.Stagioni = window.Stagioni || {};
         <p class="misuracolore">Media km per periodo ${data.avgperiod}</p>
         <p class="misuracolore">Totale corse ${formatItalianNumber(data.corseTotale)}</p>
         <p class="misuracolore">Media corse per periodo ${formatNumber(data.corseTotale / totalePeriodi)}</p>
-        <p class="misuracolore">Media corse per stagione ${formatNumber(data.corseTotale / 3)}</p>
+        <p class="misuracolore">Media corse per stagione ${formatNumber(data.corseTotale / data.stagioniConDati)}</p>
         <p class="misuracolore">Media km per corsa ${formatNumber(mediaKmPerCorsa)}</p>
 
         <hr>

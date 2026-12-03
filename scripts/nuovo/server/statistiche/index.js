@@ -8,7 +8,7 @@ const {
   MESI,
   PERCORSO_STORICO_JSON,
 } = require("../../base/impostazioni");
-const { validaColore } = require("../../base/utilita");
+const { validaColore, coloreInHex } = require("../../base/utilita");
 const CONFIG_MESI = "json/Statistiche/History/config-mesi.json";
 const assoluto = (rel) => path.join(RADICE, rel);
 const leggi = (rel) => JSON.parse(fs.readFileSync(assoluto(rel), "utf8"));
@@ -49,7 +49,7 @@ const salvaColoreAnno = ({ anno, colore }) => {
   const indice = anni.indexOf(String(anno));
   if (indice < 0) throw new Error("Anno statistiche non trovato.");
   storico.coloriAnni = storico.coloriAnni || [];
-  storico.coloriAnni[indice] = String(colore).trim();
+  storico.coloriAnni[indice] = coloreInHex(colore);
   salva(PERCORSO_STORICO_JSON, storico);
   return {
     ok: true,
@@ -61,7 +61,7 @@ const salvaColoreMese = ({ mese, colore }) => {
   if (!MESI.includes(mese)) throw new Error("Mese non valido.");
   const configurazione = leggi(CONFIG_MESI);
   configurazione.coloriMesi = configurazione.coloriMesi || {};
-  configurazione.coloriMesi[mese] = String(colore).trim();
+  configurazione.coloriMesi[mese] = coloreInHex(colore);
   salva(CONFIG_MESI, configurazione);
   return {
     ok: true,

@@ -15,17 +15,17 @@
   },
   "_notaColoriMesi": "Fonte unica del colore-per-mese, sempre legato al nome del mese (non alla posizione dentro i dati di un anno, che puo' mancare di qualche mese). Stessa palette a 12 colori usata nel grafico 'Statistiche Mensili': Gennaio=darkblue, Febbraio=blue, Marzo=lightgreen, Aprile=green, Maggio=pink, Giugno=yellow, Luglio=orange, Agosto=red, Settembre=darkgreen, Ottobre=brown, Novembre=cyan, Dicembre=blue. Usata sia da JS/Statistiche/History/statistiche-mensili.js (grafico aggregato) sia da JS/Statistiche/anni.js (pagina del singolo anno): un solo posto da cambiare per ricolorare i mesi ovunque nel sito.",
   "coloriMesi": {
-    "Gennaio": "darkblue",
-    "Febbraio": "blue",
-    "Marzo": "lightgreen",
-    "Aprile": "green",
-    "Maggio": "pink",
-    "Giugno": "yellow",
-    "Luglio": "orange",
-    "Agosto": "red",
-    "Settembre": "darkgreen",
-    "Ottobre": "brown",
-    "Novembre": "cyan",
-    "Dicembre": "blue"
+    "Gennaio": "#00008b",
+    "Febbraio": "#0000ff",
+    "Marzo": "#90ee90",
+    "Aprile": "#008000",
+    "Maggio": "#ffc0cb",
+    "Giugno": "#ffff00",
+    "Luglio": "#ffa500",
+    "Agosto": "#ff0000",
+    "Settembre": "#006400",
+    "Ottobre": "#a52a2a",
+    "Novembre": "#00ffff",
+    "Dicembre": "#0000ff"
   }
 }

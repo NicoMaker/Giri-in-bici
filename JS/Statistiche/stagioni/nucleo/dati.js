@@ -52,7 +52,12 @@ window.Stagioni = window.Stagioni || {};
     const totalePeriodi =
       numPeriodi.primavera + numPeriodi.estate + numPeriodi.autunno_inverno;
 
+    // le medie contano solo le stagioni che hanno dati dopo i filtri
+    const stagioniConDati =
+      [primavera, estate, autunno_inverno].filter((km) => km > 0).length || 1;
+
     return {
+      stagioniConDati,
       p: primavera,
       e: estate,
       ai: autunno_inverno,
@@ -65,7 +70,7 @@ window.Stagioni = window.Stagioni || {};
       avgp: totale > 0 ? (primavera / totale) * 100 : 0,
       avge: totale > 0 ? (estate / totale) * 100 : 0,
       avgai: totale > 0 ? (autunno_inverno / totale) * 100 : 0,
-      avgmediastagione: formatNumber(totale / 3),
+      avgmediastagione: formatNumber(totale / stagioniConDati),
       avgperiod: totalePeriodi > 0 ? formatNumber(totale / totalePeriodi) : "0",
     };
   };

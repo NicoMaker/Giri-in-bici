@@ -22,9 +22,9 @@ const salvaStagione = ({ stagione, nome, colore }) => {
   if (colore) {
     const errore = validaColore(colore);
     if (errore) throw new Error(errore);
-    if (String(colore).trim() !== generale.seasonColor) cambiato = true;
-    generale.seasonColor = String(colore).trim();
-    voce.color = String(colore).trim();
+    if (coloreInHex(colore) !== generale.seasonColor) cambiato = true;
+    generale.seasonColor = coloreInHex(colore);
+    voce.color = coloreInHex(colore);
   }
   if (!cambiato)
     throw new Error("Nessuna modifica: cambia il nome o il colore.");
@@ -78,7 +78,7 @@ const salvaColore = ({ stagione, periodo, colore }) => {
   if (!generale.subPeriods[periodo]) throw new Error("Periodo non trovato.");
   const index = Object.keys(generale.subPeriods).indexOf(periodo);
   generale.colors = generale.colors || [];
-  generale.colors[index] = String(colore).trim();
+  generale.colors[index] = coloreInHex(colore);
   voce.subPeriods = generale.subPeriods;
   changes.set(file, formattaJson(generale));
   changes.set(PERCORSO_STAGIONI_JSON, formattaJson(statistiche));

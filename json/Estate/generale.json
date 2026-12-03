@@ -13,12 +13,12 @@
     "2026": "json/Estate/Periodi/2026.json"
   },
   "colors": [
-    "yellow",
-    "orange",
-    "red",
-    "purple",
+    "#ffff00",
+    "#ffa500",
+    "#ff0000",
+    "#800080",
     "#ff0060",
-    "turquoise",
+    "#40e0d0",
     "#2ecc71"
   ]
 }

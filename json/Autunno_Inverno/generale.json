@@ -13,12 +13,12 @@
   "path": "Autunno_Inverno",
   "cssclass": "Autunno-Inverno",
   "colors": [
-    "yellowgreen",
-    "skyblue",
+    "#9acd32",
+    "#87ceeb",
     "#ba690c",
-    "blue",
-    "lightblue",
-    "saddlebrown",
-    "crimson"
+    "#0000ff",
+    "#add8e6",
+    "#8b4513",
+    "#dc143c"
   ]
 }

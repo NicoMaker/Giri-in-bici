@@ -1,6 +1,14 @@
 // ---------- riepilogo dell'archivio e scheletri di caricamento ----------
-const numeroIt = (n, d = 0) =>
-  Number(n).toLocaleString("it-IT", { maximumFractionDigits: d });
+// 1.000 con il punto; con i decimali richiesti si vedono due cifre, mai ",00"
+const numeroIt = (n, d = 0) => {
+  const v = d ? Math.round(Number(n) * 100) / 100 : Math.round(Number(n));
+  const cifre = Number.isInteger(v) ? 0 : 2;
+  return new Intl.NumberFormat("it-IT", {
+    minimumFractionDigits: cifre,
+    maximumFractionDigits: cifre,
+    useGrouping: "always",
+  }).format(v);
+};
 const disegnaRiepilogo = () => {
   const km = giri.map((g) => Number(g.km) || 0);
   const totale = km.reduce((a, b) => a + b, 0);

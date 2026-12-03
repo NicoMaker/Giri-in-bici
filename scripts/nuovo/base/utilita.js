@@ -30,10 +30,23 @@ const validaPeriodo = (formato, esistenti) => (v) => {
 // Un colore è valido se è un nome CSS noto (gold, tomato...) o un esadecimale.
 const validaColore = (v) => {
   if (!v)
-    return "Il colore lo scegli tu: scrivi un nome CSS (es. gold) oppure un esadecimale (es. #ff0060).";
+    return "Il colore lo scegli tu: scrivi un esadecimale (es. #ff0060).";
   if (/^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(v)) return null;
   if (COLORI_CSS[v.toLowerCase()]) return null;
   return `"${v}" non è un colore valido: usa un nome CSS inglese (es. gold, tomato, teal) oppure un esadecimale (es. #ff0060).`;
+};
+
+// Il formato con cui i colori si salvano: sempre esadecimale minuscolo
+// (gold -> #ffd700, #ABC -> #aabbcc). La trasparenza, se c'e', resta.
+const coloreInHex = (colore) => {
+  const v = String(colore || "")
+    .trim()
+    .toLowerCase();
+  const hex = v.startsWith("#") ? v : COLORI_CSS[v];
+  if (!hex) return v;
+  return hex.length <= 5
+    ? `#${[...hex.slice(1)].map((x) => x + x).join("")}`
+    : hex.toLowerCase();
 };
 
 const coloreInRgb = (colore) => {
@@ -59,5 +72,6 @@ module.exports = {
   validaPeriodo,
   validaColore,
   coloreInRgb,
+  coloreInHex,
   normalizzaData,
 };

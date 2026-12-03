@@ -95,10 +95,12 @@ window.ChartResponsive = window.ChartResponsive || {};
     return TIERS[TIERS.length - 1];
   };
 
-  /* --------- Accorcia le etichette lunghe: "Gennaio (2024)" -> "Gen 24" ---- */
+  /* --------- Accorcia le etichette lunghe: "Gennaio (2024)" -> "Gen 2024" ---- */
   const shorten = (value) => {
     if (typeof value !== "string" || value.length <= 5) return value;
-    const m = value.match(/^([^\s(]+)\s*\(\d{0,2}(\d{2})\)$/);
+    const anni = value.match(/^\d{2}(\d{2})-\d{2}(\d{2})$/);
+    if (anni) return anni[1] + "-" + anni[2];
+    const m = value.match(/^([^\s(]+)\s*\((\d{4})\)$/);
     if (m) return m[1].slice(0, 3) + " " + m[2];
     return value.slice(0, 3) + ".";
   };

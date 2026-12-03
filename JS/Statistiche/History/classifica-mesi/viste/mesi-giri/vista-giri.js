@@ -79,7 +79,7 @@ window.ClassificaMesi = window.ClassificaMesi || {};
   const piuLungo = (righe) =>
     righe.reduce((m, r) => (!m || r.distance > m.distance ? r : m), null);
 
-  const num = (n) => formatItalianNumber(Math.round(n * 10) / 10);
+  const num = (n) => formatItalianNumber(n); // 2 decimali, mai ",00"
 
   // Un blocco per ogni anno solare, con tutti i giri di quell'anno.
   // L'anno più recente per primo, tranne con "Meno recente" (data-vecchio).
