@@ -5,11 +5,14 @@
 
 const renderDataTable = (mesi, chilometri, percentuali) => {
   document.getElementById("mesi").innerHTML = `
+    <thead>
     <tr class="grassetto">
       <th>Mese</th>
       <th>Distanza (km) <img src="/img/Icons/traguardo.png" alt="traguardo"></th>
       <th>Percentuale sull'anno</th>
     </tr>
+    </thead>
+    <tbody>
     ${mesi
       .map(
         (mese, index) => `
@@ -20,5 +23,6 @@ const renderDataTable = (mesi, chilometri, percentuali) => {
       </tr>`,
       )
       .join("")}
+    </tbody>
   `;
 };

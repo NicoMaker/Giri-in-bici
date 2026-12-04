@@ -16,8 +16,8 @@ const STILE = `
 .frecce-riquadro{max-height:min(70vh,640px);overflow:auto}
 .frecce-riquadro thead{position:sticky;top:0;z-index:3}
 .frecce-riquadro .frecce-riga-testa>th{position:sticky;top:0;z-index:3}
-.frecce-testa{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem;margin-top:.35rem}
-.frecce-testa button{width:32px;height:32px;padding:0;font:700 .75rem/1 sans-serif;color:#0f172a;background:#fff;border:0;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer}
+.frecce-testa{display:flex;flex-wrap:nowrap;justify-content:center;gap:.25rem;margin-top:.35rem}
+.frecce-testa button{flex:none;width:28px;height:28px;padding:0;font:700 .75rem/1 sans-serif;color:#0f172a;background:#fff;border:0;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer}
 .frecce-testa button[data-d=sx]::before{content:"◀"}
 .frecce-testa button[data-d=su]::before{content:"▲"}
 .frecce-testa button[data-d=giu]::before{content:"▼"}

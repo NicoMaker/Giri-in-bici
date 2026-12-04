@@ -10,6 +10,7 @@ window.GraficoTotaleMensile = window.GraficoTotaleMensile || {};
   "use strict";
 
   GTM.createTableHTML = (kmPerMese, chilometri, percentuali, mesiPercorsi) => `
+    <thead>
     <tr class="grassetto">
       <th>Mese</th>
       <th>Distanza (km) <img src="/img/Icons/traguardo.png"></th>
@@ -17,6 +18,8 @@ window.GraficoTotaleMensile = window.GraficoTotaleMensile || {};
       <th>Mesi di Corsa</th>
       <th>Media mensile (km)</th>
      </tr>
+     </thead>
+     <tbody>
     ${kmPerMese
       .map(
         ({ mese, kmMediMese }, index) => `
@@ -29,5 +32,6 @@ window.GraficoTotaleMensile = window.GraficoTotaleMensile || {};
       </tr>`,
       )
       .join("")}
+    </tbody>
   `;
 })(window.GraficoTotaleMensile);
