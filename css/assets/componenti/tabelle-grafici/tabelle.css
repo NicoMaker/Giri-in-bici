@@ -6,10 +6,7 @@
 /* ---------- 10. Tabelle ---------- */
 .table-wrap {
   width: 100%;
-  /* Le tabelle lunghe scorrono nel proprio riquadro: l'intestazione
-     sticky resta visibile e copre le righe che passano sotto. */
-  max-height: min(75vh, 680px);
-  overflow: auto;
+  overflow-x: auto;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
@@ -44,8 +41,8 @@ tr:first-child th {
   position: sticky;
   top: 0;
   z-index: 2;
-  /* Sfondo pieno: le righe che scorrono sotto l'intestazione non
-     devono trasparire. */
+  /* Sfondo pieno sotto il gradiente: le righe che passano sotto
+     l'intestazione fissa non devono mai trasparire. */
   background-color: var(--a1);
   background-image: linear-gradient(120deg, var(--a1), var(--a2));
   border-bottom: 0;
