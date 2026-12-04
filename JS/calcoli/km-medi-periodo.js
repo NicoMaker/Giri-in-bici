@@ -16,17 +16,11 @@ const MESI_ITALIANI = [
   "Dicembre",
 ];
 
-// Il JSON scrive la data senza anno ("06 Marzo"): l'anno sta nel nome del
-// file ("2025.json", o "2024-2025.json" per Autunno-Inverno, dove
-// Ottobre-Dicembre sono del primo anno e Gennaio-Aprile del secondo).
-const dataConAnno = (dataTesto, urlJson) => {
-  const [giorno, mese] = String(dataTesto).split(" ");
-  const meseNumero = MESI_ITALIANI.indexOf(mese) + 1;
-  const anni = String(urlJson).match(/(\d{4})(?:-(\d{4}))?\.json$/);
-  if (!anni || meseNumero === 0) return dataTesto;
-  const [, primoAnno, secondoAnno] = anni;
-  const anno = secondoAnno && meseNumero < 10 ? secondoAnno : primoAnno;
-  return `${giorno.padStart(2, "0")} ${mese} ${anno}`;
+// Nella tabella la data si mostra senza anno ("06 Marzo"): l'anno e' gia'
+// nel titolo del periodo (es. "Estate 2020").
+const dataSenzaAnno = (dataTesto) => {
+  const [giorno, ...resto] = String(dataTesto).trim().split(" ");
+  return [giorno.padStart(2, "0"), ...resto].join(" ");
 };
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -51,12 +45,12 @@ document.addEventListener("DOMContentLoaded", () => {
     );
   };
 
-  const createTableRow = (row, index, totalkm, urlJson) => {
+  const createTableRow = (row, index, totalkm) => {
     const newRow = document.createElement("tr");
     const percentuale =
       totalkm > 0 ? formatPercentage((row.distance / totalkm) * 100) : "0";
     newRow.innerHTML = `
-      <td>${dataConAnno(row.date, urlJson)}</td>
+      <td>${dataSenzaAnno(row.date)}</td>
       <td>${formatItalianNumber(index + 1)}</td>
       <td>${formattaLuogo(row.place)}</td>
       <td>${formatItalianNumber(row.distance)}</td>
@@ -85,7 +79,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const tableBody = document.querySelector("table tbody");
     const totalkm = data.reduce((total, row) => total + row.distance, 0);
     data.forEach((row, index) => {
-      tableBody.appendChild(createTableRow(row, index, totalkm, urlJson));
+      tableBody.appendChild(createTableRow(row, index, totalkm));
     });
     calculateAndDisplayStats(data, totalkm);
   };

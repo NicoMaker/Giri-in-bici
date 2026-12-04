@@ -13,6 +13,21 @@ const periodoProposto = (chiave) => {
   return s.periodi.includes(attuale) ? s.prossimo : attuale;
 };
 
+// Abbina a ogni anno/periodo il suo colore (stesso ordine nei JSON), dal più recente.
+const vociColore = (nomi, colori) =>
+  nomi
+    .map((nome, i) => ({ nome, colore: colori[i] }))
+    .filter((v) => v.colore)
+    .reverse();
+// Colori dei periodi di tutte le stagioni: per prima quella che stai creando.
+const coloriDeiPeriodi = (chiave) =>
+  Object.entries(stato.stagioni)
+    .sort(([a], [b]) => (b === chiave) - (a === chiave))
+    .map(([k, s]) => ({
+      titolo: k === chiave ? `${s.etichetta} (questa stagione)` : s.etichetta,
+      voci: vociColore(s.periodi, s.colori),
+    }));
+
 moduli.stagione = () => {
   let colore = null;
   let primoGiro = null;
@@ -39,7 +54,11 @@ moduli.stagione = () => {
   const costruisci = (chiave) => {
     const s = stato.stagioni[chiave];
     periodo.value = periodoProposto(chiave);
-    colore = campoColore(`Colore di ${s.testo} (HEX)`, s.colori);
+    colore = campoColore(
+      `Colore di ${s.testo} (HEX)`,
+      s.colori,
+      coloriDeiPeriodi(chiave),
+    );
     primoGiro = sezionePrimoGiro(chiave, periodo.value);
     contenitore.replaceChildren(
       el(
@@ -49,7 +68,7 @@ moduli.stagione = () => {
         st.el,
       ),
       campo(s.formato === "anno" ? "Anno" : "Periodo (es. 2027-2028)", periodo),
-      colore.el,
+      el("div", { class: "pieno" }, colore.el),
       campo("Numero foto già pronte", nFoto),
       el("div", { class: "pieno" }, zona.el),
       primoGiro.el,
@@ -114,7 +133,12 @@ const sezionePrimoMese = () => {
 
 moduli.anno = () => {
   const anno = casella("text", stato.prossimoAnno);
-  const colore = campoColore("Colore dell'anno (HEX)", stato.coloriAnni);
+  const colore = campoColore("Colore dell'anno (HEX)", stato.coloriAnni, [
+    {
+      titolo: "Colori degli altri anni",
+      voci: vociColore(stato.anni, stato.coloriAnni),
+    },
+  ]);
   const icona = zonaFile({
     multiplo: false,
     titolo: "Icona dell'anno (.jpg): trascinala qui o clicca",
@@ -157,7 +181,7 @@ moduli.anno = () => {
     "div",
     { class: "griglia" },
     campo("Nuovo anno", anno, `Ultimo presente: ${stato.ultimoAnno}`),
-    colore.el,
+    el("div", { class: "pieno" }, colore.el),
     el(
       "div",
       { class: "campo pieno" },
