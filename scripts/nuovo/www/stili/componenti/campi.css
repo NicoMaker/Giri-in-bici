@@ -99,6 +99,56 @@ input[type="file"] {
   border-color: #e03131;
   box-shadow: 0 0 0 3px rgba(224, 49, 49, 0.18);
 }
+/* colori già scelti, mostrati quando si crea un anno o un periodo */
+.colori-usati {
+  display: grid;
+  gap: 12px;
+}
+.colori-usati:empty {
+  display: none;
+}
+.colori-usati__gruppo strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+}
+.colori-usati ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.colori-usati li {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  column-gap: 8px;
+  align-items: center;
+  padding: 6px 8px;
+  border: 1.5px solid var(--bordo);
+  border-radius: var(--r-s);
+  background: var(--carta);
+}
+.colori-usati li i {
+  grid-row: span 2;
+  height: 30px;
+  border: 1px solid var(--bordo);
+  border-radius: 8px;
+}
+.colori-usati li span {
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.colori-usati li code {
+  color: var(--testo-2);
+  font-size: 0.72rem;
+  overflow-wrap: anywhere;
+}
+.colori-usati li.uguale {
+  border-color: var(--avviso);
+  background: var(--avviso-sfondo);
+}
 .campione {
   position: relative;
   flex: none;

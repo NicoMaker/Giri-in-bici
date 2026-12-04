@@ -151,7 +151,49 @@ const conTesto = (input) => {
   riga.append(input, testo);
   return riga;
 };
-const campoColore = (etichetta, usati) => {
+// Elenco dei colori già scelti, raggruppati: [{ titolo, voci: [{ nome, colore }] }]
+const tavolozzaUsati = (gruppi) => {
+  const chip = [];
+  const nodo = el(
+    "div",
+    { class: "colori-usati" },
+    gruppi
+      .filter((g) => g.voci.length)
+      .map((g) =>
+        el(
+          "div",
+          { class: "colori-usati__gruppo" },
+          el("strong", { text: g.titolo }),
+          el(
+            "ul",
+            {},
+            g.voci.map((v) => {
+              const li = el(
+                "li",
+                { title: `${v.nome}: ${v.colore}` },
+                el("i", {
+                  style: `background:${v.colore}`,
+                  "aria-hidden": "true",
+                }),
+                el("span", { text: v.nome }),
+                el("code", { text: v.colore }),
+              );
+              chip.push([li, coloreCompleto(v.colore)]);
+              return li;
+            }),
+          ),
+        ),
+      ),
+  );
+  return {
+    nodo,
+    // evidenzia chi ha già il colore che stai scrivendo
+    evidenzia: (c) =>
+      chip.forEach(([li, suo]) => li.classList.toggle("uguale", !!c && suo === c)),
+  };
+};
+const campoColore = (etichetta, usati, gruppi = []) => {
+  const tavolozza = tavolozzaUsati(gruppi);
   const testo = casella("text", "", {
     placeholder: "#ff0060",
     class: "colore-testo__campo",
@@ -167,6 +209,7 @@ const campoColore = (etichetta, usati) => {
     const c = coloreCompleto(testo.value);
     testo.classList.toggle("non-valido", !!testo.value.trim() && !c);
     if (c) scelta.value = c.slice(0, 7);
+    tavolozza.evidenzia(c);
     const doppio = c && usati.some((u) => coloreCompleto(u) === c);
     nota.className = doppio ? "aiuto avv" : "aiuto";
     nota.textContent = doppio
@@ -191,6 +234,7 @@ const campoColore = (etichetta, usati) => {
       el("span", { class: "etichetta", text: etichetta }),
       el("div", { class: "riga-colore colore-testo" }, scelta, testo),
       nota,
+      tavolozza.nodo,
     ),
     get: () => coloreCompleto(testo.value) || testo.value.trim(),
   };
