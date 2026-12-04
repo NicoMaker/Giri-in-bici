@@ -10,11 +10,15 @@ window.GraficoTotale = window.GraficoTotale || {};
   "use strict";
 
   GT.createTable = (mesi, chilometri, percentuali, anni) => `
+      <thead>
       <tr class="grassetto">
         <th>Mese</th>
         <th>Distanza (km) <img src="/img/Icons/traguardo.png"></th>
         <th>Percentuale sul totale</th>
        </tr>
+       </thead>
+       <tbody>
       ${mesi.map((mese, index) => `<tr><td class="td-anno">${mese ? `${mese} ${anni[index] || ""}`.trim() : "N/D"}</td><td>${formatNumber(chilometri[index] || 0)}</td><td>${percentuali[index] || "0,00"} %</td></tr>`).join("")}
+    </tbody>
     `;
 })(window.GraficoTotale);
