@@ -41,7 +41,8 @@ const riquadro = (t, asse = "y") => {
     const stile = getComputedStyle(n);
     if (
       x
-        ? n.scrollWidth > n.clientWidth + 4 && /auto|scroll/.test(stile.overflowX)
+        ? n.scrollWidth > n.clientWidth + 4 &&
+          /auto|scroll/.test(stile.overflowX)
         : n.scrollHeight > n.clientHeight + 4 &&
           /auto|scroll/.test(stile.overflowY)
     )

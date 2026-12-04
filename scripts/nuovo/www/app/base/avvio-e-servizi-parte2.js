@@ -189,7 +189,9 @@ const tavolozzaUsati = (gruppi) => {
     nodo,
     // evidenzia chi ha già il colore che stai scrivendo
     evidenzia: (c) =>
-      chip.forEach(([li, suo]) => li.classList.toggle("uguale", !!c && suo === c)),
+      chip.forEach(([li, suo]) =>
+        li.classList.toggle("uguale", !!c && suo === c),
+      ),
   };
 };
 const campoColore = (etichetta, usati, gruppi = []) => {
