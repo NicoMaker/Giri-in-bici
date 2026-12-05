@@ -32,7 +32,7 @@
 // json/Autunno_Inverno/generale.json (e dai rispettivi
 // sottoperiodi), indipendenti dal resto della pagina.
 //
-// Dipendenze: JS/json.js, JS/utils.js, History/comune/config-mesi.js,
+// Dipendenze: js/json.js, js/utils.js, History/comune/config-mesi.js,
 //             assets/tappe-piu-lunghe.js, assets/classifica-controlli.js
 // Richiamato da Statistiche/History/classifica-mesi.js
 // ============================================================

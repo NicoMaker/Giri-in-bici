@@ -111,7 +111,7 @@ const salvaGiro = (body) => {
     : leggi(targetFile);
   const nomeData = `${String(n.d.giorno).padStart(2, "0")} ${MESI[n.d.mese]}`;
   const place = costruisciPlace(n);
-  verificaBandiere(n.luogo); // ogni bandiera usata deve esistere in Img/Icons/Bandiere/<Nome>/
+  verificaBandiere(n.luogo); // ogni bandiera usata deve esistere in img/Icons/Bandiere/<Nome>/
   list.push({ date: nomeData, place, distance: n.km });
   list.sort((a, b) => {
     const da = dataSalvata(a),

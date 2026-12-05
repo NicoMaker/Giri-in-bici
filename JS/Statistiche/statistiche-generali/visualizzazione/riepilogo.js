@@ -1,6 +1,6 @@
 // ============================================================
 // riepilogo.js — Riquadro con i totali di tutti gli anni
-// Dipendenze: JS/utils.js (formatItalianNumber)
+// Dipendenze: js/utils.js (formatItalianNumber)
 // Richiamato da Statistiche/statistiche-generali.js
 // ============================================================
 

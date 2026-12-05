@@ -1,5 +1,5 @@
 // ---------- aggiornamenti in tempo reale (senza ricaricare la pagina) ----------
-// Il server controlla le cartelle Img e json e manda un avviso (SSE) quando qualcosa cambia:
+// Il server controlla le cartelle img e json e manda un avviso (SSE) quando qualcosa cambia:
 // un'immagine creata dal gestionale, da codice o a mano, un JSON modificato, un utente nuovo...
 // Qui ricarico i dati e ridisegno le liste; moduli e finestre aperti non vengono toccati.
 const NOMI_AREE = {

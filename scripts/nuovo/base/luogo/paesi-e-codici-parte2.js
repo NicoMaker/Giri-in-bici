@@ -56,12 +56,12 @@ const sincronizzaBandiere = () => {
   return true;
 };
 
-// Dove sta l'immagine: sempre Img/Icons/Bandiere/<file>.
+// Dove sta l'immagine: sempre img/Icons/Bandiere/<file>.
 const immagineBandiera = (codice) => {
   const bandiera = paesePersonalizzato(codice);
   if (!bandiera) throw new Error(`Bandiera non riconosciuta: ${codice}.`);
   const rel = `${CARTELLA_BANDIERE}/${bandiera.file}`;
-  return { rel, url: "/" + rel.replace(/^Img\//, "img/") };
+  return { rel, url: "/" + rel.replace(/^img\//, "img/") };
 };
 const elencoPaesi = () =>
   leggiBandierePersonalizzate().map((p) => {

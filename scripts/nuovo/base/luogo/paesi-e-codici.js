@@ -9,7 +9,7 @@ const { RADICE } = require("./impostazioni");
 // La bandiera sta nel testo, subito dopo il posto a cui si riferisce, come segnaposto {CODICE}:
 //   "Da Tarvisio a Bled {SLOVENIA}"   →   <img src="/img/Icons/Bandiere/Slovenia.png" alt="Slovenia">
 // Esistono SOLO le bandiere create dall'utente (sezione "Bandiere" dell'interfaccia): ogni
-// immagine sta direttamente in Img/Icons/Bandiere/<Nome>.png|jpg|webp ed è registrata in
+// immagine sta direttamente in img/Icons/Bandiere/<Nome>.png|jpg|webp ed è registrata in
 // json/Bandiere-personalizzate.json (codice, nome, file).
 // Se un'immagine viene messa in quella cartella a mano (o da codice), sincronizzaBandiere() la
 // registra da sola nel catalogo: compare subito nel gestionale e nelle pagine del sito.
@@ -19,7 +19,7 @@ const { RADICE } = require("./impostazioni");
 //   un link senza titolo →  "<a href=…>Dobrovo <img…></a>"
 //   uno o più link       →  "Udine <br><a href=…>Andata</a><br><a href=…>Ritorno</a>"
 
-const CARTELLA_BANDIERE = "Img/Icons/Bandiere";
+const CARTELLA_BANDIERE = "img/Icons/Bandiere";
 const FILE_BANDIERE_PERSONALIZZATE = path.join(
   RADICE,
   "json",

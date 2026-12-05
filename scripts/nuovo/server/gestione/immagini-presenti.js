@@ -24,7 +24,7 @@ const nomeFileImmagine = (nome, estensioni = ESTENSIONI_IMMAGINE) => {
     throw new Error("Nome del file immagine non valido.");
   return t;
 };
-const cartellaImmagini = () => (fs.existsSync(assoluto("Img")) ? "Img" : "img");
+const cartellaImmagini = () => (fs.existsSync(assoluto("img")) ? "img" : "img");
 
 // File immagine di una cartella (percorso relativo alla radice), in ordine naturale.
 const elencaImmaginiCartella = (
@@ -59,7 +59,7 @@ const trovaImmagineIdentica = (
   return null;
 };
 
-// ---------- avatar (Img/About_US) ----------
+// ---------- avatar (img/About_US) ----------
 const utentiCheUsanoAvatar = (file, tranne) =>
   leggiUtenti()
     .filter((u) => u.avatar === file && u.username !== tranne)
@@ -112,7 +112,7 @@ const eliminaAvatarFile = ({ file, tranne }) => {
   };
 };
 
-// ---------- foto dei periodi (Img/<Stagione>/<periodo>) ----------
+// ---------- foto dei periodi (img/<Stagione>/<periodo>) ----------
 const FOTO_JPG = /\.jpe?g$/i;
 const datiPeriodoFoto = (stagione, periodo) => {
   const s = STAGIONI[String(stagione || "")];
@@ -199,7 +199,7 @@ const eliminaFotoPeriodo = ({ stagione, periodo, files }) => {
   };
 };
 
-// ---------- tutte le immagini di Img, per sceglierne una già presente ----------
+// ---------- tutte le immagini di img, per sceglierne una già presente ----------
 const tutteLeImmagini = () => {
   const radice = cartellaImmagini();
   const trovate = [];

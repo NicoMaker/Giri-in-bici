@@ -1,6 +1,6 @@
 // ============================================================
 // dati.js — Legge i JSON degli anni e calcola totali e medie
-// Dipendenze: JS/utils.js (fetchJSON, formatNumber, formatPercentage)
+// Dipendenze: js/utils.js (fetchJSON, formatNumber, formatPercentage)
 // Richiamato da Statistiche/statistiche-generali.js
 //
 // I dati vengono da json/Statistiche/History/Storico.json (campi

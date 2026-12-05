@@ -9,7 +9,7 @@
 // (periodi-stagione), le schede degli anni (statistiche-generali)
 // e le schede delle stagioni (Statistiche/stagioni).
 //
-// Dipendenze: JS/core/formattazione-numeri.js (formatNumber)
+// Dipendenze: js/core/formattazione-numeri.js (formatNumber)
 // ============================================================
 
 window.Variazioni = window.Variazioni || {};

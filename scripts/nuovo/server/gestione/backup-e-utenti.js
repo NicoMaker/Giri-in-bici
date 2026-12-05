@@ -38,7 +38,7 @@ const eliminaPeriodo = ({ stagione, periodo }) => {
   const pagina = `${s.cartella}/${periodo}.html`;
   const cartellaImmagini = path.join(
     path.basename(
-      fs.existsSync(assoluto("img")) ? assoluto("img") : assoluto("Img"),
+      fs.existsSync(assoluto("img")) ? assoluto("img") : assoluto("img"),
     ),
     s.cartella,
     periodo,
@@ -97,4 +97,4 @@ const eliminaPeriodo = ({ stagione, periodo }) => {
 const FILE_UTENTI = "json/About_US/Users.json";
 const leggiUtenti = () => leggi(FILE_UTENTI).users || [];
 // Per ogni utente indico se il file dell'avatar esiste davvero e da dove si vede (/img/About_US/...).
-const CARTELLA_AVATAR = "Img/About_US";
+const CARTELLA_AVATAR = "img/About_US";

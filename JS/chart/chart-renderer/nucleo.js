@@ -106,7 +106,7 @@ class UniversalChartRenderer {
   deepMerge(target, source) {
     const result = { ...target };
     for (const key in source) {
-      if (source.hasOwnProperty(key)) {
+      if (Object.hasOwn(source, key)) {
         if (
           typeof source[key] === "object" &&
           source[key] !== null &&

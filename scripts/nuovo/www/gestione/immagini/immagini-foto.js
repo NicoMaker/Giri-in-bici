@@ -1,5 +1,5 @@
-// ---------- foto dei periodi (Img/<Stagione>/<periodo>/) e caricamento della sezione ----------
-// Le foto nuove vanno nella cartella del periodo scelto (es. Estate 2020 -> Img/Estate/2020/):
+// ---------- foto dei periodi (img/<Stagione>/<periodo>/) e caricamento della sezione ----------
+// Le foto nuove vanno nella cartella del periodo scelto (es. Estate 2020 -> img/Estate/2020/):
 // se la cartella non c'è la crea il server, e la galleria della pagina del periodo si aggiorna da sola.
 let imPeriodi = [];
 const imScelta = () => ({

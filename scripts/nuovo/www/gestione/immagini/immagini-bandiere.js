@@ -1,4 +1,4 @@
-// ---------- icone delle bandiere (Img/Icons/Bandiere) ----------
+// ---------- icone delle bandiere (img/Icons/Bandiere) ----------
 const imSostituisciBandiera = async (p, [file]) => {
   if (!/^image\/(png|jpeg|webp)$/.test(file.type))
     return avvisa("Usa un'immagine PNG, JPG o WebP.", true);
@@ -41,7 +41,7 @@ const imCartaBandiera = (p) => {
       "div",
       { class: "im-carta-info" },
       el("strong", { text: `${p.nome} · ${p.codice}` }),
-      el("code", { text: `Img/Icons/Bandiere/${p.file}` }),
+      el("code", { text: `img/Icons/Bandiere/${p.file}` }),
       el("span", {
         class: `ride-tag ${p.mancante ? "tag-avviso" : usi ? "tag-ok" : ""}`,
         text: p.mancante

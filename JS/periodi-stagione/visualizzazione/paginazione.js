@@ -1,6 +1,6 @@
 // ============================================================
 // paginazione.js — Mostra due periodi per volta, con avanti e indietro
-// Richiamato da JS/periodi_stagione.js
+// Richiamato da js/periodi_stagione.js
 // ============================================================
 
 const renderDataListPaginated = (

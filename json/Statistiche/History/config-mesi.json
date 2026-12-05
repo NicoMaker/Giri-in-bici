@@ -13,7 +13,7 @@
     "Novembre": 11,
     "Dicembre": 12
   },
-  "_notaColoriMesi": "Fonte unica del colore-per-mese, sempre legato al nome del mese (non alla posizione dentro i dati di un anno, che puo' mancare di qualche mese). Stessa palette a 12 colori usata nel grafico 'Statistiche Mensili': Gennaio=darkblue, Febbraio=blue, Marzo=lightgreen, Aprile=green, Maggio=pink, Giugno=yellow, Luglio=orange, Agosto=red, Settembre=darkgreen, Ottobre=brown, Novembre=cyan, Dicembre=blue. Usata sia da JS/Statistiche/History/statistiche-mensili.js (grafico aggregato) sia da JS/Statistiche/anni.js (pagina del singolo anno): un solo posto da cambiare per ricolorare i mesi ovunque nel sito.",
+  "_notaColoriMesi": "Fonte unica del colore-per-mese, sempre legato al nome del mese (non alla posizione dentro i dati di un anno, che puo' mancare di qualche mese). Stessa palette a 12 colori usata nel grafico 'Statistiche Mensili': Gennaio=darkblue, Febbraio=blue, Marzo=lightgreen, Aprile=green, Maggio=pink, Giugno=yellow, Luglio=orange, Agosto=red, Settembre=darkgreen, Ottobre=brown, Novembre=cyan, Dicembre=blue. Usata sia da js/Statistiche/History/statistiche-mensili.js (grafico aggregato) sia da js/Statistiche/anni.js (pagina del singolo anno): un solo posto da cambiare per ricolorare i mesi ovunque nel sito.",
   "coloriMesi": {
     "Gennaio": "#00008b",
     "Febbraio": "#0000ff",

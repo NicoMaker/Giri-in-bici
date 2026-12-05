@@ -18,7 +18,7 @@ const selUtenti = creaSelezione({
 // Immagine scelta o trascinata nel modulo, non ancora caricata sul server (già ritagliata in quadrato).
 let avatarScelto = null;
 let avatarAnteprimaUrl = "";
-// Galleria delle immagini già presenti in Img/About_US (creata in utenti-parte2.js).
+// Galleria delle immagini già presenti in img/About_US (creata in utenti-parte2.js).
 let galleriaAvatar = null;
 const liberaAnteprima = () => {
   if (avatarAnteprimaUrl) URL.revokeObjectURL(avatarAnteprimaUrl);
@@ -42,7 +42,7 @@ const azzeraUtente = () => {
   caricaAvatarPresenti();
 };
 const nomeUtente = (u) => u.name || u.username;
-// Avatar vero se il file esiste in Img/About_US, altrimenti un'icona (con il motivo nel suggerimento).
+// Avatar vero se il file esiste in img/About_US, altrimenti un'icona (con il motivo nel suggerimento).
 const avatarUtenteNodo = (u, grande = false) => {
   const classe = `utente-avatar${grande ? " utente-avatar--grande" : ""}`;
   const icona = () =>
@@ -51,7 +51,7 @@ const avatarUtenteNodo = (u, grande = false) => {
       {
         class: `${classe} utente-avatar--icona`,
         title: u.avatarMancante
-          ? `Avatar non trovato: Img/About_US/${u.avatar}`
+          ? `Avatar non trovato: img/About_US/${u.avatar}`
           : "Nessun avatar",
       },
       ico(u.avatarMancante ? "alert" : "user"),

@@ -52,7 +52,7 @@ const applicaGiro = async (piano, d) => {
 
   // 1. il giro nel file del periodo, in ordine di data
   const place = costruisciPlace({ luogo, links });
-  verificaBandiere(luogo); // ogni bandiera usata deve esistere in Img/Icons/Bandiere/<Nome>/
+  verificaBandiere(luogo); // ogni bandiera usata deve esistere in img/Icons/Bandiere/<Nome>/
   const giro = { date: nomeData, place, distance: km };
   const { testo, posizione } = inserisciGiro(
     piano.leggi(fileGiri),

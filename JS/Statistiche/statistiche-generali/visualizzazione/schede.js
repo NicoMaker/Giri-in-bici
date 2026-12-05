@@ -1,6 +1,6 @@
 // ============================================================
 // schede.js — Schede degli anni, due per pagina, con avanti e indietro
-// Dipendenze: JS/utils.js (formatItalianNumber, formatNumber)
+// Dipendenze: js/utils.js (formatItalianNumber, formatNumber)
 // Richiamato da Statistiche/statistiche-generali.js
 // ============================================================
 

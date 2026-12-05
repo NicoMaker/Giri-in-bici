@@ -1,6 +1,6 @@
 // ============================================================
 // rivelazione.js — Comparsa graduale dei blocchi .fade-in
-// Richiamato da About_US/JS/script.js
+// Richiamato da About_US/js/script.js
 // ============================================================
 
 // Comparsa graduale dei blocchi

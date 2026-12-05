@@ -1,5 +1,5 @@
 // chart-configs.js — Configurazione centralizzata per tutti i grafici
-// Dipendenze: JS/utils.js (caricato prima in HTML)
+// Dipendenze: js/utils.js (caricato prima in HTML)
 
 const ChartConfigs = {
   // Alias per compatibilità con storico-mensile.js che chiama ChartConfigs.formatItalianNumber

@@ -1,6 +1,6 @@
 // ============================================================
 // grafici.js — Riquadri dei grafici e impostazioni di Chart.js
-// Dipendenze: Chart.js, JS/utils.js, storico-mensile/tabella.js, comune/config-mesi.js
+// Dipendenze: Chart.js, js/utils.js, storico-mensile/tabella.js, comune/config-mesi.js
 // Richiamato da Statistiche/History/storico-mensile.js
 // ============================================================
 

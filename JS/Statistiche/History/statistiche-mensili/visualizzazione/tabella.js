@@ -1,6 +1,6 @@
 // ============================================================
 // tabella.js — Tabella dei dodici mesi con medie e percentuali
-// Dipendenze: JS/utils.js (formatItalianNumber)
+// Dipendenze: js/utils.js (formatItalianNumber)
 // Richiamato da Statistiche/History/statistiche-mensili.js
 // ============================================================
 

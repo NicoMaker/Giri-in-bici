@@ -13,7 +13,7 @@
 //
 // La logica di dove cercare ogni data (quale file, quale stagione)
 // vive in dati-giri.js, che va incluso prima di questo file insieme
-// a Json (JS/json.js) e formatNumber (JS/utils.js).
+// a Json (js/json.js) e formatNumber (js/utils.js).
 // ============================================================
 
 (() => {

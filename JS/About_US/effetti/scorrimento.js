@@ -1,6 +1,6 @@
 // ============================================================
 // scorrimento.js — Scorrimento morbido verso i collegamenti interni
-// Richiamato da About_US/JS/script.js
+// Richiamato da About_US/js/script.js
 // ============================================================
 
 // Scorrimento morbido per i collegamenti interni

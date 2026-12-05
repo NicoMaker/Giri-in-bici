@@ -30,7 +30,7 @@ const imCarta = (f) =>
         false,
         (x) => imSostituisci(f, x),
         "btn",
-        // solo la cartella di questa immagine (es. Img/Statistiche/Anni/)
+        // solo la cartella di questa immagine (es. img/Statistiche/Anni/)
         { cartella: f.rel.slice(4, f.rel.lastIndexOf("/") + 1), soloQui: true },
       ),
       el(

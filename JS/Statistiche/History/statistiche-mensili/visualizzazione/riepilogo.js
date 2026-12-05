@@ -1,6 +1,6 @@
 // ============================================================
 // riepilogo.js — Riquadro con i totali complessivi
-// Dipendenze: JS/utils.js (formatItalianNumber)
+// Dipendenze: js/utils.js (formatItalianNumber)
 // Richiamato da Statistiche/History/statistiche-mensili.js
 // ============================================================
 

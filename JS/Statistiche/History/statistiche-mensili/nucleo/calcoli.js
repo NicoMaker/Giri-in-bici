@@ -1,6 +1,6 @@
 // ============================================================
 // calcoli.js — Totali, percentuali e medie mensili
-// Dipendenze: JS/utils.js (formatNumber, formatPercentage, formatItalianNumber)
+// Dipendenze: js/utils.js (formatNumber, formatPercentage, formatItalianNumber)
 // Richiamato da Statistiche/History/statistiche-mensili.js
 // ============================================================
 

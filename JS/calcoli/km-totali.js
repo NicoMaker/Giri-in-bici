@@ -1,5 +1,5 @@
 // Calcolo_km_totali.js
-// Dipendenze: JS/utils.js (caricato prima in HTML)
+// Dipendenze: js/utils.js (caricato prima in HTML)
 
 // Processa i dati da Storico.json e dai file annuali
 const processHistoricalData = (data) => {

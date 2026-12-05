@@ -1,6 +1,6 @@
 // ============================================================
 // schede.js — HTML delle schede periodo e impaginazione della griglia
-// Richiamato da JS/periodi_stagione.js
+// Richiamato da js/periodi_stagione.js
 // ============================================================
 
 const createStampa = (

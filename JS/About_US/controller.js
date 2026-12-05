@@ -1,7 +1,7 @@
 // ============================================================
 // script.js — Avvio della pagina Informazioni
 //
-// Solo l'avvio. Le funzionalita' stanno in About_US/JS/script/:
+// Solo l'avvio. Le funzionalita' stanno in About_US/js/script/:
 //   rivelazione.js  comparsa dei blocchi allo scroll
 //   scorrimento.js  scorrimento morbido sui link interni
 //

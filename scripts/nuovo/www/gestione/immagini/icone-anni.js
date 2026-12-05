@@ -1,5 +1,5 @@
 // ---------- Immagini › Icone (favicon) degli anni ----------
-// Per ogni anno: vedere l'icona, sceglierne un'altra tra quelle già in Img/Statistiche/Anni
+// Per ogni anno: vedere l'icona, sceglierne un'altra tra quelle già in img/Statistiche/Anni
 // (senza copiarla), caricarne una nuova, farla creare con l'anno scritto sul colore, eliminarla.
 // Funzioni e variabili iniziano con "ia" per non scontrarsi con le altre sezioni.
 let iaDati = null;

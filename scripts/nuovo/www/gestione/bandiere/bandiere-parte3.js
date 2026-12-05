@@ -7,7 +7,7 @@ const eliminaBandiera = async (p) => {
     );
   const ok = await conferma(
     "Eliminare la bandiera?",
-    `${p.nome} verrà rimossa dal catalogo e il file Img/Icons/Bandiere/${p.file} cancellato.`,
+    `${p.nome} verrà rimossa dal catalogo e il file img/Icons/Bandiere/${p.file} cancellato.`,
     "Elimina bandiera",
   );
   if (ok)

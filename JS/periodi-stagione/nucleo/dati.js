@@ -1,6 +1,6 @@
 // ============================================================
 // dati.js — Somma chilometri e corse di ogni sottoperiodo
-// Richiamato da JS/periodi_stagione.js
+// Richiamato da js/periodi_stagione.js
 // ============================================================
 
 const fetchSubPeriods = async (subPeriods) => {

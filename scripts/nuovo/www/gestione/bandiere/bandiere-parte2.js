@@ -45,7 +45,7 @@ const disegnaBandiere = () => {
                   text: p.codice,
                 }),
               ),
-              el("code", { text: `Img/Icons/Bandiere/${p.file}` }),
+              el("code", { text: `img/Icons/Bandiere/${p.file}` }),
               el(
                 "span",
                 {
@@ -94,7 +94,7 @@ const disegnaBandiere = () => {
             el("span", {
               text: paesi.length
                 ? "Nessuna bandiera trovata."
-                : "Nessuna bandiera: creane una con “Nuova bandiera” o metti un'immagine in Img/Icons/Bandiere.",
+                : "Nessuna bandiera: creane una con “Nuova bandiera” o metti un'immagine in img/Icons/Bandiere.",
             }),
           ),
         ]),

@@ -2,14 +2,14 @@
 // avvio.js — Avvio della pagina di una stagione
 //
 // Qui c'e' solo l'avvio: legge il JSON della stagione, disegna i
-// grafici e passa la palla ai componenti in JS/periodi_stagione/:
+// grafici e passa la palla ai componenti in js/periodi_stagione/:
 //   dati.js        somma km e corse dei sottoperiodi
 //   schede.js      HTML delle schede periodo
 //   paginazione.js due periodi per volta, con avanti e indietro
 //   riepilogo.js   riquadro con i totali della stagione
 //
-// Dipendenze: JS/utils.js, JS/chart/chart-configs.js,
-//             JS/chart/chart-renderer.js
+// Dipendenze: js/utils.js, js/chart/chart-configs.js,
+//             js/chart/chart-renderer.js
 // ============================================================
 
 document.addEventListener("DOMContentLoaded", async () => {

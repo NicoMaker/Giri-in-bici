@@ -6,7 +6,7 @@
 // per History/classifica-mesi/podio.js: stesso aspetto, dati diversi
 // e in più un selettore che decide con quale numero ordinare.
 //
-// Dipendenze: JS/utils.js (formatItalianNumber, formatNumber)
+// Dipendenze: js/utils.js (formatItalianNumber, formatNumber)
 // Richiamato da Statistiche/History/statistiche-mensili.js
 // ============================================================
 

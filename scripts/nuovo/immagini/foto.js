@@ -1,20 +1,20 @@
 "use strict";
 
-// Foto: cartella Img, elenco delle foto .jpg.
+// Foto: cartella img, elenco delle foto .jpg.
 
 const fs = require("fs");
 const path = require("path");
 const { RADICE } = require("../base/impostazioni");
 
-// La cartella delle immagini può chiamarsi Img o img (dipende dal sistema).
+// La cartella delle immagini può chiamarsi img o img (dipende dal sistema).
 const cartellaImg = () => {
   try {
     const trovata = fs
       .readdirSync(RADICE, { withFileTypes: true })
       .find((d) => d.isDirectory() && /^img$/i.test(d.name));
-    return trovata ? trovata.name : "Img";
+    return trovata ? trovata.name : "img";
   } catch {
-    return "Img";
+    return "img";
   }
 };
 

@@ -1,6 +1,6 @@
 // ============================================================
 // riepilogo.js — Riquadro con i totali della stagione
-// Richiamato da JS/periodi_stagione.js
+// Richiamato da js/periodi_stagione.js
 // ============================================================
 
 const renderSeasonSummary = (season, totale, totalePeriodi, totalRaces) => {

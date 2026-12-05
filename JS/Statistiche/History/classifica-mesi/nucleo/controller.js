@@ -20,7 +20,7 @@
 // L'indirizzo si aggiorna da solo con scheda, modo (Giri) e filtri:
 // vedi stato-url.js.
 //
-// Dipendenze: History/classifica-mesi/nucleo/stato-url.js, JS/json.js, JS/utils.js, History/comune/config-mesi.js,
+// Dipendenze: History/classifica-mesi/nucleo/stato-url.js, js/json.js, js/utils.js, History/comune/config-mesi.js,
 //             History/classifica-mesi/calcoli.js,
 //             History/classifica-mesi/stagioni.js,
 //             History/classifica-mesi/podio/*.js,

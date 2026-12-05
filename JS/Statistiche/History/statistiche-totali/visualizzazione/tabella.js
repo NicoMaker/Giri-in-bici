@@ -1,6 +1,6 @@
 // ============================================================
 // tabella.js — Tabella mese per mese con anno e percentuale
-// Dipendenze: JS/utils.js (formatNumber)
+// Dipendenze: js/utils.js (formatNumber)
 // Richiamato da Statistiche/History/statistiche-totali.js
 // ============================================================
 

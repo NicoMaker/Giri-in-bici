@@ -5,7 +5,7 @@
 // "totale" con il dettaglio periodi e corse. Riceve i numeri già
 // calcolati da dati.js, non fa conti propri.
 //
-// Dipendenze: JS/utils.js (formatItalianNumber, formatNumber)
+// Dipendenze: js/utils.js (formatItalianNumber, formatNumber)
 //             Statistiche/Js/stagioni/dati.js (SEASONS_CONFIG)
 //
 // MODIFICA 2026-07-25: la parte alta del riepilogo ("Totale km",

@@ -20,7 +20,7 @@
 // data più recente. Se manca, le righe pari restano nell'ordine in
 // cui sono arrivate, come sempre.
 //
-// Dipendenze: JS/utils.js (formatItalianNumber, formatNumber)
+// Dipendenze: js/utils.js (formatItalianNumber, formatNumber)
 // ============================================================
 
 window.TappePiuLunghe = window.TappePiuLunghe || {};

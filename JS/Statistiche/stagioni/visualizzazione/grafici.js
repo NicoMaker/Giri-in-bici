@@ -6,7 +6,7 @@
 // deciso da stagioni.js, che la elimina prima di riscrivere le schede.
 //
 // Dipendenze: Chart.js (CDN)
-//             JS/utils.js (formatItalianNumber, formatNumber)
+//             js/utils.js (formatItalianNumber, formatNumber)
 //             Statistiche/Js/stagioni/dati.js (CHART_CONFIG)
 // ============================================================
 

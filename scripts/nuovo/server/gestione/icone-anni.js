@@ -1,4 +1,4 @@
-// ---------- icone (favicon) degli anni: Img/Statistiche/Anni ----------
+// ---------- icone (favicon) degli anni: img/Statistiche/Anni ----------
 // Ogni anno ha la sua icona, collegata nella pagina Statistiche/Anni/<anno>.html con
 // <link rel="icon">. Da qui si può:
 //  • vedere le icone già presenti nella cartella e scegliere quella di un anno (senza copiarla);

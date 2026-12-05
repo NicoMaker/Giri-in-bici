@@ -31,7 +31,7 @@ const TIPI_IMMAGINE = {
   ".gif": "image/gif",
   ".svg": "image/svg+xml",
 };
-// /img/Icons/Bandiere/Austria.png → <radice>/Img/Icons/Bandiere/Austria.png (senza uscire da Img)
+// /img/Icons/Bandiere/Austria.png → <radice>/img/Icons/Bandiere/Austria.png (senza uscire da img)
 const percorsoImmagine = (pathname) => {
   let rel;
   try {
@@ -41,7 +41,7 @@ const percorsoImmagine = (pathname) => {
   }
   if (!rel || rel.includes("\0") || rel.split(/[\\/]/).includes(".."))
     return null;
-  const cartellaImg = path.join(RADICE, "Img");
+  const cartellaImg = path.join(RADICE, "img");
   const file = path.join(cartellaImg, rel);
   if (!file.startsWith(cartellaImg + path.sep)) return null;
   if (!TIPI_IMMAGINE[path.extname(file).toLowerCase()]) return null;

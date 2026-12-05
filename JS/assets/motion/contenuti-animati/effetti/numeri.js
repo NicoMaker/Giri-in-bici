@@ -41,7 +41,7 @@ window.ContenutiAnimati = window.ContenutiAnimati || {};
   // 1.000 in su. Non si usa toLocaleString("it-IT") perche' la regola CLDR
   // italiana non raggruppa i numeri a 4 cifre (1234 restava "1234" mentre
   // 12345 diventava "12.345"): l'animazione sovrascriveva cosi' la
-  // formattazione corretta prodotta da JS/utils.js.
+  // formattazione corretta prodotta da js/utils.js.
   const formattaNumero = (valore, decimali, minInteri) => {
     const negativo = valore < 0;
     const fisso = Math.abs(valore).toFixed(decimali);

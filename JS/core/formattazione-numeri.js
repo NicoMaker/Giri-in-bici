@@ -1,7 +1,7 @@
 // ============================================================
 // utils.js — Come si scrivono i numeri in tutto il sito
 // Separatore delle migliaia col punto, decimali con la virgola.
-// La lettura dei file JSON sta in JS/json.js.
+// La lettura dei file JSON sta in js/json.js.
 // Includere PRIMA di qualsiasi altro script JS del progetto.
 // ============================================================
 

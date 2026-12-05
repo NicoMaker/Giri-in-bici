@@ -12,11 +12,11 @@
 // vengono da "anni". La tavolozza dei 12 colori per i mesi arriva
 // invece da ConfigMesi (json/Statistiche/History/config-mesi.json,
 // chiave "coloriMesi"): e' la stessa mappa nome-mese -> colore usata
-// dalla pagina del singolo anno (JS/Statistiche/anni.js), cosi' i
+// dalla pagina del singolo anno (js/Statistiche/anni.js), cosi' i
 // colori dei mesi sono identici su tutte le pagine del sito.
 //
-// Dipendenze: JS/utils.js, JS/chart/chart-configs.js,
-//             JS/chart/chart-renderer.js
+// Dipendenze: js/utils.js, js/chart/chart-configs.js,
+//             js/chart/chart-renderer.js
 // ============================================================
 
 const GTM = window.GraficoTotaleMensile;

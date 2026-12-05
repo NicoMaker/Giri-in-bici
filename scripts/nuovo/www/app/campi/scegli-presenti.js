@@ -1,4 +1,4 @@
-// Scelta tra le immagini già presenti nella cartella Img, in qualunque punto si carichi un file.
+// Scelta tra le immagini già presenti nella cartella img, in qualunque punto si carichi un file.
 // Le immagini scelte diventano File, così seguono lo stesso percorso di quelle caricate a mano.
 const scegliImmaginiPresenti = async ({
   accetta = /\.(png|jpe?g|webp|gif)$/i,
@@ -25,7 +25,7 @@ const scegliImmaginiPresenti = async ({
   return new Promise((fine) => {
     const galleria = galleriaImmagini({
       multiplo,
-      vuoto: `Nessuna immagine in Img/${cartella}`,
+      vuoto: `Nessuna immagine in img/${cartella}`,
     });
     const mostra = (q = "") => {
       const gia = galleria.scelte();
@@ -36,7 +36,7 @@ const scegliImmaginiPresenti = async ({
               gia.includes(i.file) ||
               i.file.toLowerCase().includes(q.trim().toLowerCase()),
           )
-          .map((i) => ({ file: i.file, src: i.src, titolo: `Img/${i.file}` })),
+          .map((i) => ({ file: i.file, src: i.src, titolo: `img/${i.file}` })),
       );
     };
     const cerca = casella("text", "", {
@@ -54,7 +54,7 @@ const scegliImmaginiPresenti = async ({
       "dialog",
       { class: "dlg-presenti", "aria-label": "Immagini già presenti" },
       el("h2", { text: "Immagini già presenti" }),
-      el("p", { class: "aiuto", text: `Cartella: Img/${cartella}` }),
+      el("p", { class: "aiuto", text: `Cartella: img/${cartella}` }),
       cerca,
       galleria.el,
       el(
@@ -83,7 +83,7 @@ const scegliImmaginiPresenti = async ({
             scelti.map(async (file) => {
               const voce = tutte.find((i) => i.file === file);
               const risposta = await fetch(voce.src);
-              if (!risposta.ok) throw new Error(`Non leggo Img/${file}.`);
+              if (!risposta.ok) throw new Error(`Non leggo img/${file}.`);
               const blob = await risposta.blob();
               return new File([blob], file.split("/").pop(), {
                 type: blob.type,

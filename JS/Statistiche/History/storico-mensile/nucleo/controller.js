@@ -19,7 +19,7 @@
 // Object.keys(storico.anni), a rotazione se gli anni superano i
 // colori disponibili.
 //
-// Dipendenze: Chart.js, JS/utils.js
+// Dipendenze: Chart.js, js/utils.js
 // ============================================================
 
 const SM = window.StoricoMensile;

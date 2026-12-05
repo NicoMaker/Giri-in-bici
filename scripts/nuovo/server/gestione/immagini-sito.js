@@ -4,7 +4,7 @@
 // Tutti i nomi iniziano con "imm" perché il file fa parte dello stesso modulo di bici.js.
 const IMM_IMMAGINE = /\.(?:png|jpe?g|webp|gif)$/i;
 const IMM_TESTO = /\.(?:html|json|js|css)$/i;
-const IMM_ESCLUSE = new Set([".git", "node_modules", "scripts", "Img", "img"]);
+const IMM_ESCLUSE = new Set([".git", "node_modules", "scripts", "img", "img"]);
 
 // Tutti i file di testo del sito dove può comparire un'immagine (html, json, js, css).
 const immTesti = (cartella = RADICE, trovati = []) => {
@@ -19,7 +19,7 @@ const immTesti = (cartella = RADICE, trovati = []) => {
 };
 // Come si può scrivere il percorso nei file del sito: con e senza codifica (spazi), sempre dopo "img/".
 const immForme = (rel) => {
-  const sotto = rel.slice("Img/".length);
+  const sotto = rel.slice("img/".length);
   return [...new Set([sotto, encodeURI(sotto)])];
 };
 const immUsi = (rel, testi) => {
@@ -49,7 +49,7 @@ const immGruppi = () => {
   const stagioni = new Set(
     Object.values(STAGIONI).map((s) => s.cartella.toLowerCase()),
   );
-  const radice = immFileCartella("Img");
+  const radice = immFileCartella("img");
   const eCopertina = (rel) => stagioni.has(path.parse(rel).name.toLowerCase());
   return [
     {
@@ -63,10 +63,10 @@ const immGruppi = () => {
       id: "statistiche",
       titolo: "Statistiche: logo e icone degli anni",
       descrizione:
-        "Il logo della pagina Statistiche e l'icona di ogni anno (Img/Statistiche/Anni).",
+        "Il logo della pagina Statistiche e l'icona di ogni anno (img/Statistiche/Anni).",
       file: [
-        ...immFileCartella("Img/Statistiche"),
-        ...immFileCartella("Img/Statistiche/Anni"),
+        ...immFileCartella("img/Statistiche"),
+        ...immFileCartella("img/Statistiche/Anni"),
       ],
     },
     {
@@ -80,7 +80,7 @@ const immGruppi = () => {
 
 const immScheda = (rel, testi) => {
   const stato = fs.statSync(assoluto(rel));
-  const url = `/img/${rel.slice("Img/".length)}`;
+  const url = `/img/${rel.slice("img/".length)}`;
   return {
     rel,
     url,

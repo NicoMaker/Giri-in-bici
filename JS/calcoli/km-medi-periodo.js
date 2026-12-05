@@ -1,5 +1,5 @@
 // calcolo_km_media_periodi.js
-// Dipendenze: JS/utils.js (caricato prima in HTML)
+// Dipendenze: js/utils.js (caricato prima in HTML)
 
 const MESI_ITALIANI = [
   "Gennaio",
@@ -30,7 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // questa funzione finiscono nella cella cosi' come sono, due link di
   // testo semplice uno sotto l'altro. Qui si riusa la stessa analisi e
   // lo stesso markup a pillola gia' usati per il podio "Tappe più
-  // lunghe" (JS/assets/tappe-piu-lunghe.js), cosi' la stessa uscita ha
+  // lunghe" (js/assets/tappe-piu-lunghe.js), cosi' la stessa uscita ha
   // lo stesso aspetto sia nel podio che nella tabella cronologica, in
   // ogni stagione. Se quello script non e' caricato in pagina, o il
   // luogo ha zero/un solo link, la cella resta come prima.

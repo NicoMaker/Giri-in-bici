@@ -1,4 +1,4 @@
-// Sezione BICI: json/Bici/bici.json + immagini in Img/Bici/.
+// Sezione BICI: json/Bici/bici.json + immagini in img/Bici/.
 // Si gestiscono da qui: le bici (crea, modifica, elimina, con la loro foto), la foto e la frase
 // della schermata iniziale, le categorie (Mountain bike, Bici da corsa, ...) e le immagini
 // d'intestazione di ogni categoria. Ogni scrittura (JSON + immagini) passa da scriviTransazione:
@@ -6,7 +6,7 @@
 // Nota: questo file fa parte dello stesso modulo di archivio-giri.js, quindi i nomi
 // sono tutti con prefisso "bici" per non scontrarsi con gli altri file.
 const FILE_BICI = "json/Bici/bici.json";
-const CARTELLA_IMG_BICI = "Img/Bici";
+const CARTELLA_IMG_BICI = "img/Bici";
 const MAX_IMMAGINE_BICI = 15 * 1024 * 1024;
 const BICI_ICONE = [
   "bici",
@@ -98,8 +98,8 @@ const biciUrlValido = (url) => {
     !u.split("/").includes("..")
   );
 };
-const biciPercorso = (url) => `Img/${String(url).slice("/img/".length)}`;
-const biciUrl = (rel) => `/img/${rel.slice("Img/".length)}`;
+const biciPercorso = (url) => `img/${String(url).slice("/img/".length)}`;
+const biciUrl = (rel) => `/img/${rel.slice("img/".length)}`;
 const biciRiferimenti = (dati) => {
   const r = new Map();
   const aggiungi = (u) => {
@@ -178,7 +178,7 @@ const biciEliminaOrfane = (urls, dati) => {
     if (fs.existsSync(file)) {
       fs.rmSync(file, { force: true });
       eliminate += 1;
-      // se la cartella (sotto Img/Bici) è rimasta vuota la tolgo
+      // se la cartella (sotto img/Bici) è rimasta vuota la tolgo
       const cartella = path.dirname(file);
       if (
         cartella !== assoluto(CARTELLA_IMG_BICI) &&

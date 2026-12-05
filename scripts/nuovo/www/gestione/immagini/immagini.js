@@ -44,7 +44,7 @@ const imBottoneFile = (
   );
 };
 const imPercorso = (url) =>
-  url ? decodeURIComponent(String(url)).replace(/^\/img\//i, "Img/") : "";
+  url ? decodeURIComponent(String(url)).replace(/^\/img\//i, "img/") : "";
 
 // ---------- Madonnina in Bici ----------
 const imDisegnaMadonnina = () => {
@@ -124,7 +124,7 @@ const imDisegnaCategorie = () => {
             el("strong", { text: c.etichetta }),
             el("small", {
               class: "aiuto",
-              text: `Le immagini nuove vanno in Img/Bici/Intestazione/AI/${c.cartella}/ (la cartella si crea da sola)`,
+              text: `Le immagini nuove vanno in img/Bici/Intestazione/AI/${c.cartella}/ (la cartella si crea da sola)`,
             }),
           ),
           imZona(

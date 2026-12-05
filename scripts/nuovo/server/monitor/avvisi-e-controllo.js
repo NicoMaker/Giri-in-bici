@@ -5,7 +5,7 @@ const elabora = () => {
   const aree = new Set([...percorsi].map(area));
   if (aree.has("bandiere")) {
     try {
-      // un'immagine nuova in Img/Icons/Bandiere entra da sola nel catalogo
+      // un'immagine nuova in img/Icons/Bandiere entra da sola nel catalogo
       if (sincronizza()) aree.add("bandiere");
     } catch (e) {
       console.error(`Catalogo bandiere non sincronizzato: ${e.message}`);

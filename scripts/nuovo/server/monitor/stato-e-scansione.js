@@ -1,6 +1,6 @@
 "use strict";
 
-// Aggiornamenti in tempo reale: controlla le cartelle Img e json e avvisa le pagine aperte
+// Aggiornamenti in tempo reale: controlla le cartelle img e json e avvisa le pagine aperte
 // (Server-Sent Events su /api/eventi) appena qualcosa cambia, senza ricaricare la pagina.
 // Funziona anche quando un'immagine o un JSON viene creato a mano o da codice, fuori dal gestionale.
 
@@ -8,7 +8,7 @@ const fs = require("fs");
 const path = require("path");
 const { RADICE } = require("../../base/impostazioni");
 
-const CARTELLE = ["Img", "json"];
+const CARTELLE = ["img", "json"];
 const ATTESA_MS = 250; // raggruppa più modifiche ravvicinate in un solo avviso
 const CONTROLLO_MS = 3000; // rete di sicurezza se fs.watch non vede una modifica
 const BATTITO_MS = 20000; // tiene viva la connessione
@@ -55,10 +55,10 @@ const visita = (cartella, trovati) => {
 };
 
 const area = (rel) => {
-  if (/^Img\/Icons\/Bandiere\//i.test(rel) || /^json\/Bandiere-/i.test(rel))
+  if (/^img\/Icons\/Bandiere\//i.test(rel) || /^json\/Bandiere-/i.test(rel))
     return "bandiere";
-  if (/^(Img|json)\/About_US\//i.test(rel)) return "utenti";
-  if (/^(Img|json)\/Bici\//i.test(rel)) return "bici";
+  if (/^(img|json)\/About_US\//i.test(rel)) return "utenti";
+  if (/^(img|json)\/Bici\//i.test(rel)) return "bici";
   if (/^json\/Statistiche\//i.test(rel)) return "statistiche";
   if (/^json\//i.test(rel)) return "giri";
   return "immagini";

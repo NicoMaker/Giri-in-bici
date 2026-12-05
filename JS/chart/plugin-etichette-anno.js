@@ -30,7 +30,7 @@
 // Per spegnere la media:        options.plugins.mediaGrafico.display = false
 //
 // Dipendenze: Chart.js (caricato prima di questo file)
-//             JS/core/formattazione-numeri.js (formatNumber)
+//             js/core/formattazione-numeri.js (formatNumber)
 // ============================================================
 
 (() => {

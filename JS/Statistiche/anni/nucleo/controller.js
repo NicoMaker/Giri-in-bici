@@ -13,8 +13,8 @@
 // anno senza tutti i 12 mesi (es. 2020, che parte da Maggio) lo
 // sfasava e i colori non corrispondevano piu' al mese giusto.
 //
-// Dipendenze: JS/utils.js, JS/chart/chart-configs.js,
-//             JS/chart/chart-renderer.js
+// Dipendenze: js/utils.js, js/chart/chart-configs.js,
+//             js/chart/chart-renderer.js
 // ============================================================
 
 document.addEventListener("DOMContentLoaded", async () => {

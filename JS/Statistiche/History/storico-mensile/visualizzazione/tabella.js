@@ -1,6 +1,6 @@
 // ============================================================
 // tabella.js — Tabella dello storico con le variazioni mese su mese
-// Dipendenze: JS/utils.js, storico-mensile/variazioni.js
+// Dipendenze: js/utils.js, storico-mensile/variazioni.js
 // Richiamato da Statistiche/History/storico-mensile.js
 // ============================================================
 

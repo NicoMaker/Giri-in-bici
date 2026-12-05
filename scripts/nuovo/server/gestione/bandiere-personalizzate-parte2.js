@@ -89,7 +89,7 @@ const modificaBandieraPersonalizzata = (
     ]);
     const vecchioBase = escRegExp(baseFile(vecchia.file));
     const reUrl = new RegExp(
-      `(/(?:img|Img)/Icons/Bandiere/)(?:${vecchioBase}/)?${vecchioBase}\\.(?:png|jpe?g|webp)(?![\\w.])`,
+      `(/(?:img|img)/Icons/Bandiere/)(?:${vecchioBase}/)?${vecchioBase}\\.(?:png|jpe?g|webp)(?![\\w.])`,
       "gi",
     );
     const nuovoUrl = urlBandiera(nuovoFile);

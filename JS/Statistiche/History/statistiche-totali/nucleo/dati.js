@@ -1,6 +1,6 @@
 // ============================================================
 // dati.js — Legge i dati di ogni anno e li ordina per anno e mese
-// Dipendenze: JS/json.js, JS/utils.js, History/comune/config-mesi.js
+// Dipendenze: js/json.js, js/utils.js, History/comune/config-mesi.js
 // Richiamato da Statistiche/History/statistiche-totali.js
 // ============================================================
 
@@ -23,7 +23,7 @@ window.GraficoTotale = window.GraficoTotale || {};
       if (!item || !item.data) return;
       const year = item.year || "Sconosciuto";
       for (const mese in item.data) {
-        if (item.data.hasOwnProperty(mese)) {
+        if (Object.hasOwn(item.data, mese)) {
           combinedData.push({ mese, chilometri: item.data[mese], year });
         }
       }

@@ -4,7 +4,7 @@
 // Legge i file JSON, somma i chilometri, conta le corse e calcola
 // medie e percentuali. Non tocca mai la pagina: restituisce numeri.
 //
-// Dipendenze: JS/json.js, JS/utils.js (formatNumber)
+// Dipendenze: js/json.js, js/utils.js (formatNumber)
 // ============================================================
 
 window.Stagioni = window.Stagioni || {};

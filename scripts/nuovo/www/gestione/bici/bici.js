@@ -309,7 +309,7 @@ const baRimuoviIntestazione = async (c, im) => {
     "Eliminare l'immagine?",
     altrove
       ? `${baNomeFile(im.url)} viene tolta da "${c.etichetta}"; il file resta perché è usato anche altrove.`
-      : `${baNomeFile(im.url)} viene tolta da "${c.etichetta}" ed eliminata dalla cartella Img/Bici.`,
+      : `${baNomeFile(im.url)} viene tolta da "${c.etichetta}" ed eliminata dalla cartella img/Bici.`,
   );
   if (si)
     await chiama(

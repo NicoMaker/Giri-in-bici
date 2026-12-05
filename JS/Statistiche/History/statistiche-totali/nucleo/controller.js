@@ -12,8 +12,8 @@
 // ripeteva la stessa mappa anno->percorso già presente in
 // Generale.json e StoricoMensile.json.
 //
-// Dipendenze: JS/utils.js, JS/chart/chart-configs.js,
-//             JS/chart/chart-renderer.js
+// Dipendenze: js/utils.js, js/chart/chart-configs.js,
+//             js/chart/chart-renderer.js
 // ============================================================
 
 const GT = window.GraficoTotale;

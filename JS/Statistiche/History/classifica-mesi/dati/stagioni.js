@@ -14,7 +14,7 @@
 // (NOMI_STAGIONI e LINK_STAGIONI), spostati nel JSON perché sono
 // dati, non logica.
 //
-// Dipendenze: JS/json.js
+// Dipendenze: js/json.js
 // Richiamato da Statistiche/History/classifica-mesi.js
 // ============================================================
 
