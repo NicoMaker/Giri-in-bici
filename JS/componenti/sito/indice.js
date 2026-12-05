@@ -8,7 +8,7 @@
 // Il risultato resta in sessionStorage per 10 minuti: cambiando pagina non si rifà nulla.
 
 import { scopriPagine } from "./scopri.js";
-import { scansiona } from "./scansione.js";
+import { scansiona } from "./scansione/scansione.js";
 import { chiave } from "./percorsi.js";
 
 const CACHE = "gib-indice-v2";

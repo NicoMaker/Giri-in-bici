@@ -12,7 +12,7 @@ import { logo } from "./logo.js";
 import { hamburger, pulsanteMappa } from "./hamburger.js";
 import { posizione } from "./posizione.js";
 import { creaPannello, collegaPannello } from "../menu/pannello.js";
-import { creaMappa } from "../mappa/mappa.js";
+import { creaMappa } from "../mappa/modale/mappa.js";
 
 export class GibBarra extends HTMLElement {
   connectedCallback() {

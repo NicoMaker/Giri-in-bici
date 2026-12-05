@@ -18,7 +18,7 @@ const selUtenti = creaSelezione({
 // Immagine scelta o trascinata nel modulo, non ancora caricata sul server (già ritagliata in quadrato).
 let avatarScelto = null;
 let avatarAnteprimaUrl = "";
-// Galleria delle immagini già presenti in img/About_US (creata in utenti-parte2.js).
+// Galleria delle immagini già presenti in img/About_US (creata in utenti-elenco.js).
 let galleriaAvatar = null;
 const liberaAnteprima = () => {
   if (avatarAnteprimaUrl) URL.revokeObjectURL(avatarAnteprimaUrl);

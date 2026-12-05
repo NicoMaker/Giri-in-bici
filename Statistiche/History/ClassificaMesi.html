@@ -32,7 +32,9 @@
       rel="stylesheet"
       href="../../css/Statistiche/base/Style_statistiche.css"
     />
-    <script src="../../js/assets/icone.js" defer></script>
+    <script src="../../js/assets/icone/icone.js" defer></script>
+    <script src="../../js/assets/icone/tratti.js" defer></script>
+    <script src="../../js/assets/icone/disegno.js" defer></script>
     <script src="../../js/core/lettura-json.js"></script>
     <script src="../../js/core/formattazione-numeri.js"></script>
     <script
@@ -44,7 +46,11 @@
       defer
     ></script>
     <script
-      src="../../js/Statistiche/History/classifica-mesi/dati/stagioni.js"
+      src="../../js/Statistiche/History/classifica-mesi/dati/stagioni/stagioni.js"
+      defer
+    ></script>
+    <script
+      src="../../js/Statistiche/History/classifica-mesi/dati/stagioni/periodi.js"
       defer
     ></script>
     <script
@@ -71,11 +77,45 @@
       src="../../js/Statistiche/History/classifica-mesi/podio/periodi/anni-mesi/anni.js"
       defer
     ></script>
-    <script src="../../js/assets/tappe-piu-lunghe.js" defer></script>
-    <script src="../../js/assets/classifica-controlli.js" defer></script>
-    <script src="../../js/assets/ui/filtro-multiplo.js" defer></script>
     <script
-      src="../../js/Statistiche/History/classifica-mesi/nucleo/stato-url.js"
+      src="../../js/assets/tappe-piu-lunghe/tappe-piu-lunghe.js"
+      defer
+    ></script>
+    <script src="../../js/assets/tappe-piu-lunghe/podio.js" defer></script>
+    <script src="../../js/assets/tappe-piu-lunghe/lista.js" defer></script>
+    <script src="../../js/assets/tappe-piu-lunghe/ordine.js" defer></script>
+    <script
+      src="../../js/assets/classifica-controlli/classifica-controlli.js"
+      defer
+    ></script>
+    <script src="../../js/assets/classifica-controlli/stato.js" defer></script>
+    <script src="../../js/assets/classifica-controlli/reset.js" defer></script>
+    <script src="../../js/assets/classifica-controlli/api.js" defer></script>
+    <script
+      src="../../js/assets/classifica-controlli/ordinamento.js"
+      defer
+    ></script>
+    <script
+      src="../../js/assets/ui/filtro-multiplo/filtro-multiplo.js"
+      defer
+    ></script>
+    <script
+      src="../../js/assets/ui/filtro-multiplo/struttura.js"
+      defer
+    ></script>
+    <script
+      src="../../js/assets/ui/filtro-multiplo/selezione.js"
+      defer
+    ></script>
+    <script src="../../js/assets/ui/filtro-multiplo/elenco.js" defer></script>
+    <script src="../../js/assets/ui/filtro-multiplo/eventi.js" defer></script>
+    <script src="../../js/assets/ui/filtro-multiplo/api.js" defer></script>
+    <script
+      src="../../js/Statistiche/History/classifica-mesi/nucleo/stato-url/stato-url.js"
+      defer
+    ></script>
+    <script
+      src="../../js/Statistiche/History/classifica-mesi/nucleo/stato-url/scrittura.js"
       defer
     ></script>
     <script
@@ -83,7 +123,27 @@
       defer
     ></script>
     <script
-      src="../../js/Statistiche/History/classifica-mesi/viste/mesi-giri/vista-mesi.js"
+      src="../../js/Statistiche/History/classifica-mesi/viste/mesi-giri/vista-mesi/vista-mesi.js"
+      defer
+    ></script>
+    <script
+      src="../../js/Statistiche/History/classifica-mesi/viste/mesi-giri/vista-mesi/record.js"
+      defer
+    ></script>
+    <script
+      src="../../js/Statistiche/History/classifica-mesi/viste/mesi-giri/vista-mesi/filtro-anni.js"
+      defer
+    ></script>
+    <script
+      src="../../js/Statistiche/History/classifica-mesi/viste/mesi-giri/vista-mesi/classifica.js"
+      defer
+    ></script>
+    <script
+      src="../../js/Statistiche/History/classifica-mesi/viste/mesi-giri/vista-mesi/anni.js"
+      defer
+    ></script>
+    <script
+      src="../../js/Statistiche/History/classifica-mesi/viste/mesi-giri/vista-mesi/controlli.js"
       defer
     ></script>
     <script
@@ -91,11 +151,47 @@
       defer
     ></script>
     <script
-      src="../../js/Statistiche/History/classifica-mesi/viste/periodi-stagioni/vista-periodi.js"
+      src="../../js/Statistiche/History/classifica-mesi/viste/periodi-stagioni/vista-periodi/vista-periodi.js"
       defer
     ></script>
     <script
-      src="../../js/Statistiche/History/classifica-mesi/viste/mesi-giri/vista-giri.js"
+      src="../../js/Statistiche/History/classifica-mesi/viste/periodi-stagioni/vista-periodi/classifica.js"
+      defer
+    ></script>
+    <script
+      src="../../js/Statistiche/History/classifica-mesi/viste/periodi-stagioni/vista-periodi/avvio.js"
+      defer
+    ></script>
+    <script
+      src="../../js/Statistiche/History/classifica-mesi/viste/mesi-giri/vista-giri/vista-giri.js"
+      defer
+    ></script>
+    <script
+      src="../../js/Statistiche/History/classifica-mesi/viste/mesi-giri/vista-giri/per-anno.js"
+      defer
+    ></script>
+    <script
+      src="../../js/Statistiche/History/classifica-mesi/viste/mesi-giri/vista-giri/filtraggio.js"
+      defer
+    ></script>
+    <script
+      src="../../js/Statistiche/History/classifica-mesi/viste/mesi-giri/vista-giri/disegno.js"
+      defer
+    ></script>
+    <script
+      src="../../js/Statistiche/History/classifica-mesi/viste/mesi-giri/vista-giri/caricamento.js"
+      defer
+    ></script>
+    <script
+      src="../../js/Statistiche/History/classifica-mesi/viste/mesi-giri/vista-giri/filtro-anno.js"
+      defer
+    ></script>
+    <script
+      src="../../js/Statistiche/History/classifica-mesi/viste/mesi-giri/vista-giri/parametri-url.js"
+      defer
+    ></script>
+    <script
+      src="../../js/Statistiche/History/classifica-mesi/viste/mesi-giri/vista-giri/avvio.js"
       defer
     ></script>
     <script
@@ -119,14 +215,38 @@
       defer
     ></script>
     <script
-      src="../../js/assets/ui/effetti-scroll/lightbox-foto.js"
+      src="../../js/assets/ui/effetti-scroll/lightbox-foto/lightbox-foto.js"
+      defer
+    ></script>
+    <script
+      src="../../js/assets/ui/effetti-scroll/lightbox-foto/finestra.js"
+      defer
+    ></script>
+    <script
+      src="../../js/assets/ui/effetti-scroll/lightbox-foto/comandi.js"
+      defer
+    ></script>
+    <script
+      src="../../js/assets/ui/effetti-scroll/lightbox-foto/avvio.js"
       defer
     ></script>
     <script src="../../js/assets/motion/barre/barra-lettura.js" defer></script>
     <script src="../../js/assets/motion/barre/torna-su.js" defer></script>
     <script src="../../js/assets/motion/barre/barra-vetro.js" defer></script>
     <script
-      src="../../js/assets/motion/contenuti-animati/effetti/numeri.js"
+      src="../../js/assets/motion/contenuti-animati/effetti/numeri/numeri.js"
+      defer
+    ></script>
+    <script
+      src="../../js/assets/motion/contenuti-animati/effetti/numeri/ricerca-testo.js"
+      defer
+    ></script>
+    <script
+      src="../../js/assets/motion/contenuti-animati/effetti/numeri/costruzione.js"
+      defer
+    ></script>
+    <script
+      src="../../js/assets/motion/contenuti-animati/effetti/numeri/animazione.js"
       defer
     ></script>
     <script

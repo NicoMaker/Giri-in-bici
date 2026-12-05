@@ -25,3 +25,12 @@
     padding-top: 4.5rem;
   }
 }
+
+/* In questa pagina le sezioni restano sempre piene: nessuna
+   sfumatura mentre si scorre (annulla la comparsa di .reveal). */
+main .reveal {
+  animation: none;
+  opacity: 1;
+  transform: none;
+  transition: none;
+}

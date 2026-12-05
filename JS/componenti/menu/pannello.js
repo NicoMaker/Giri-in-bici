@@ -12,7 +12,7 @@ import { chiave } from "../sito/percorsi.js";
 import { htmlMenu } from "./albero.js";
 import { collegaRicerca } from "./ricerca-menu.js";
 import { collegaApertura } from "./apertura.js";
-import { creaCondividi } from "../condividi/condividi.js";
+import { creaCondividi } from "../condividi/menu/condividi.js";
 
 const AZIONI = `<div class="menu-azioni">
   <button class="menu-mappa" type="button" data-apri-mappa><span class="ico-tile" data-icona="mappa"></span><span>Mappa del sito</span></button>
