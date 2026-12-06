@@ -26,6 +26,10 @@
 //
 //   options.plugins.etichetteAnno.unita = ""     toglie "km" accanto ai numeri (di default c'e')
 //
+//   options.plugins.etichetteAnno.forza = true   i numeri si scrivono sempre: se non ci stanno
+//                                                senza toccarsi si riduce il font (min 8px) e,
+//                                                in ultima istanza, si accettano sovrapposizioni
+//
 // Per spegnerlo in un grafico:  options.plugins.etichetteAnno.display = false
 // Per spegnere la media:        options.plugins.mediaGrafico.display = false
 //

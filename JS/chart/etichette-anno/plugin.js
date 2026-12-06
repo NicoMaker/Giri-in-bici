@@ -27,6 +27,9 @@
             ? "rgba(255,255,255,.85)"
             : "rgba(0,0,0,.6)",
         yMedia: null,
+        // forza: true -> se i numeri non ci stanno senza toccarsi, si scrivono
+        // lo stesso (font piu' piccolo, in verticale sulle barre)
+        forza: !!(opzioni && opzioni.forza),
       };
 
       try {

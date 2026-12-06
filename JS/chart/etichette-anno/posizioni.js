@@ -14,8 +14,9 @@
     const lunghezza = Math.abs(p.base - p.y);
     // tutti i numeri di un grafico stanno nello stesso verso
     const ruotato = st.verticale;
-    if (ruotato ? p.width < font || banda < font + 1 : w > banda - 2)
-      return null;
+    if (ruotato ? p.width < font || banda < font + 1 : w > banda - 2) {
+      if (!st.forzato) return null;
+    }
     const largo = ruotato ? font : w;
     const alto = ruotato ? w : font;
     const dentro =
@@ -55,6 +56,8 @@
       )
         return { x, y, w, h: font };
     }
+    // modalita' forzata: il numero va sopra il punto anche se tocca un altro
+    if (st.forzato) return { x, y: Math.max(sopra, font / 2 + 1), w, h: font };
     return null;
   };
 

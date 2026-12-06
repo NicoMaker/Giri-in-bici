@@ -16,17 +16,35 @@
       .serieCartesiane(chart)
       .some((x) => x.meta.type === "bar");
     let numeri = null;
-    for (const verticale of barre ? [false, true] : [false]) {
-      for (const u of [unita, ""]) {
-        mPluginEtichetteAnno.unitaCorrente = u;
-        st.verticale = verticale;
-        numeri = mPluginEtichetteAnno.disponiNumeri(chart, font, st);
-        if (numeri) break;
+    let fontUsato = font;
+    st.forzato = false;
+    // con "forza" si prova anche con font via via piu' piccoli (minimo 8px)
+    const MIN_FONT = 8;
+    const misure = [font];
+    if (st.forza) for (let f = font - 1; f >= MIN_FONT; f--) misure.push(f);
+    prova: for (const f of misure) {
+      for (const verticale of barre ? [false, true] : [false]) {
+        for (const u of [unita, ""]) {
+          mPluginEtichetteAnno.unitaCorrente = u;
+          st.verticale = verticale;
+          numeri = mPluginEtichetteAnno.disponiNumeri(chart, f, st);
+          if (numeri) {
+            fontUsato = f;
+            break prova;
+          }
+        }
       }
-      if (numeri) break;
+    }
+    // ripiego: i numeri si scrivono comunque, anche se qualcuno si sovrappone
+    if (!numeri && st.forza) {
+      st.forzato = true;
+      st.verticale = barre;
+      mPluginEtichetteAnno.unitaCorrente = "";
+      fontUsato = Math.min(font, MIN_FONT + 1);
+      numeri = mPluginEtichetteAnno.disponiNumeri(chart, fontUsato, st);
     }
     for (const n of numeri || []) {
-      mPluginEtichetteAnno.impostaFont(ctx, font);
+      mPluginEtichetteAnno.impostaFont(ctx, fontUsato);
       if (n.dentro)
         mPluginEtichetteAnno.scrivi(
           ctx,
