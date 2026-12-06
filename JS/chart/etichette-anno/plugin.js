@@ -10,9 +10,15 @@
       if (opzioni && opzioni.display === false) return;
       const area = chart.chartArea;
       if (!area) return;
-      // di default " km" (tutti i grafici del sito misurano km); "" lo spegne
+      // barre e linee: numeri senza "km" (si capisce dagli assi); ciambella: " km"
+      // dentro la fetta. Si cambia con options.plugins.etichetteAnno.unita
+      const cartesiano = mPluginEtichetteAnno.serieCartesiane(chart).length > 0;
       mPluginEtichetteAnno.unitaCorrente =
-        opzioni && typeof opzioni.unita === "string" ? opzioni.unita : " km";
+        opzioni && typeof opzioni.unita === "string"
+          ? opzioni.unita
+          : cartesiano
+            ? ""
+            : " km";
       const font =
         (opzioni && opzioni.size) || mPluginEtichetteAnno.dimensioneFont(chart);
       const ctx = chart.ctx;

@@ -24,7 +24,8 @@
 //   mostraValore: false              spegne i km su quel dataset
 //   zeroSenzaDati: true              gli zeri sono mesi senza dati: fuori dalla media
 //
-//   options.plugins.etichetteAnno.unita = ""     toglie "km" accanto ai numeri (di default c'e')
+//   options.plugins.etichetteAnno.unita = " km" aggiunge "km" accanto ai numeri (di default: barre e linee senza,
+//                                                ciambella con)
 //
 //   options.plugins.etichetteAnno.forza = true   i numeri si scrivono sempre: se non ci stanno
 //                                                senza toccarsi si riduce il font (min 8px) e,
