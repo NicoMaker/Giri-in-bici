@@ -1,6 +1,6 @@
 {
   "year": "2026",
-  "numberOfRaces": 57,
+  "numberOfRaces": 58,
   "data": {
     "Gennaio": 189,
     "Febbraio": 194,
@@ -12,7 +12,8 @@
     "Agosto": 266,
     "Settembre": 1070,
     "Ottobre": 861,
-    "Novembre": 493
+    "Novembre": 493,
+    "Dicembre": 102
   },
   "_notaColori": "Il colore di ogni mese non vive piu' qui: viene calcolato da js/Statistiche/anni.js leggendo json/Statistiche/History/config-mesi.json (coloriMesi), mappato per nome del mese - stessa palette del grafico 'Statistiche Mensili' - cosi' resta coerente anche se in questo file mancano dei mesi."
 }
