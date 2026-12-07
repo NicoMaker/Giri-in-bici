@@ -28,10 +28,30 @@
 
     let inCorso = false;
 
+    // Quando il piede pagina entra nello schermo il pulsante si alza
+    // sopra di esso, così non copre mai i link (Home ... GitHub).
+    // Si misura il <footer> vero: <gib-piede> è "display: contents" e
+    // non ha una posizione propria.
+    const alzaSopraPiede = () => {
+      const piede = document.querySelector("footer.site-foot, footer");
+      let alzata = 0;
+      if (piede) {
+        const sopra = piede.getBoundingClientRect().top;
+        if (sopra < window.innerHeight) {
+          alzata = Math.max(0, window.innerHeight - sopra);
+        }
+      }
+      bottone.style.setProperty("--to-top-lift", `${alzata}px`);
+    };
+
     const aggiorna = () => {
       bottone.classList.toggle("is-visible", window.scrollY > 600);
+      alzaSopraPiede();
       inCorso = false;
     };
+
+    window.addEventListener("resize", aggiorna, { passive: true });
+    aggiorna();
 
     window.addEventListener(
       "scroll",

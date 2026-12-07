@@ -65,11 +65,39 @@ window.FiltroMultiplo = window.FiltroMultiplo || {};
       ctx.campoCerca.value = "";
     };
 
+    // Tiene il pannello dentro lo schermo: parte allineato al pulsante
+    // (left: 0) e, se sborda a destra o a sinistra, lo sposta quanto
+    // basta. Senza questo, su mobile il pannello esce dalla pagina e la
+    // allarga in orizzontale.
+    const MARGINE_SCHERMO = 12;
+    ctx.posiziona = () => {
+      ctx.pannello.style.left = "";
+      const larghezzaSchermo =
+        document.documentElement.clientWidth || window.innerWidth;
+      const r = ctx.pannello.getBoundingClientRect();
+      let sposta = 0;
+      if (r.right > larghezzaSchermo - MARGINE_SCHERMO) {
+        sposta = larghezzaSchermo - MARGINE_SCHERMO - r.right;
+      }
+      if (r.left + sposta < MARGINE_SCHERMO) {
+        sposta = MARGINE_SCHERMO - r.left;
+      }
+      if (sposta) ctx.pannello.style.left = sposta + "px";
+    };
+    window.addEventListener(
+      "resize",
+      () => {
+        if (ctx.aperto) ctx.posiziona();
+      },
+      { passive: true },
+    );
+
     ctx.apri = () => {
       if (ctx.bottone.disabled) return;
       ctx.aperto = true;
       ctx.disegnaLista();
       ctx.pannello.hidden = false;
+      ctx.posiziona();
       ctx.bottone.setAttribute("aria-expanded", "true");
       ctx.contenitore.classList.add("filtro-multiplo--aperto");
       if (mFiltroMultiplo.puntatorePreciso())
@@ -79,6 +107,7 @@ window.FiltroMultiplo = window.FiltroMultiplo || {};
     ctx.chiudi = () => {
       ctx.aperto = false;
       ctx.pannello.hidden = true;
+      ctx.pannello.style.left = "";
       ctx.bottone.setAttribute("aria-expanded", "false");
       ctx.contenitore.classList.remove("filtro-multiplo--aperto");
       // La ricerca serve solo a scegliere: alla prossima apertura si

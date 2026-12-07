@@ -46,11 +46,14 @@ window.ClassificaMesi = window.ClassificaMesi || {};
         (tot, t) => tot + t.distance,
         0,
       );
+      const nGiri = locale.filtrate.length;
+      const nAnni = new Set(locale.filtrate.map((t) => String(t.anno))).size;
+      const mediaGiro = nGiri ? totaleKmGiri / nGiri : 0;
       locale.listaEl.insertAdjacentHTML(
         "beforeend",
         CM.creaRigaTotale(
           totaleKmGiri,
-          `${locale.filtrate.length} ${pluralizza(locale.filtrate.length, "giro", "giri")}`,
+          `${nGiri} ${pluralizza(nGiri, "giro", "giri")} in ${nAnni} ${pluralizza(nAnni, "anno", "anni")} · media ${mVistaGiri.num(mediaGiro)} km a giro`,
         ),
       );
     }
