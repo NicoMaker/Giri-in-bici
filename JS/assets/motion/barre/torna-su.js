@@ -28,19 +28,33 @@
 
     let inCorso = false;
 
-    // Quando il piede pagina entra nello schermo il pulsante si alza
-    // sopra di esso, così non copre mai i link (Home ... GitHub).
-    // Si misura il <footer> vero: <gib-piede> è "display: contents" e
-    // non ha una posizione propria.
+    // Il pulsante sta fisso in basso a destra. Si alza SOLO se, in quel
+    // punto, si sovrapporrebbe a un link del piede pagina (es. GitHub),
+    // e solo quanto basta per stare sopra quel link. Se i link sono
+    // altrove (es. a sinistra su telefono) resta dov'è e non copre
+    // nient'altro.
+    const DISTANZA_BORDO = 16; // 1rem, come nel CSS
+    const SPAZIO_DAL_LINK = 8;
     const alzaSopraPiede = () => {
-      const piede = document.querySelector("footer.site-foot, footer");
+      const lato = bottone.offsetWidth || 46;
+      const altezza = bottone.offsetHeight || 46;
+      const vw = document.documentElement.clientWidth || window.innerWidth;
+      const vh = window.innerHeight;
+      // Posizione del pulsante senza alcun sollevamento.
+      const sx = vw - DISTANZA_BORDO - lato;
+      const dx = vw - DISTANZA_BORDO;
+      const alto = vh - DISTANZA_BORDO - altezza;
+      const basso = vh - DISTANZA_BORDO;
       let alzata = 0;
-      if (piede) {
-        const sopra = piede.getBoundingClientRect().top;
-        if (sopra < window.innerHeight) {
-          alzata = Math.max(0, window.innerHeight - sopra);
+      document.querySelectorAll("footer a").forEach((a) => {
+        const r = a.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        const dentroOrizz = r.right > sx - SPAZIO_DAL_LINK && r.left < dx;
+        const dentroVert = r.bottom > alto - SPAZIO_DAL_LINK && r.top < basso;
+        if (dentroOrizz && dentroVert) {
+          alzata = Math.max(alzata, basso - r.top + SPAZIO_DAL_LINK);
         }
-      }
+      });
       bottone.style.setProperty("--to-top-lift", `${alzata}px`);
     };
 
