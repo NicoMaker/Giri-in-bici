@@ -32,7 +32,10 @@ const senzaBandiere = (t) =>
   String(t)
     .replace(/\s*\{[A-Z][A-Z0-9_]{1,63}\}/g, "")
     .trim();
-const bandierePicker = (input, { compatto = false } = {}) => {
+const bandierePicker = (campoOFn, { compatto = false } = {}) => {
+  // Il campo di destinazione può cambiare (es. titoli dei link): accetto anche una funzione.
+  const dinamico = typeof campoOFn === "function";
+  const bersaglio = (crea = false) => (dinamico ? campoOFn(crea) : campoOFn);
   const scelte = el("div", {
     class: "bandiere-scelta",
     role: "group",
@@ -60,6 +63,8 @@ const bandierePicker = (input, { compatto = false } = {}) => {
     " Crea o modifica le bandiere",
   );
   const inserisci = (codice) => {
+    const input = bersaglio(true);
+    if (!input) return;
     const token = `{${codice}}`;
     const a = input.selectionStart ?? input.value.length;
     const b = input.selectionEnd ?? a;
@@ -110,26 +115,28 @@ const bandierePicker = (input, { compatto = false } = {}) => {
     if (l.length) inserisci(l[0].codice);
   });
   const aggiorna = () => {
-    const c_e = /\{[A-Z][A-Z0-9_]{1,63}\}/.test(input.value);
+    const testo = bersaglio(false)?.value || "";
+    const c_e = /\{[A-Z][A-Z0-9_]{1,63}\}/.test(testo);
     anteprima.replaceChildren(
       el("span", { class: "aiuto", text: "Come si vedrà: " }),
-      ...luogoNodi(input.value),
+      ...luogoNodi(testo),
     );
     anteprima.hidden = !c_e;
   };
   let visto = false;
   const suAggiornate = () => {
-    if (input.isConnected) visto = true;
+    const input = bersaglio(false);
+    if (!dinamico && input.isConnected) visto = true;
+    else if (dinamico && nodoRadice?.isConnected) visto = true;
     else if (visto) return window.removeEventListener("bandiere:aggiornate", suAggiornate); // riga tolta: smetto di ascoltare
     ricarica();
     aggiorna();
   };
   window.addEventListener("bandiere:aggiornate", suAggiornate);
-  input.addEventListener("input", aggiorna);
+  if (!dinamico) campoOFn.addEventListener("input", aggiorna);
   ricarica();
   aggiorna();
-  return {
-    nodo: el(
+  const nodoRadice = el(
       "div",
       { class: compatto ? "bandiere bandiere-compatte" : "bandiere" },
       cerca,
@@ -137,12 +144,14 @@ const bandierePicker = (input, { compatto = false } = {}) => {
       el("small", {
         class: "aiuto",
         text: compatto
-          ? "Tocca una bandiera: viene inserita nel titolo, dove si trova il cursore."
+          ? "Tocca una bandiera: viene inserita nel titolo del link che hai selezionato per ultimo."
           : "Tocca una bandiera: viene inserita nel punto in cui si trova il cursore.",
       }),
       anteprima,
       gestisci,
-    ),
+    );
+  return {
+    nodo: nodoRadice,
     ricarica,
     aggiorna,
   };

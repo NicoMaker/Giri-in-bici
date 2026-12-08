@@ -385,11 +385,15 @@ a.ride-tag:hover {
 }
 .link-riga {
   display: grid;
-  grid-template-columns: minmax(90px, 1fr) minmax(140px, 2fr) auto auto;
+  grid-template-columns: minmax(90px, 1fr) minmax(140px, 2fr) auto;
   gap: 8px;
 }
-.link-riga > .bandiere-compatte {
-  grid-column: 1 / -1;
+.link-riga-attiva > input:first-child {
+  border-color: var(--accento);
+}
+.link-editor > .etichetta {
+  display: block;
+  margin-top: 12px;
 }
 .bandiere-cerca {
   width: 100%;
