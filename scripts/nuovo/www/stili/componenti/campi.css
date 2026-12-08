@@ -385,8 +385,18 @@ a.ride-tag:hover {
 }
 .link-riga {
   display: grid;
-  grid-template-columns: minmax(90px, 1fr) minmax(140px, 2fr) auto;
+  grid-template-columns: minmax(90px, 1fr) minmax(140px, 2fr) auto auto;
   gap: 8px;
+}
+.link-riga > .bandiere-compatte {
+  grid-column: 1 / -1;
+}
+.bandiere-cerca {
+  width: 100%;
+  margin-bottom: 8px;
+}
+.bandiere-compatte .bandiere-scelta {
+  max-height: 160px;
 }
 .flag {
   margin-right: 4px;

@@ -32,11 +32,18 @@ const senzaBandiere = (t) =>
   String(t)
     .replace(/\s*\{[A-Z][A-Z0-9_]{1,63}\}/g, "")
     .trim();
-const bandierePicker = (input) => {
+const bandierePicker = (input, { compatto = false } = {}) => {
   const scelte = el("div", {
     class: "bandiere-scelta",
     role: "group",
     "aria-label": "Inserisci una bandiera",
+  });
+  const cerca = el("input", {
+    type: "search",
+    class: "bandiere-cerca",
+    placeholder: "Cerca bandiera…",
+    autocomplete: "off",
+    "aria-label": "Cerca una bandiera",
   });
   const anteprima = el("div", { class: "anteprima-luogo", hidden: true });
   const gestisci = el(
@@ -61,10 +68,18 @@ const bandierePicker = (input) => {
     input.setSelectionRange(a + token.length, a + token.length);
     input.dispatchEvent(new Event("input", { bubbles: true }));
   };
-  const ricarica = () =>
+  const filtrate = () => {
+    const q = normRic(cerca.value.trim());
+    return paesi.filter(
+      (p) => !q || normRic(`${p.nome} ${p.codice} ${p.sigla || ""}`).includes(q),
+    );
+  };
+  const ricarica = () => {
+    const lista = filtrate();
+    cerca.hidden = paesi.length < 2;
     scelte.replaceChildren(
-      ...(paesi.length
-        ? paesi.map((p) =>
+      ...(lista.length
+        ? lista.map((p) =>
             el(
               "button",
               {
@@ -80,10 +95,20 @@ const bandierePicker = (input) => {
         : [
             el("small", {
               class: "aiuto",
-              text: "Nessuna bandiera: creala nella sezione Bandiere.",
+              text: paesi.length
+                ? "Nessuna bandiera con questo nome."
+                : "Nessuna bandiera: creala nella sezione Bandiere.",
             }),
           ]),
     );
+  };
+  cerca.addEventListener("input", ricarica);
+  cerca.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter") return;
+    e.preventDefault(); // non deve inviare il modulo
+    const l = filtrate();
+    if (l.length) inserisci(l[0].codice);
+  });
   const aggiorna = () => {
     const c_e = /\{[A-Z][A-Z0-9_]{1,63}\}/.test(input.value);
     anteprima.replaceChildren(
@@ -92,21 +117,28 @@ const bandierePicker = (input) => {
     );
     anteprima.hidden = !c_e;
   };
-  window.addEventListener("bandiere:aggiornate", () => {
+  let visto = false;
+  const suAggiornate = () => {
+    if (input.isConnected) visto = true;
+    else if (visto) return window.removeEventListener("bandiere:aggiornate", suAggiornate); // riga tolta: smetto di ascoltare
     ricarica();
     aggiorna();
-  });
+  };
+  window.addEventListener("bandiere:aggiornate", suAggiornate);
   input.addEventListener("input", aggiorna);
   ricarica();
   aggiorna();
   return {
     nodo: el(
       "div",
-      { class: "bandiere" },
+      { class: compatto ? "bandiere bandiere-compatte" : "bandiere" },
+      cerca,
       scelte,
       el("small", {
         class: "aiuto",
-        text: "Tocca una bandiera: viene inserita nel punto in cui si trova il cursore.",
+        text: compatto
+          ? "Tocca una bandiera: viene inserita nel titolo, dove si trova il cursore."
+          : "Tocca una bandiera: viene inserita nel punto in cui si trova il cursore.",
       }),
       anteprima,
       gestisci,

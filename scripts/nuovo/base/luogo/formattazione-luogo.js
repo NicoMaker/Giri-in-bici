@@ -2,6 +2,8 @@ function nomeFile(nome) {
   return nome.replace(/\s+/g, "_");
 }
 const RE_TOKEN = /\{([A-Za-z][A-Za-z0-9_ \-]{1,63})\}/g;
+const senzaSegnaposto = (t) =>
+  String(t).replace(RE_TOKEN, "").replace(/\s+/g, " ").trim();
 const codiciNelLuogo = (luogo) => [
   ...new Set([...String(luogo).matchAll(RE_TOKEN)].map((m) => m[1])),
 ];
@@ -22,8 +24,9 @@ const imgTag = (codice) =>
   `<img src="${immagineBandiera(codice).url}" alt="${esc(nomePaese(codice))}">`;
 
 // Ogni bandiera usata nel luogo deve avere la sua immagine nella cartella del sito.
-const verificaBandiere = (luogo) => {
-  for (const c of codiciNelLuogo(luogo)) {
+const verificaBandiere = (luogo, links = []) => {
+  const testi = [luogo, ...links.map((l) => l.title)];
+  for (const c of codiciNelLuogo(testi.join(" "))) {
     const { rel } = immagineBandiera(c);
     if (!fs.existsSync(path.join(RADICE, rel)))
       throw new Error(
@@ -35,12 +38,14 @@ const verificaBandiere = (luogo) => {
 // Controlla e pulisce i dati arrivati dal browser.
 const normalizzaLuogo = ({ luogo, link, links }, prefisso = "") => {
   // Porto i segnaposto scritti a mano ({slovenia}, {AT}…) al codice vero della bandiera: {SLOVENIA}, {AUSTRIA}.
-  const nome = String(luogo || "")
-    .trim()
-    .replace(RE_TOKEN, (m, t) => {
-      const b = bandieraDaSegnaposto(t);
-      return b ? `{${b.codice}}` : m;
-    });
+  const portaAlCodice = (testo) =>
+    String(testo || "")
+      .trim()
+      .replace(RE_TOKEN, (m, t) => {
+        const b = bandieraDaSegnaposto(t);
+        return b ? `{${b.codice}}` : m;
+      });
+  const nome = portaAlCodice(luogo);
   if (!nome) throw new Error(`${prefisso}Il luogo è obbligatorio.`);
   if (/[<>]/.test(nome))
     throw new Error(`${prefisso}Il luogo non può contenere i simboli < e >.`);
@@ -63,7 +68,7 @@ const normalizzaLuogo = ({ luogo, link, links }, prefisso = "") => {
       : [];
   const lista = grezzi
     .map((l) => ({
-      title: String(l.title || "").trim(),
+      title: portaAlCodice(l.title),
       url: String(l.url || "").trim(),
     }))
     .filter((l) => l.url || l.title);
@@ -76,6 +81,17 @@ const normalizzaLuogo = ({ luogo, link, links }, prefisso = "") => {
       throw new Error(
         `${prefisso}Il titolo di un link non può contenere < o >.`,
       );
+    const ignotoTitolo = codiciNelLuogo(l.title).find(
+      (c) => !codiciValidi.has(c),
+    );
+    if (ignotoTitolo)
+      throw new Error(
+        `${prefisso}Bandiera sconosciuta {${ignotoTitolo}} nel titolo del link "${senzaSegnaposto(l.title)}".`,
+      );
+    if (/\{|\}/.test(l.title.replace(RE_TOKEN, "")))
+      throw new Error(
+        `${prefisso}Nel titolo di un link le graffe servono solo per le bandiere.`,
+      );
   }
   if (lista.length > 1 && lista.some((l) => !l.title))
     throw new Error(
@@ -85,11 +101,12 @@ const normalizzaLuogo = ({ luogo, link, links }, prefisso = "") => {
 };
 
 const costruisciPlace = ({ luogo, links = [] }) => {
-  const nome = esc(luogo).replace(RE_TOKEN, (_, c) => imgTag(c));
+  const conBandiere = (t) => esc(t).replace(RE_TOKEN, (_, c) => imgTag(c));
+  const nome = conBandiere(luogo);
   const a = (l, testo) => `<a href="${l.url}" target="_blank">${testo}</a>`; // come nei giri già presenti (l'url è già controllato: niente virgolette né < >)
   if (!links.length) return nome;
   if (links.length === 1 && !links[0].title) return a(links[0], nome);
-  return `${nome} <br>${links.map((l) => a(l, esc(l.title))).join("<br>")}`;
+  return `${nome} <br>${links.map((l) => a(l, conBandiere(l.title))).join("<br>")}`;
 };
 
 // Operazione inversa: legge il `place` già nel JSON (anche quelli vecchi) e restituisce i campi.
