@@ -76,7 +76,8 @@ const bandierePicker = (campoOFn, { compatto = false } = {}) => {
   const filtrate = () => {
     const q = normRic(cerca.value.trim());
     return paesi.filter(
-      (p) => !q || normRic(`${p.nome} ${p.codice} ${p.sigla || ""}`).includes(q),
+      (p) =>
+        !q || normRic(`${p.nome} ${p.codice} ${p.sigla || ""}`).includes(q),
     );
   };
   const ricarica = () => {
@@ -128,7 +129,8 @@ const bandierePicker = (campoOFn, { compatto = false } = {}) => {
     const input = bersaglio(false);
     if (!dinamico && input.isConnected) visto = true;
     else if (dinamico && nodoRadice?.isConnected) visto = true;
-    else if (visto) return window.removeEventListener("bandiere:aggiornate", suAggiornate); // riga tolta: smetto di ascoltare
+    else if (visto)
+      return window.removeEventListener("bandiere:aggiornate", suAggiornate); // riga tolta: smetto di ascoltare
     ricarica();
     aggiorna();
   };
@@ -137,19 +139,19 @@ const bandierePicker = (campoOFn, { compatto = false } = {}) => {
   ricarica();
   aggiorna();
   const nodoRadice = el(
-      "div",
-      { class: compatto ? "bandiere bandiere-compatte" : "bandiere" },
-      cerca,
-      scelte,
-      el("small", {
-        class: "aiuto",
-        text: compatto
-          ? "Tocca una bandiera: viene inserita nel titolo del link che hai selezionato per ultimo."
-          : "Tocca una bandiera: viene inserita nel punto in cui si trova il cursore.",
-      }),
-      anteprima,
-      gestisci,
-    );
+    "div",
+    { class: compatto ? "bandiere bandiere-compatte" : "bandiere" },
+    cerca,
+    scelte,
+    el("small", {
+      class: "aiuto",
+      text: compatto
+        ? "Tocca una bandiera: viene inserita nel titolo del link che hai selezionato per ultimo."
+        : "Tocca una bandiera: viene inserita nel punto in cui si trova il cursore.",
+    }),
+    anteprima,
+    gestisci,
+  );
   return {
     nodo: nodoRadice,
     ricarica,

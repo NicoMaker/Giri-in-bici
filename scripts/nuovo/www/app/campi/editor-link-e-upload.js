@@ -14,7 +14,8 @@ const editorLink = (iniziali = []) => {
   const evidenzia = () => {
     for (const r of righe.children) r.classList.remove("link-riga-attiva");
     const t = ultimo && ultimo.isConnected ? ultimo : titoli()[0];
-    if (t && righe.children.length > 1) t.parentElement.classList.add("link-riga-attiva");
+    if (t && righe.children.length > 1)
+      t.parentElement.classList.add("link-riga-attiva");
   };
   const riga = (l = {}) => {
     const titolo = el("input", {
