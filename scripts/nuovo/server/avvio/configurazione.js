@@ -16,10 +16,6 @@ const FILE_STATICI = {
   "/styles.css": ["styles.css", "text/css; charset=utf-8"],
   "/app.js": ["app.js", "text/javascript; charset=utf-8"],
   "/gestione.js": ["gestione.js", "text/javascript; charset=utf-8"],
-  "/tema-iniziale.js": [
-    "iniziale/tema-iniziale.js",
-    "text/javascript; charset=utf-8",
-  ],
   "/icona.svg": ["icona.svg", "image/svg+xml"],
 };
 const MAX_BANDIERA = 5 * 1024 * 1024;

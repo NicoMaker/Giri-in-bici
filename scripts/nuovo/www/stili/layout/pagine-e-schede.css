@@ -189,9 +189,6 @@
 .riep-carta--accento .ico {
   opacity: 0.35;
 }
-:root[data-tema="dark"] .riep-carta--accento {
-  color: #06121f;
-}
 .riep-etichetta {
   font-size: 0.74rem;
   font-weight: 750;

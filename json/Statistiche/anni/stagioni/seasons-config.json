@@ -32,8 +32,8 @@
     }
   ],
   "chart": {
-    "colors": ["#90ee90", "#ff0000", "#add8e6"],
-    "borderColor": "#000000",
+    "colors": ["#0ca678", "#f2701a", "#1971c2"],
+    "borderColor": "#ffffff",
     "borderWidth": 1
   }
 }

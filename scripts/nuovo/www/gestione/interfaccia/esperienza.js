@@ -44,12 +44,6 @@ const azioniPalette = () => [
     i: "plus",
     f: () => vaiA("utenti", () => $("#nuovo-utente").click()),
   },
-  {
-    t: "Cambia tema chiaro / scuro",
-    s: "Aspetto",
-    i: "eye",
-    f: () => $("#tema-bottone").click(),
-  },
 ];
 const palette = el(
   "dialog",

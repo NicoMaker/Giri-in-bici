@@ -8,7 +8,7 @@
 // Dopo carica() sono disponibili:
 //   ConfigMesi.ordine      { Gennaio: 1, ... Dicembre: 12 }
 //   ConfigMesi.elenco      ["Gennaio", ... "Dicembre"]
-//   ConfigMesi.coloriMesi  { Gennaio: "darkblue", ... }
+//   ConfigMesi.coloriMesi  { Gennaio: "#1c5cab", ... }
 // ============================================================
 
 window.ConfigMesi = window.ConfigMesi || {};

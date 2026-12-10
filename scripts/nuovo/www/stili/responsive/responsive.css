@@ -76,10 +76,6 @@
     display: none;
   }
   .palette-bottone,
-  .tema-bottone {
-    min-width: 42px;
-    padding: 8px 10px;
-  }
   .badge-prova {
     position: fixed;
     top: 8px;

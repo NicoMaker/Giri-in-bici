@@ -173,31 +173,6 @@
     Menlo,
     monospace;
 }
-.tema-bottone {
-  min-width: 44px;
-  padding-inline: 10px;
-}
-.tema-bottone svg {
-  display: none;
-  width: 20px;
-  height: 20px;
-}
-:root[data-tema="dark"] .tema-bottone .ico-sole {
-  display: block;
-}
-:root[data-tema="light"] .tema-bottone .ico-luna {
-  display: block;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-tema]) .tema-bottone .ico-sole {
-    display: block;
-  }
-}
-@media (prefers-color-scheme: light) {
-  :root:not([data-tema]) .tema-bottone .ico-luna {
-    display: block;
-  }
-}
 .badge {
   display: inline-flex;
   align-items: center;

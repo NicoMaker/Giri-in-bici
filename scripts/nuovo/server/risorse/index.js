@@ -28,7 +28,6 @@ const PACCHETTI = {
       "moduli/modulo-anno.js",
       "conferma/anteprima-e-conferma.js",
       "moduli/interazioni-moduli.js",
-      "tema/tema-colore.js",
     ],
   },
   "gestione.js": {
