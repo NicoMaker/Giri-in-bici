@@ -9,5 +9,13 @@
     "2025": "json/Statistiche/anni/2025.json",
     "2026": "json/Statistiche/anni/2026.json"
   },
-  "coloriAnni": ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2"]
+  "coloriAnni": [
+    "#257de0",
+    "#f47230",
+    "#00b894",
+    "#f2a600",
+    "#ee7fac",
+    "#008a17",
+    "#6a4ce2"
+  ]
 }
