@@ -47,7 +47,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     await window.chartRenderer.createChart("stagioniLine", chartData, {
       scales: { x: { title: { text: "Periodi" } } },
     });
-    await window.chartRenderer.createChart("stagioni", chartData);
+    await window.chartRenderer.createChart("stagioni", chartData, {
+      scales: { x: { title: { text: "Periodi" } } },
+    });
 
     renderDataList(
       labels,

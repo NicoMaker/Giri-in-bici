@@ -45,7 +45,9 @@ document.addEventListener("DOMContentLoaded", async () => {
       chartData,
       { scales: { x: { title: { text: "Anni" } } } },
     );
-    await window.chartRenderer.createChart("generaleStatistiche", chartData);
+    await window.chartRenderer.createChart("generaleStatistiche", chartData, {
+      scales: { x: { title: { text: "Anni" } } },
+    });
 
     SG.renderSummary(
       totalekm,

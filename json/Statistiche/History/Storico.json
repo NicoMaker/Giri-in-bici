@@ -10,12 +10,12 @@
     "2026": "json/Statistiche/anni/2026.json"
   },
   "coloriAnni": [
-    "#ffff00",
-    "#90ee90",
-    "#ffa500",
-    "#00ffff",
-    "#ff0000",
-    "#0000ff",
-    "#ffc0cb"
+    "#257de0",
+    "#f47230",
+    "#00b894",
+    "#f2a600",
+    "#ee7fac",
+    "#008a17",
+    "#6a4ce2"
   ]
 }

@@ -8,32 +8,6 @@ const ChartConfigs = {
 
   formatNumber: (value) => formatNumber(value),
 
-  // Doughnut
-  doughnut: {
-    type: "doughnut",
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: {
-        legend: {
-          position: "top",
-          labels: { font: { size: 12, weight: "bold" }, padding: 15 },
-        },
-        tooltip: {
-          callbacks: {
-            label: (context) => {
-              const label = context.label || "";
-              const value = context.raw || 0;
-              const total = context.dataset.data.reduce((a, b) => a + b, 0);
-              const pct = formatItalianNumber((value / total) * 100);
-              return `${label}: ${formatItalianNumber(value)} km (${pct}%)`;
-            },
-          },
-        },
-      },
-    },
-  },
-
   // Bar
   bar: {
     type: "bar",
@@ -95,8 +69,8 @@ const ChartConfigs = {
   // Pagine
   pages: {
     stagioni: {
-      chartType: "doughnut",
-      containerId: "doughnut-chart",
+      chartType: "bar",
+      containerId: "bar-chart",
       dataProcessor: "processSeasonData",
     },
     stagioniLine: {
@@ -105,8 +79,8 @@ const ChartConfigs = {
       dataProcessor: "processSeasonData",
     },
     generaleStatistiche: {
-      chartType: "doughnut",
-      containerId: "doughnut-chart",
+      chartType: "bar",
+      containerId: "bar-chart",
       dataProcessor: "processGeneralStatsData",
     },
     generaleStatisticheLine: {

@@ -109,9 +109,9 @@ mController.controllerParte2 = (ctx) => {
   }
 
   ctx.labels = ["Primavera", "Estate", "Autunno-Inverno"];
-  ctx.canvas = document.getElementById("doughnut-chart");
+  ctx.canvas = document.getElementById("bar-chart");
   if (!ctx.canvas) {
-    console.error("Canvas doughnut-chart non trovato!");
+    console.error("Canvas bar-chart non trovato!");
     return { valore: undefined };
   }
   document.getElementById("legenda-stagioni").innerHTML = ctx.S.renderLegenda();
