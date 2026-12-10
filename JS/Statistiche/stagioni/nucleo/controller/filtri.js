@@ -51,7 +51,7 @@ mController.controllerParte3 = (ctx) => {
       calculatedData,
       numPeriodi,
     );
-    ctx.S.disegnaGraficoCiambella(ctx.canvas, ctx.labels, chartData);
+    ctx.S.disegnaGraficoBarre(ctx.canvas, ctx.labels, chartData);
 
     const tuttiKm = ctx.giri.reduce((a, g) => a + g.km, 0);
     filtri.sintesi(

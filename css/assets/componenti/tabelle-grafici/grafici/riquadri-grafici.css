@@ -98,16 +98,6 @@ canvas {
   }
 }
 
-/* Le ciambelle su mobile stanno meglio in un riquadro quasi quadrato,
-   con la legenda sotto. */
-@media (max-width: 640px) {
-  .grafico:has(> #doughnut-chart),
-  .grafico:has(> canvas[id*="doughnut"]) {
-    height: min(88vw, 420px);
-    min-height: min(88vw, 420px);
-  }
-}
-
 /* Telefono in orizzontale: schermo basso, riquadro più contenuto */
 @media (max-width: 900px) and (orientation: landscape) and (max-height: 500px) {
   :root {

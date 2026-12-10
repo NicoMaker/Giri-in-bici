@@ -1,8 +1,8 @@
 // ============================================================
 // grafici.js — I due grafici della pagina stagioni
 //
-// Andamento a linea e ripartizione a ciambella. Il grafico a linea
-// si ridisegna da solo; per la ciambella l'ordine di distruzione e'
+// Andamento a linea e ripartizione a barre. Il grafico a linea
+// si ridisegna da solo; per le barre l'ordine di distruzione e'
 // deciso da stagioni.js, che la elimina prima di riscrivere le schede.
 //
 // Dipendenze: Chart.js (CDN)
@@ -77,10 +77,10 @@ window.Stagioni = window.Stagioni || {};
     });
   };
 
-  // Grafico a ciambella
-  S.disegnaGraficoCiambella = (canvas, labels, chartData) => {
+  // Grafico a barre (al posto della ciambella)
+  S.disegnaGraficoBarre = (canvas, labels, chartData) => {
     window.myChart = new Chart(canvas.getContext("2d"), {
-      type: "doughnut",
+      type: "bar",
       data: {
         labels,
         datasets: [
@@ -94,24 +94,32 @@ window.Stagioni = window.Stagioni || {};
             borderColor: S.CHART_CONFIG.borderColor || "black",
             borderWidth: S.CHART_CONFIG.borderWidth || 1,
             data: chartData,
-            etichetteTesto: labels, // stagione dentro la fetta, km sotto
+            etichetteTesto: labels,
           },
         ],
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        plugins: {
-          legend: {
-            position: "top",
-            labels: { font: { size: 12, weight: "bold" } },
+        scales: {
+          y: {
+            beginAtZero: true,
+            title: { display: true, text: "Chilometri" },
+            ticks: { callback: (value) => `${formatItalianNumber(value)} km` },
           },
+          x: { title: { display: true, text: "Stagioni" } },
+        },
+        plugins: {
+          legend: { display: false },
           tooltip: {
             callbacks: {
               label: (context) => {
                 const value = context.raw || 0;
                 const total = context.dataset.data.reduce((a, b) => a + b, 0);
-                const pct = formatItalianNumber((value / total) * 100, true);
+                const pct = formatItalianNumber(
+                  total > 0 ? (value / total) * 100 : 0,
+                  true,
+                );
                 return `${context.label}: ${formatNumber(value)} km (${pct}%)`;
               },
             },
