@@ -1,0 +1,82 @@
+/* ============================================================
+   Modernizzazione — ritocchi trasversali con CSS moderno
+   Importato per ultimo da core.css: non cambia struttura ne' colori,
+   affina tipografia, focus, numeri, fluidita' e prestazioni.
+   Per disattivarlo basta togliere il suo @import da core.css.
+   ============================================================ */
+
+:root {
+  /* Scala tipografica fluida: si adatta da telefono a desktop senza breakpoint */
+  --fs-h1: clamp(2rem, 1.2rem + 3.6vw, 3.6rem);
+  --fs-h2: clamp(1.5rem, 1.1rem + 1.8vw, 2.3rem);
+  --fs-body: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --focus-ring: 0 0 0 3px #fff, 0 0 0 6px var(--a1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--bar-h, 68px) + 16px);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  interpolate-size: allow-keywords; /* animazioni verso height:auto */
+}
+
+body {
+  font-size: var(--fs-body);
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  accent-color: var(--a1);
+}
+
+/* Titoli bilanciati, paragrafi senza righe orfane */
+h1, h2, h3 { text-wrap: balance; }
+h1 { font-size: var(--fs-h1); line-height: 1.08; }
+h2 { font-size: var(--fs-h2); line-height: 1.15; }
+p, li { text-wrap: pretty; }
+
+/* Numeri allineati in colonna: km, totali, tabelle, classifiche */
+table, .colore, [class*="km"], [class*="totale"], [class*="pct"] {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Focus visibile solo da tastiera */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--r-sm);
+}
+
+/* Barra in alto con vetro smerigliato dove supportato */
+@supports (backdrop-filter: blur(10px)) {
+  .barra, header.barra, gib-barra {
+    backdrop-filter: saturate(1.4) blur(14px);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  }
+}
+
+/* Prestazioni: le sezioni fuori schermo non vengono disegnate subito */
+.section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+
+/* Grafici e immagini senza sbalzi di layout */
+canvas { max-width: 100%; height: auto; }
+img { max-width: 100%; height: auto; }
+img[width][height] { aspect-ratio: attr(width) / attr(height); }
+
+/* Tabelle larghe: scorrono dentro il loro riquadro, non la pagina */
+.tabella-scroll, .table-wrap { overflow-x: auto; overscroll-behavior-x: contain; }
+
+/* Transizione fluida fra le pagine (dove il browser la supporta) */
+@view-transition { navigation: auto; }
+
+/* Preferenze di sistema */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  @view-transition { navigation: none; }
+}
+@media (prefers-contrast: more) {
+  :root { --line: rgba(15, 36, 56, 0.35); --ink-2: #2f475d; }
+}

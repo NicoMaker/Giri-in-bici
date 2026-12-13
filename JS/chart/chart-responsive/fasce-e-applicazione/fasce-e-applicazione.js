@@ -104,8 +104,8 @@ window.ChartResponsive = window.ChartResponsive || {};
   /* --------- Accorcia le etichette lunghe: "Gennaio (2024)" -> "Gen 2024" ---- */
   mFasceEApplicazione.shorten = (value) => {
     if (typeof value !== "string" || value.length <= 5) return value;
-    const anni = value.match(/^\d{2}(\d{2})-\d{2}(\d{2})$/);
-    if (anni) return anni[1] + "-" + anni[2];
+    // Le stagioni (es. "2020-2021") restano per esteso
+    if (/^\d{4}-\d{4}$/.test(value)) return value;
     const m = value.match(/^([^\s(]+)\s*\((\d{4})\)$/);
     if (m) return m[1].slice(0, 3) + " " + m[2];
     return value.slice(0, 3) + ".";
