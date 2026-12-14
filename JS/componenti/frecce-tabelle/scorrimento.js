@@ -4,7 +4,7 @@
 //   della tastiera) spostano la cella evidenziata: ▲ ▼ cambiano riga, ◀ ▶
 //   cambiano colonna. Il riquadro e la pagina la seguono (anche in orizzontale).
 //   Finita una tabella con ▲ ▼ si passa a quella dopo (o prima).
-//   Un clic su una cella la sceglie, Esc toglie l'evidenziazione.
+//   Un clic su una cella la sceglie; Esc, o uscire dalla tabella, la toglie.
 //   ← → da tastiera agiscono solo quando c'è già una cella scelta in vista,
 //   così non tolgono lo scorrimento orizzontale normale della pagina.
 // (diviso nei file: scorrimento.js, selezione.js, tastiera.js, creazione.js)
@@ -26,8 +26,8 @@ mFrecceTabelle.STILE = `
 .frecce-testa button[data-d=giu]::before{content:"▼"}
 .frecce-testa button[data-d=dx]::before{content:"▶"}
 .frecce-testa button:disabled{opacity:.4;cursor:default}
-main tr.riga-scelta>*{box-shadow:inset 0 3px 0 var(--a1,#0d9488),inset 0 -3px 0 var(--a1,#0d9488)}
-main .cella-scelta{outline:2px solid var(--a1,#0d9488);outline-offset:-2px;background-image:linear-gradient(rgba(13,148,136,.22),rgba(13,148,136,.22))}
+main tr.riga-scelta>*{background-image:linear-gradient(rgba(100,116,139,.09),rgba(100,116,139,.09))}
+main tr.riga-scelta>.cella-scelta{background-image:linear-gradient(rgba(100,116,139,.18),rgba(100,116,139,.18))}
 @media print{.frecce-testa{display:none}.frecce-riquadro{max-height:none;overflow:visible}}
 `;
 
@@ -111,8 +111,14 @@ mFrecceTabelle.mostraX = (cella) => {
   const [da, a] = box
     ? [box.getBoundingClientRect().left, box.getBoundingClientRect().right]
     : [0, window.innerWidth];
+  // la prima colonna fissa copre il bordo sinistro
+  const fissa = cella.parentElement.cells[0];
+  const coperto =
+    cella !== fissa && getComputedStyle(fissa).position === "sticky"
+      ? fissa.offsetWidth
+      : 0;
   let d = 0;
-  if (r.left < da + MARGINE) d = r.left - (da + MARGINE);
+  if (r.left < da + coperto + MARGINE) d = r.left - (da + coperto + MARGINE);
   else if (r.right > a - MARGINE) d = r.right - (a - MARGINE);
   if (!d) return;
   if (box) box.scrollLeft += d;

@@ -21,11 +21,13 @@
 //     mappa/    il modale "Mappa del sito" (modello, schede, fili, legenda)
 //     cta/      cta-classifica.js + avvolgi-link
 //     frecce-tabelle/  frecce su/giù/sinistra/destra dentro ogni tabella
+//     scorrimento-visibile/ aiuti che mostrano dove ci sono altri dati
 //     ricerca-tabelle/ il campo "Cerca" sopra ogni tabella di dati (stagioni e statistiche)
 
 import "./ancore/ancore.js"; // ancore alle sezioni di ogni pagina
 import "./ricerca-tabelle/ricerca-tabelle.js"; // campo "Cerca" sopra ogni tabella di dati
 import "./frecce-tabelle/frecce-tabelle.js"; // frecce su/giù/sinistra/destra dentro ogni tabella
+import "./scorrimento-visibile/scorrimento-visibile.js"; // fa capire che ci sono altri dati da scorrere
 import "./colori-stagioni.js"; // colore delle stagioni scelto dal gestionale
 import { registra } from "./comune/registra.js";
 import { GibBarra } from "./barra/barra.js";

@@ -39,8 +39,31 @@ const crea = () => {
         riga,
         e.target.closest("td, th")?.cellIndex ?? mFrecceTabelle.colonna,
       );
+      dentro = riga.closest("table"); // il clic è partito da dentro
       programma();
     }
+  });
+  // uscendo dalla tabella l'evidenziazione sparisce. Col mouse conta solo un
+  // movimento vero (non la pagina che scorre sotto il puntatore con la tastiera)
+  let dentro = null; // tabella scelta su cui è passato il puntatore
+  const area = (t) => t.closest(".sv-area") || t;
+  const togli = () => {
+    dentro = null;
+    if (!mFrecceTabelle.scelta) return;
+    mFrecceTabelle.evidenzia(null);
+    programma();
+  };
+  document.addEventListener("pointermove", (e) => {
+    const t = mFrecceTabelle.scelta?.closest("table");
+    if (e.pointerType !== "mouse" || !t) return;
+    if (area(t).contains(e.target)) dentro = t;
+    else if (dentro === t) togli();
+  });
+  document.documentElement.addEventListener("mouseleave", togli);
+  // clic o tocco fuori dalla tabella
+  document.addEventListener("pointerdown", (e) => {
+    const t = mFrecceTabelle.scelta?.closest("table");
+    if (t && !area(t).contains(e.target)) togli();
   });
   // le tabelle si riempiono dopo il caricamento dei JSON
   new MutationObserver(programma).observe(document.body, {

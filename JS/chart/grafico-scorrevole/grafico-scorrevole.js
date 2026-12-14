@@ -42,7 +42,7 @@ const mGraficoScorrevole = {};
     const asse = crea("canvas", "gs-asse", { "aria-hidden": "true" });
     const intervallo = crea("span", "gs-intervallo", { "aria-live": "polite" });
 
-    const passo = () => Math.max(120, vista.clientWidth * 0.7);
+    const passo = () => Math.max(90, vista.clientWidth * 0.3);
     const vai = (left) => vista.scrollTo({ left, behavior: "smooth" });
     const bottone = (testo, nome, azione) => {
       const b = crea("button", "gs-freccia", {

@@ -1,0 +1,26 @@
+// stile.js — L'aspetto degli aiuti di scorrimento-visibile.js.
+
+export const STILE = `
+.sv-area{position:relative;min-width:0}
+.sv-area:has(>.storico-tabella-wrapper){margin-bottom:2rem}
+.sv-area>.storico-tabella-wrapper{margin-bottom:0}
+.sv-barra{display:flex;align-items:center;gap:.35rem;box-sizing:border-box;width:100%;max-width:520px;margin:.6rem auto 0;padding:.45rem;color:var(--ink);background:var(--surface);border:2px solid var(--a1);border-radius:18px;box-shadow:0 8px 24px rgba(15,23,42,.18)}
+.sv-centro{display:flex;flex:1;min-width:0;flex-direction:column;align-items:center;gap:.15rem;text-align:center;line-height:1.3;font-variant-numeric:tabular-nums}
+.sv-titolo{font-size:.82rem;white-space:nowrap}
+.sv-resto{white-space:pre-line;font-size:.8rem;font-weight:700;color:var(--a1)}
+.sv-binario{position:relative;width:100%;height:6px;margin-top:.15rem;overflow:hidden;background:var(--surface-3);border-radius:99px}
+.sv-cursore{position:absolute;top:0;bottom:0;min-width:10px;background:linear-gradient(90deg,var(--a1),var(--a2));border-radius:99px}
+.sv-passo{flex:none;width:40px;height:44px;padding:0;font:700 .9rem/1 sans-serif;color:#fff;background:linear-gradient(120deg,var(--a1),var(--a2));border:0;border-radius:14px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.sv-passo:disabled{opacity:.3;cursor:default}
+.sv-passo[hidden],.grafico-tutti-mesi>.gs-barra{display:none}
+.sv-area>.frecce-riquadro,.sv-area>.storico-tabella-wrapper{max-height:max(240px,min(640px,100vh - 220px))!important}
+.sv-ombra{position:absolute;pointer-events:none;z-index:4}
+.sv-ombra--sx,.sv-ombra--dx{top:var(--sv-su,0);bottom:var(--sv-sotto,0);width:44px}
+.sv-ombra--sx{left:var(--sv-sx,0);background:linear-gradient(90deg,rgba(15,23,42,.22),transparent)}
+.sv-ombra--dx{right:0;background:linear-gradient(270deg,rgba(15,23,42,.22),transparent)}
+.sv-ombra--giu{left:0;right:0;bottom:var(--sv-giu,0);height:56px;background:linear-gradient(0deg,rgba(15,23,42,.22),transparent)}
+.grafico-tutti-mesi{height:calc(var(--chart-h,460px) + 50px);min-height:calc(var(--chart-h,460px) + 50px)}
+.sv-area>[hidden],.sv-barra[hidden]{display:none}
+.sv-area>.table-wrap,.sv-area>.storico-tabella-wrapper,.gs-vista{scrollbar-width:thin;scrollbar-color:var(--a1) var(--surface-3)}
+@media print{.sv-barra,.sv-ombra{display:none}.sv-area>.frecce-riquadro,.sv-area>.storico-tabella-wrapper{max-height:none!important}}
+`;

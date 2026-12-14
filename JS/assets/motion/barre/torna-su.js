@@ -58,9 +58,26 @@
       bottone.style.setProperty("--to-top-lift", `${alzata}px`);
     };
 
+    // sopra una tabella o un grafico che scorre si nasconde: non copre i dati
+    const nascondiSuiDati = () => {
+      const b = bottone.getBoundingClientRect();
+      const copre = [...document.querySelectorAll(".sv-area")].some((area) => {
+        const r = area.getBoundingClientRect();
+        return (
+          r.width &&
+          r.right > b.left &&
+          r.left < b.right &&
+          r.bottom > b.top &&
+          r.top < b.bottom
+        );
+      });
+      bottone.style.visibility = copre ? "hidden" : "";
+    };
+
     const aggiorna = () => {
       bottone.classList.toggle("is-visible", window.scrollY > 600);
       alzaSopraPiede();
+      nascondiSuiDati();
       inCorso = false;
     };
 
