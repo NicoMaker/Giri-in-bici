@@ -26,8 +26,5 @@ export const STILE = `
 .grafico-tutti-mesi{height:calc(var(--chart-h,460px) + 50px);min-height:calc(var(--chart-h,460px) + 50px)}
 .sv-area>[hidden],.sv-barra[hidden]{display:none}
 .sv-area>.table-wrap,.sv-area>.storico-tabella-wrapper,.gs-vista{scrollbar-width:thin;scrollbar-color:var(--a1) var(--surface-3)}
-.sv-area table tbody td:first-child,.sv-area table thead th:first-child{box-shadow:inset -2px 0 0 var(--a1)}
-.sv-area table thead tr:last-child th{box-shadow:inset 0 -2px 0 var(--a1)}
-.sv-area table tfoot td,.sv-area table tfoot th{box-shadow:inset 0 2px 0 var(--a1)}
 @media print{.sv-barra,.sv-ombra{display:none}.sv-area>.frecce-riquadro,.sv-area>.storico-tabella-wrapper{max-height:none!important}}
 `;
