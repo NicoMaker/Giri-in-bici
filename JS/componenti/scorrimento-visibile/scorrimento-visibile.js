@@ -131,6 +131,43 @@ const installa = (box, grafico) => {
       barra.append(fine);
     }
   }
+  // salti a inizio e fine, in verticale e in orizzontale (solo tabelle)
+  const salti = {};
+  if (!grafico) {
+    const riga = crea("div", "sv-salti");
+    const salto = (chiave, testo, nome, dest) => {
+      const b = crea("button", "sv-salto");
+      b.type = "button";
+      b.textContent = testo;
+      b.title = nome;
+      b.setAttribute("aria-label", nome);
+      b.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const [x, y] = dest();
+        box.scrollTo({
+          left: x ?? box.scrollLeft,
+          top: y ?? box.scrollTop,
+          behavior: motoRidotto.matches ? "auto" : "smooth",
+        });
+      });
+      salti[chiave] = b;
+      riga.append(b);
+    };
+    salto("cima", "⤒ In cima", "Vai alla prima riga", () => [null, 0]);
+    salto("fondo", "⤓ In fondo", "Vai all'ultima riga", () => [
+      null,
+      box.scrollHeight,
+    ]);
+    salto("inizioX", "⇤ Prima colonna", "Vai alla prima colonna", () => [
+      0,
+      null,
+    ]);
+    salto("fineX", "⇥ Ultima colonna", "Vai all'ultima colonna", () => [
+      box.scrollWidth,
+      null,
+    ]);
+    barra.append(riga);
+  }
   if (grafico) area.closest(".grafico-tutti-mesi").append(barra);
   else box.after(barra);
 
@@ -142,6 +179,7 @@ const installa = (box, grafico) => {
     resto,
     cursore,
     frecce: { sinistra, su, giu, destra },
+    salti,
     ombre: { sx: ombra("sx"), dx: ombra("dx"), giu: ombra("giu") },
     grafico,
   };
@@ -219,6 +257,42 @@ const righeInVista = (box, tabella) => {
   return { a: viste.at(-1), totale: righe.length };
 };
 
+// nome di una colonna: testa di gruppo + testa della colonna (es. "2023 › Distanza")
+const nomeColonna = (tabella, indice) => {
+  const parti = [];
+  for (const tr of tabella.tHead?.rows || []) {
+    let pos = 0;
+    for (const c of tr.cells) {
+      if (indice >= pos && indice < pos + c.colSpan) {
+        const t = c.textContent.replace(/[◀▲▼▶]/g, "").trim();
+        if (t && !parti.includes(t)) parti.push(t);
+        break;
+      }
+      pos += c.colSpan;
+    }
+  }
+  return parti.join(" › ");
+};
+
+// quali colonne si vedono (indici nella prima riga di dati, dopo la colonna fissa)
+const coloniInVista = (box, tabella) => {
+  const riga = [...(tabella?.tBodies || [])]
+    .flatMap((c) => [...c.rows])
+    .find((r) => r.getClientRects().length);
+  if (!riga) return null;
+  const b = box.getBoundingClientRect();
+  const fissa = getComputedStyle(riga.cells[0]).position === "sticky";
+  const da = b.left + (fissa ? riga.cells[0].offsetWidth : 0) - 2;
+  const a = b.left + box.clientWidth + 2;
+  const idx = [...riga.cells].flatMap((c, i) => {
+    const q = c.getBoundingClientRect();
+    return q.left >= da - 2 && q.right <= a + 2 ? [i] : [];
+  });
+  return idx.length
+    ? { primo: idx[0], ultimo: idx.at(-1), totale: riga.cells.length }
+    : null;
+};
+
 const aggiornaBarra = (v, stato) => {
   const { box, grafico } = v;
   const { sx, dx, scorreX, scorreY, tabella, prima, dopo } = stato;
@@ -240,14 +314,37 @@ const aggiornaBarra = (v, stato) => {
       ? `${dopo === 1 ? "Manca 1 mese" : `Mancano ${dopo} mesi`} →`
       : "✓ Sei alla fine";
     resto = periodo ? `${periodo}\n${manca}` : manca;
-  } else if (scorreY) {
-    const { a, totale } = righeInVista(box, tabella);
-    const sotto = totale - (a || totale);
-    titolo = a ? `Sei alla riga ${a} di ${totale}` : `${totale} righe`;
-    resto = sotto
-      ? `${sotto === 1 ? "Manca 1 riga" : `Mancano ${sotto} righe`} ↓`
-      : "✓ Sei alla fine";
-    if (dx || sx) resto += `\n${dx ? "Altre colonne →" : "← Altre colonne"}`;
+  } else {
+    let righe = "";
+    if (scorreY) {
+      const { a, totale } = righeInVista(box, tabella);
+      const sotto = totale - (a || totale);
+      const nomeRiga = a
+        ? [...tabella.tBodies]
+            .flatMap((c) => [...c.rows])
+            .filter((r) => r.getClientRects().length)
+            [a - 1]?.cells[0]?.textContent.trim()
+        : "";
+      titolo = a
+        ? `Sei alla riga ${a} di ${totale}${nomeRiga ? ` · ${nomeRiga}` : ""}`
+        : `${totale} righe`;
+      righe = sotto
+        ? `${sotto === 1 ? "Manca 1 riga" : `Mancano ${sotto} righe`} ↓`
+        : "✓ Sei all'ultima riga";
+    }
+    let colonne = "";
+    const c = scorreX && coloniInVista(box, tabella);
+    if (c) {
+      const nome = nomeColonna(tabella, c.ultimo);
+      const num =
+        c.primo === c.ultimo
+          ? `colonna ${c.primo + 1}`
+          : `colonne ${c.primo + 1}–${c.ultimo + 1}`;
+      colonne = `${num[0].toUpperCase() + num.slice(1)} di ${c.totale}${nome ? ` · ${nome}` : ""}`;
+      colonne += dx ? " →" : " ✓ ultima";
+      if (!scorreY) titolo = `Sei alle ${num} di ${c.totale}`;
+    }
+    resto = [righe, colonne].filter(Boolean).join("\n");
   }
   testo(v.titolo, titolo);
   testo(v.resto, resto);
@@ -271,6 +368,17 @@ const aggiornaBarra = (v, stato) => {
     b.hidden = !serve;
     b.disabled = !attivo;
   }
+  const { salti } = v;
+  if (salti.cima)
+    for (const [b, serve, attivo] of [
+      [salti.cima, scorreY, box.scrollTop > 4],
+      [salti.fondo, scorreY, !fineY],
+      [salti.inizioX, scorreX, sx],
+      [salti.fineX, scorreX, dx],
+    ]) {
+      b.hidden = !serve;
+      b.disabled = !attivo;
+    }
 };
 
 let atteso = false;

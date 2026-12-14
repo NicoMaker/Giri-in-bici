@@ -74,11 +74,11 @@
       // una serie sola non ha bisogno di legenda: c'e' il titolo sopra
       plugins.legend.display = serie.length !== 1;
 
-      // con tante serie i numeri si accavallano: restano nel riquadro al
-      // tocco e nella tabella. Filtrando fino a due serie ricompaiono.
-      if (plugins.etichetteAnno)
-        plugins.etichetteAnno.display = serie.length <= 2;
-      else if (serie.length > 2) plugins.etichetteAnno = { display: false };
+      // i numeri si vedono SEMPRE, anche con tante serie: se non ci stanno
+      // senza toccarsi il plugin riduce il font (forza: true)
+      const eti = plugins.etichetteAnno || (plugins.etichetteAnno = {});
+      eti.display = true;
+      if (eti.forza === undefined) eti.forza = true;
     },
 
     // totale al centro della ciambella
