@@ -30,13 +30,30 @@ body {
 }
 
 /* Titoli bilanciati, paragrafi senza righe orfane */
-h1, h2, h3 { text-wrap: balance; }
-h1 { font-size: var(--fs-h1); line-height: 1.08; }
-h2 { font-size: var(--fs-h2); line-height: 1.15; }
-p, li { text-wrap: pretty; }
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+h1 {
+  font-size: var(--fs-h1);
+  line-height: 1.08;
+}
+h2 {
+  font-size: var(--fs-h2);
+  line-height: 1.15;
+}
+p,
+li {
+  text-wrap: pretty;
+}
 
 /* Numeri allineati in colonna: km, totali, tabelle, classifiche */
-table, .colore, [class*="km"], [class*="totale"], [class*="pct"] {
+table,
+.colore,
+[class*="km"],
+[class*="totale"],
+[class*="pct"] {
   font-variant-numeric: tabular-nums lining-nums;
 }
 
@@ -49,7 +66,9 @@ table, .colore, [class*="km"], [class*="totale"], [class*="pct"] {
 
 /* Barra in alto con vetro smerigliato dove supportato */
 @supports (backdrop-filter: blur(10px)) {
-  .barra, header.barra, gib-barra {
+  .barra,
+  header.barra,
+  gib-barra {
     backdrop-filter: saturate(1.4) blur(14px);
     -webkit-backdrop-filter: saturate(1.4) blur(14px);
   }
@@ -62,21 +81,42 @@ table, .colore, [class*="km"], [class*="totale"], [class*="pct"] {
 }
 
 /* Grafici e immagini senza sbalzi di layout */
-canvas { max-width: 100%; height: auto; }
-img { max-width: 100%; height: auto; }
-img[width][height] { aspect-ratio: attr(width) / attr(height); }
+canvas {
+  max-width: 100%;
+  height: auto;
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+img[width][height] {
+  aspect-ratio: attr(width) / attr(height);
+}
 
 /* Tabelle larghe: scorrono dentro il loro riquadro, non la pagina */
-.tabella-scroll, .table-wrap { overflow-x: auto; overscroll-behavior-x: contain; }
+.tabella-scroll,
+.table-wrap {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
 
 /* Transizione fluida fra le pagine (dove il browser la supporta) */
-@view-transition { navigation: auto; }
+@view-transition {
+  navigation: auto;
+}
 
 /* Preferenze di sistema */
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  @view-transition { navigation: none; }
+  html {
+    scroll-behavior: auto;
+  }
+  @view-transition {
+    navigation: none;
+  }
 }
 @media (prefers-contrast: more) {
-  :root { --line: rgba(15, 36, 56, 0.35); --ink-2: #2f475d; }
+  :root {
+    --line: rgba(15, 36, 56, 0.35);
+    --ink-2: #2f475d;
+  }
 }
