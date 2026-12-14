@@ -18,7 +18,7 @@ export const STILE = `
 .sv-passo:disabled{opacity:.3;cursor:default}
 .sv-passo[hidden],.grafico-tutti-mesi>.gs-barra{display:none}
 .sv-area>.frecce-riquadro,.sv-area>.storico-tabella-wrapper{max-height:max(240px,min(640px,100vh - 220px))!important}
-.sv-ombra{position:absolute;pointer-events:none;z-index:4}
+.sv-ombra{display:none!important}
 .sv-ombra--sx,.sv-ombra--dx{top:var(--sv-su,0);bottom:var(--sv-sotto,0);width:44px}
 .sv-ombra--sx{left:var(--sv-sx,0);background:linear-gradient(90deg,rgba(15,23,42,.22),transparent)}
 .sv-ombra--dx{right:0;background:linear-gradient(270deg,rgba(15,23,42,.22),transparent)}
@@ -26,5 +26,8 @@ export const STILE = `
 .grafico-tutti-mesi{height:calc(var(--chart-h,460px) + 50px);min-height:calc(var(--chart-h,460px) + 50px)}
 .sv-area>[hidden],.sv-barra[hidden]{display:none}
 .sv-area>.table-wrap,.sv-area>.storico-tabella-wrapper,.gs-vista{scrollbar-width:thin;scrollbar-color:var(--a1) var(--surface-3)}
+.sv-area table tbody td:first-child,.sv-area table thead th:first-child{box-shadow:inset -2px 0 0 var(--a1)}
+.sv-area table thead tr:last-child th{box-shadow:inset 0 -2px 0 var(--a1)}
+.sv-area table tfoot td,.sv-area table tfoot th{box-shadow:inset 0 2px 0 var(--a1)}
 @media print{.sv-barra,.sv-ombra{display:none}.sv-area>.frecce-riquadro,.sv-area>.storico-tabella-wrapper{max-height:none!important}}
 `;
