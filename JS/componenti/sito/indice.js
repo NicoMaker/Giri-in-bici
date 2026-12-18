@@ -11,7 +11,7 @@ import { scopriPagine } from "./scopri.js";
 import { scansiona } from "./scansione/scansione.js";
 import { chiave } from "./percorsi.js";
 
-const CACHE = "gib-indice-v2";
+const CACHE = "gib-indice-v3";
 const DURATA = 10 * 60 * 1000;
 let base = null;
 let completo = null;

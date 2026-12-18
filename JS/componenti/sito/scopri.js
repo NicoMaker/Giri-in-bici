@@ -69,6 +69,7 @@ export const scopriPagine = async () => {
         url: v.link,
         icona: v.icona,
         immagine: v.immagine,
+        inMappa: v.inMappa,
       });
     else pagine.set(chiave(v.link), paginaFissa(v));
   });

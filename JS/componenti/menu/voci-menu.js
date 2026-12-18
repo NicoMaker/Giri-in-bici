@@ -30,6 +30,8 @@ const normalizza = (voce) => {
     icona: eSvg ? "" : icona,
     immagine: eSvg ? icona : voce.icon || "",
     fuori: esterno,
+    // Link esterno da mostrare anche come scheda nella mappa del sito ("mappa": true nel JSON)
+    inMappa: Boolean(voce.mappa),
     classifica: /classificamesi\.html/i.test(link),
     // Dove sta nel menu e sotto quale pagina (vedi "sezione" e "padre" in json/Menu.json)
     gruppo: voce.sezione || "altro",

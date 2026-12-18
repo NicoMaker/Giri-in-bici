@@ -342,6 +342,25 @@
   outline-offset: 2px;
 }
 
+/* Scheda di un link esterno nella mappa (es. "Scopri la nostra regione") */
+.mappa-riga--esterni {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.mappa-scheda--esterna header {
+  align-items: center;
+}
+.mappa-esterna-img {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 30px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.mappa-esterna-freccia {
+  color: var(--c);
+}
+
 /* Telefono: il modale occupa tutto lo schermo */
 @media (max-width: 700px) {
   .mappa-modale {

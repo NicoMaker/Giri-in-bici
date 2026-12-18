@@ -103,7 +103,8 @@
       "name": "Scopri la nostra regione",
       "icon": "/img/Bandiera FVG.jpg",
       "link": "https://www.regione.fvg.it/rafvg/cms/RAFVG/",
-      "sezione": "altro"
+      "sezione": "altro",
+      "mappa": true
     },
     {
       "name": "Apertura Repository Git",

@@ -74,6 +74,20 @@ const htmlFigli = (figli, ctx) => {
     .join("");
 };
 
+// Scheda di un link esterno (apre il sito in una nuova scheda, senza fili né sezioni)
+const htmlEsterna = (x, colori) => {
+  const k = `esterno:${chiave(x.url)}`;
+  const foto = x.immagine
+    ? `<img class="mappa-esterna-img" src="${e(x.immagine)}" alt="" loading="lazy" />`
+    : "";
+  return `<article class="mappa-scheda mappa-scheda--esterna" data-k="${e(k)}" style="--c:${colori.altro}">
+    <header>
+      ${foto}<a class="mappa-titolo" href="${e(x.url)}" target="_blank" rel="noopener">${e(x.titolo)}<span class="mappa-esterna-freccia" aria-hidden="true"> ↗</span></a>
+    </header>
+    <span class="mappa-conta">Sito esterno</span>
+  </article>`;
+};
+
 export const htmlTela = (modello, corrente) => {
   const ctx = { corrente, colori: modello.colori };
   const home = modello.home
@@ -87,7 +101,11 @@ export const htmlTela = (modello, corrente) => {
             `<div class="mappa-riga">${htmlScheda(hub, ctx)}<div class="mappa-figli" data-k="figli:${e(chiave(hub.url))}">${htmlFigli(figli, ctx)}</div></div>`,
         )
         .join("");
-      return `<section class="mappa-corsia" style="--c:${gruppo.colore}"><h3>${e(gruppo.titolo)}</h3>${html}</section>`;
+      const esterni =
+        gruppo.id === "altro" && modello.esterni.length
+          ? `<div class="mappa-riga mappa-riga--esterni">${modello.esterni.map((x) => htmlEsterna(x, modello.colori)).join("")}</div>`
+          : "";
+      return `<section class="mappa-corsia" style="--c:${gruppo.colore}"><h3>${e(gruppo.titolo)}</h3>${html}${esterni}</section>`;
     })
     .join("");
   return `<svg class="mappa-fili" aria-hidden="true"></svg><div class="mappa-griglia">${home}<div class="mappa-corsie">${corsie}</div></div>`;

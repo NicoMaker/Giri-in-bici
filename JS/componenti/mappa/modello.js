@@ -33,8 +33,15 @@ export const costruisciModello = (indice) => {
       .map((hub) => ({ hub, figli: figli.get(chiave(hub.url)) || [] })),
   })).filter((c) => c.righe.length);
 
+  // Link esterni scelti per la mappa (es. "Scopri la nostra regione"):
+  // vanno nella corsia "Informazioni e link", creata se non c'è già.
+  const esterni = (indice.esterni || []).filter((x) => x.inMappa);
+  if (esterni.length && !corsie.some((c) => c.gruppo.id === "altro")) {
+    corsie.push({ gruppo: GRUPPI.find((g) => g.id === "altro"), righe: [] });
+  }
+
   const colori = Object.fromEntries(GRUPPI.map((g) => [g.id, g.colore]));
-  return { home, corsie, note, colori };
+  return { home, corsie, note, colori, esterni };
 };
 
 // Archi "di struttura": Home -> capofila, capofila -> cornice che raggruppa le figlie
