@@ -725,3 +725,49 @@ input[type="file"]::file-selector-button:hover {
   overflow-y: auto;
   margin: 12px 0;
 }
+
+/* Ricerca della nazione (Bandiere) */
+.nazioni {
+  display: block;
+  max-height: 220px;
+  overflow-y: auto;
+  border: 1.5px solid var(--bordo);
+  border-radius: var(--r-m);
+  background: var(--carta);
+}
+.nazioni[hidden] {
+  display: none;
+}
+.nazioni > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  cursor: pointer;
+}
+.nazioni > span:hover,
+.nazioni > span[aria-selected="true"] {
+  background: var(--carta-2);
+}
+.nazioni > span[aria-disabled="true"] {
+  color: var(--testo-2);
+  cursor: default;
+}
+#b-iso {
+  text-transform: uppercase;
+}
+.galleria-bandiere {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+.galleria-bandiere img {
+  width: 40px;
+  height: 28px;
+  object-fit: contain;
+}
+.galleria-bandiere [aria-pressed="true"] {
+  outline: 3px solid var(--accento);
+}

@@ -50,6 +50,7 @@ const PACCHETTI = {
       "bandiere/bandiere.js",
       "bandiere/bandiere-elenco.js",
       "bandiere/bandiere-salvataggio.js",
+      "bandiere/bandiere-nazioni.js",
       "bici/bici.js",
       "bici/bici-schermata-iniziale.js",
       "bici/bici-categorie.js",

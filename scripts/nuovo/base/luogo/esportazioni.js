@@ -4,6 +4,7 @@ module.exports = {
   bandieraDaSegnaposto,
   codiceDaNome,
   codiceBandiera,
+  elencoNazioni,
   senzaCodice,
   cartellaBandiere,
   sincronizzaBandiere,

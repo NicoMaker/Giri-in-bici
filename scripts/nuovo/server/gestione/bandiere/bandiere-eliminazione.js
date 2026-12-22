@@ -104,6 +104,7 @@ module.exports = {
   eliminaBandieraPersonalizzata,
   eliminaBandiere,
   codiceBandiera,
+  elencoNazioni,
   elencoGiri,
   listaStagioni,
   listaPeriodiGestibili,

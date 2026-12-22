@@ -63,6 +63,10 @@ const codiceBandiera = (nome) => {
   );
   return paese?.codice || k;
 };
+const elencoNazioni = () =>
+  JSON.parse(
+    fs.readFileSync(path.join(RADICE, "json", "Codici-ISO.json"), "utf8"),
+  ).map(({ codice, nome }) => ({ codice, nome }));
 const senzaCodice = (catalogo) =>
   catalogo.map(({ codice, sigla, ...resto }) => resto);
 const bandiereValide = (dati) =>

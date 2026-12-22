@@ -16,6 +16,7 @@ const {
   nomeCartella,
   codiceDaNome,
   codiceBandiera,
+  elencoNazioni,
   senzaCodice,
   bandieraDaSegnaposto,
   CARTELLA_BANDIERE,
