@@ -15,8 +15,12 @@
   "type": "commonjs",
   "main": "scripts/server.js",
   "scripts": {
+    "start": "node scripts/launch-index.js start gestionale",
     "test": "npm run start",
-    "dev": " nodemon scripts/server.js",
+    "dev": "node scripts/launch-index.js dev gestionale",
+    "start_index": "node scripts/launch-index.js start index",
+    "dev_index": "node scripts/launch-index.js dev index",
+    "sito": "node scripts/launch-index.js sito",
     "format": "prettier --write ."
   },
   "dependencies": {

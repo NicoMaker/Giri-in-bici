@@ -12,8 +12,12 @@ Un piccolo server locale permette di gestire tutto da una pagina web, senza modi
 
    ```bash
    npm i
-   npm run dev # modalità sviluppatore
-   npm run start # modalità normale
+   npm run dev # modalità sviluppatore (gestionale)
+   npm run start # modalità normale (gestionale)
+   npm run dev_index # modalità sviluppatore (gestionale + sito)
+   npm run start_index # modalità normale (gestionale + sito)
+   npm run sito # avvia solo il sito statico
+   npm run format # formatta i file con Prettier
    ```
 
 3. Apri `http://localhost:3000` nel browser. Da telefono sulla stessa rete Wi-Fi usa l'indirizzo "IP Locale" mostrato nel terminale. Per fermarlo: `Ctrl + C`.
