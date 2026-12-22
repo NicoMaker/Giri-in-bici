@@ -39,6 +39,7 @@ const mostraCodiceIso = async () => {
   if (nome !== $("#b-nome").value.trim()) return;
   // Il codice compare solo quando la nazione è completa (bandiere-nazioni.js).
   const valida = window.nazioneValida?.() !== false;
+  if (document.activeElement === $("#b-iso")) return;
   $("#b-iso").value = esito?.ok && valida ? esito.codice : "";
 };
 const percorsoBandiera = () => {

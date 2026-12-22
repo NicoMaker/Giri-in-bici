@@ -11,6 +11,7 @@
       .trim();
   let nazioni = [];
   let attiva = -1;
+  let nomeValido = true;
 
   const libera = (n) =>
     !paesi.some(
@@ -35,15 +36,19 @@
     const presente = nazioni.some(
       (n) => semplice(n.nome) === semplice(campo.value),
     );
+    const n = nazioni.find((x) => semplice(x.nome) === semplice(campo.value));
+    nomeValido = Boolean(invariato || presente || !nazioni.length);
     campo.setCustomValidity(
-      invariato || presente || !nazioni.length
-        ? ""
-        : "Scegli una nazione dall'elenco.",
+      !nomeValido
+        ? "Scegli una nazione dall'elenco."
+        : !invariato && n && !libera(n)
+          ? `${n.nome} ha già una bandiera.`
+          : "",
     );
   };
   window.nazioneValida = () => {
     controlla();
-    return !campo.validity.customError;
+    return nomeValido;
   };
   const scegli = (n) => {
     campo.value = n.nome;
@@ -51,7 +56,10 @@
     chiudi();
   };
   const mostra = () => {
-    const q = semplice(campo.value);
+    // Se il nome è già completo mostro di nuovo tutto l'elenco, lì posizionato.
+    const scritto = semplice(campo.value);
+    const scelta = nazioni.find((n) => semplice(n.nome) === scritto);
+    const q = scelta ? "" : scritto;
     const inizia = (n) => (semplice(n.nome).startsWith(q) ? 0 : 1);
     const trovate = nazioni
       .filter((n) => semplice(n.nome).includes(q) || semplice(n.codice) === q)
@@ -81,8 +89,14 @@
       );
     lista.hidden = false;
     campo.setAttribute("aria-expanded", "true");
+    lista.scrollTop = 0;
+    if (scelta) {
+      const voce = lista.children[trovate.indexOf(scelta)];
+      lista.scrollTop = voce.offsetTop - lista.offsetTop;
+    }
   };
 
+  lista.addEventListener("mousedown", (e) => e.preventDefault());
   campo.addEventListener("focus", async () => {
     await carica();
     if (document.activeElement === campo && !campo.value) mostra();
@@ -133,17 +147,23 @@
 
   // Codice ISO scritto a mano: compare il nome della nazione.
   const iso = $("#b-iso");
+  iso.addEventListener("focus", () => iso.select());
+  iso.addEventListener("click", () => setTimeout(() => iso.select()));
   iso.addEventListener("input", async () => {
-    iso.setCustomValidity("");
-    const codice = iso.value.trim().toUpperCase();
-    if (codice.length < 2) return;
     await carica();
+    const codice = iso.value.trim().toUpperCase();
     const n = nazioni.find((x) => x.codice === codice);
-    if (n && libera(n)) return scegli(n);
-    avvisa(
-      n ? `${n.nome} ha già una bandiera.` : `Codice ${codice} sconosciuto.`,
-      true,
-    );
+    if (n) {
+      scegli(n);
+      iso.value = n.codice;
+      iso.select(); // così il prossimo codice sostituisce questo
+      if (!libera(n)) avvisa(`${n.nome} ha già una bandiera.`, true);
+      return;
+    }
+    // Codice incompleto o sconosciuto: il nome di prima non vale più.
+    campo.value = "";
+    controlla();
+    if (codice.length === 2) avvisa(`Codice ${codice} sconosciuto.`, true);
   });
   // Se esco con un codice non valido torna quello della nazione scritta.
   iso.addEventListener("blur", () => percorsoBandiera());
