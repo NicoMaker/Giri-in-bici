@@ -11,7 +11,9 @@ Un piccolo server locale permette di gestire tutto da una pagina web, senza modi
 2. Dalla cartella principale del progetto (quella con `json` e `scripts`) esegui:
 
    ```bash
-   node scripts/server.js
+   npm i
+   npm run dev # modalità sviluppatore
+   npm run start # modalità normale
    ```
 
 3. Apri `http://localhost:3000` nel browser. Da telefono sulla stessa rete Wi-Fi usa l'indirizzo "IP Locale" mostrato nel terminale. Per fermarlo: `Ctrl + C`.
