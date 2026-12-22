@@ -27,7 +27,20 @@ const selezioneBandiere = creaSelezione({
 });
 const usiBandiera = (codice) =>
   giri.filter((g) => String(g.luogo || "").includes(`{${codice}}`)).length;
+// Mostra (in sola lettura) il codice che il server ricava dal nome.
+const mostraCodiceIso = async () => {
+  const nome = $("#b-nome").value.trim();
+  const esito = nome
+    ? await api(
+        `/api/gestione/bandiere/codice?nome=${encodeURIComponent(nome)}`,
+      )
+    : null;
+  // Se intanto il nome è cambiato, questa risposta è vecchia.
+  if (nome !== $("#b-nome").value.trim()) return;
+  $("#b-iso").value = esito?.ok ? esito.codice : "";
+};
 const percorsoBandiera = () => {
+  mostraCodiceIso();
   const cartella = nomeCartellaBandiera($("#b-nome").value);
   const codice = $("#b-codice").value;
   const attuale = paesi.find((p) => p.codice === codice);
@@ -37,11 +50,8 @@ const percorsoBandiera = () => {
     estensione =
       tipo === "image/jpeg" ? "jpg" : tipo === "image/webp" ? "webp" : "png";
   }
-  const iso = $("#b-iso").value.trim().toUpperCase();
-  const codiceFinale =
-    iso || codice || cartella.toUpperCase().replace(/^(?=\d)/, "B_");
   $("#b-percorso").textContent = cartella
-    ? `Verrà salvata in img/Icons/Bandiere/${cartella}.${estensione} · nei giri: {${codiceFinale}}`
+    ? `Verrà salvata in img/Icons/Bandiere/${cartella}.${estensione}`
     : "Il file prende il nome che scrivi qui.";
 };
 const scegliFileBandiera = (file) => {
@@ -71,8 +81,6 @@ const scegliFileBandiera = (file) => {
 const azzeraBandiera = () => {
   $("#b-codice").value = "";
   $("#b-nome").value = "";
-  $("#b-iso").value = "";
-  $("#b-iso-campo").hidden = false;
   $("#b-file").value = "";
   $("#b-anteprima").hidden = true;
   $("#b-anteprima").removeAttribute("src");
@@ -86,8 +94,6 @@ const modificaBandiera = (p) => {
   azzeraBandiera();
   $("#b-codice").value = p.codice;
   $("#b-nome").value = p.nome;
-  $("#b-iso").value = p.codice; // il codice ISO si può cambiare anche in modifica
-  $("#b-iso-campo").hidden = false;
   $("#b-anteprima").src = p.src;
   $("#b-anteprima").hidden = false;
   $("#b-drop-testo").textContent =

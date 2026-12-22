@@ -3,7 +3,6 @@ const modificaBandieraPersonalizzata = (
   codice,
   nuovoNome,
   buffer,
-  nuovoCodice,
 ) => {
   sincronizzaBandiere();
   const archivio = leggiBandierePersonalizzate();
@@ -22,15 +21,8 @@ const modificaBandieraPersonalizzata = (
       );
     }
   }
-  // Codice ISO: se vuoto resta quello di prima; se cambia deve essere valido e non già usato.
-  const iso = String(nuovoCodice || "")
-    .trim()
-    .toUpperCase();
-  if (iso && !/^[A-Z][A-Z0-9_]{1,15}$/.test(iso))
-    throw new Error(
-      "Codice non valido: da 2 a 16 caratteri, solo lettere, numeri e _, e deve iniziare con una lettera (es. SI o SVN).",
-    );
-  const codiceFinale = iso || codice;
+  // Il codice segue il nome (json/Codici-ISO.json).
+  const codiceFinale = codiceBandiera(etichetta);
   if (
     codiceFinale !== codice &&
     archivio.some((b) => b.codice === codiceFinale)
@@ -40,7 +32,7 @@ const modificaBandieraPersonalizzata = (
     );
   if (etichetta === vecchia.nome && !nuovaImmagine && codiceFinale === codice)
     throw new Error(
-      "Nessuna modifica: cambia il nome, il codice o scegli una nuova immagine.",
+      "Nessuna modifica: cambia il nome o scegli una nuova immagine.",
     );
   if (nomeGiaUsato(archivio, base, codice))
     throw new Error(
@@ -79,10 +71,12 @@ const modificaBandieraPersonalizzata = (
       [
         FILE_BANDIERE_PERSONALIZZATE,
         formattaJson(
-          archivio.map((b) =>
-            b.codice === codice
-              ? { ...b, codice: codiceFinale, nome: etichetta, file: nuovoFile }
-              : b,
+          senzaCodice(
+            archivio.map((b) =>
+              b.codice === codice
+                ? { ...b, nome: etichetta, file: nuovoFile }
+                : b,
+            ),
           ),
         ),
       ],

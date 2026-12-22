@@ -15,6 +15,8 @@ const {
   verificaBandiere,
   nomeCartella,
   codiceDaNome,
+  codiceBandiera,
+  senzaCodice,
   bandieraDaSegnaposto,
   CARTELLA_BANDIERE,
   normalizzaLuogo,

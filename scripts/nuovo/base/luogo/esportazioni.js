@@ -3,6 +3,8 @@ module.exports = {
   nomeCartella,
   bandieraDaSegnaposto,
   codiceDaNome,
+  codiceBandiera,
+  senzaCodice,
   cartellaBandiere,
   sincronizzaBandiere,
   elencoPaesi,
