@@ -42,8 +42,13 @@ const sostituisciImmagineSito = (d) => {
     ? rel
     : `${attuale.dir}/${attuale.name}.${file.estensione}`;
   // avatar e bandiere sono collegati col solo nome: il formato deve restare uguale
-  if (nuovaRel !== rel && [CARTELLA_AVATAR, CARTELLA_BANDIERE].includes(attuale.dir))
-    throw new Error("Per questa immagine devi usare lo stesso formato di quella attuale.");
+  if (
+    nuovaRel !== rel &&
+    [CARTELLA_AVATAR, CARTELLA_BANDIERE].includes(attuale.dir)
+  )
+    throw new Error(
+      "Per questa immagine devi usare lo stesso formato di quella attuale.",
+    );
   if (nuovaRel !== rel && fs.existsSync(assoluto(nuovaRel)))
     throw new Error(
       `Esiste già ${nuovaRel}: eliminala prima, oppure carica un'immagine dello stesso formato di quella attuale.`,

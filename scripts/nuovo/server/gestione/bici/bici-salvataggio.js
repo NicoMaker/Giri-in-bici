@@ -112,9 +112,10 @@ const impostaIntroBici = (d) => {
     biciEliminaOrfane([vecchia], dati);
   return {
     ok: true,
-    messaggio: d.file || d.url
-      ? "Immagine e frase della schermata iniziale salvate."
-      : "Frase della schermata iniziale salvata.",
+    messaggio:
+      d.file || d.url
+        ? "Immagine e frase della schermata iniziale salvate."
+        : "Frase della schermata iniziale salvata.",
   };
 };
 

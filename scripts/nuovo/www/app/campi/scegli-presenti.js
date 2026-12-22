@@ -145,7 +145,10 @@ const usaPresenteAlPosto = async (rel, dopo, filtro) => {
     filtro: (f) => `img/${f}` !== rel && (!filtro || filtro(f)),
   });
   if (!scelta) return;
-  const r = await api("/api/gestione/immagini/usa", { rel, con: `img/${scelta}` });
+  const r = await api("/api/gestione/immagini/usa", {
+    rel,
+    con: `img/${scelta}`,
+  });
   avvisa(r.ok ? r.messaggio : r.errore, !r.ok);
   if (r.ok && dopo) await dopo();
 };

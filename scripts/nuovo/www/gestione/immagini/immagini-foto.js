@@ -76,7 +76,8 @@ const imCaricaFoto = async () => {
                       (p) =>
                         r.foto.some(
                           (x) =>
-                            !x.inGalleria && `${r.cartella}/${x.file}` === `img/${p}`,
+                            !x.inGalleria &&
+                            `${r.cartella}/${x.file}` === `img/${p}`,
                         ),
                     ),
                   )

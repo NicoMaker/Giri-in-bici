@@ -9,24 +9,53 @@
   --r-s: 12px;
   --r-m: 16px;
   --r-l: 24px;
-  --titoli: "Barlow Semi Condensed", "Roboto Condensed", "Arial Narrow",
-    system-ui, sans-serif;
+  --titoli:
+    "Barlow Semi Condensed", "Roboto Condensed", "Arial Narrow", system-ui,
+    sans-serif;
   --larghezza: 1240px;
 }
-body:has([data-sezione="inserimento"]:not([hidden])) { --accento: #0a8f78; }
-.tabs .btn[data-vai="inserimento"] { --tinta: #0a8f78; }
-body:has([data-sezione="archivio"]:not([hidden])) { --accento: #2563d9; }
-.tabs .btn[data-vai="archivio"] { --tinta: #2563d9; }
-body:has([data-sezione="utenti"]:not([hidden])) { --accento: #7c4ddb; }
-.tabs .btn[data-vai="utenti"] { --tinta: #7c4ddb; }
-body:has([data-sezione="bandiere"]:not([hidden])) { --accento: #d9365e; }
-.tabs .btn[data-vai="bandiere"] { --tinta: #d9365e; }
-body:has([data-sezione="bici"]:not([hidden])) { --accento: #d9620a; }
-.tabs .btn[data-vai="bici"] { --tinta: #d9620a; }
-body:has([data-sezione="immagini"]:not([hidden])) { --accento: #c2338f; }
-.tabs .btn[data-vai="immagini"] { --tinta: #c2338f; }
-body:has([data-sezione="colori"]:not([hidden])) { --accento: #4f55d6; }
-.tabs .btn[data-vai="colori"] { --tinta: #4f55d6; }
+body:has([data-sezione="inserimento"]:not([hidden])) {
+  --accento: #0a8f78;
+}
+.tabs .btn[data-vai="inserimento"] {
+  --tinta: #0a8f78;
+}
+body:has([data-sezione="archivio"]:not([hidden])) {
+  --accento: #2563d9;
+}
+.tabs .btn[data-vai="archivio"] {
+  --tinta: #2563d9;
+}
+body:has([data-sezione="utenti"]:not([hidden])) {
+  --accento: #7c4ddb;
+}
+.tabs .btn[data-vai="utenti"] {
+  --tinta: #7c4ddb;
+}
+body:has([data-sezione="bandiere"]:not([hidden])) {
+  --accento: #d9365e;
+}
+.tabs .btn[data-vai="bandiere"] {
+  --tinta: #d9365e;
+}
+body:has([data-sezione="bici"]:not([hidden])) {
+  --accento: #d9620a;
+}
+.tabs .btn[data-vai="bici"] {
+  --tinta: #d9620a;
+}
+body:has([data-sezione="immagini"]:not([hidden])) {
+  --accento: #c2338f;
+}
+.tabs .btn[data-vai="immagini"] {
+  --tinta: #c2338f;
+}
+body:has([data-sezione="colori"]:not([hidden])) {
+  --accento: #4f55d6;
+}
+.tabs .btn[data-vai="colori"] {
+  --tinta: #4f55d6;
+}
 
 body {
   /* le variabili derivate vanno ricalcolate qui, dove cambia l'accento */
@@ -114,8 +143,10 @@ h3 {
   height: 64px;
   z-index: -1;
   background: var(--accento);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20600%2080%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%2068%20L50%2064%20L95%2046%20L130%2054%20L185%2022%20L220%2038%20L255%2032%20L305%2060%20L360%2050%20L405%2014%20L440%2030%20L470%2026%20L520%2056%20L560%2048%20L600%2058%20V80%20H0%20Z%27%20fill%3D%27black%27/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20600%2080%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%2068%20L50%2064%20L95%2046%20L130%2054%20L185%2022%20L220%2038%20L255%2032%20L305%2060%20L360%2050%20L405%2014%20L440%2030%20L470%2026%20L520%2056%20L560%2048%20L600%2058%20V80%20H0%20Z%27%20fill%3D%27black%27/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20600%2080%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%2068%20L50%2064%20L95%2046%20L130%2054%20L185%2022%20L220%2038%20L255%2032%20L305%2060%20L360%2050%20L405%2014%20L440%2030%20L470%2026%20L520%2056%20L560%2048%20L600%2058%20V80%20H0%20Z%27%20fill%3D%27black%27/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20600%2080%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%2068%20L50%2064%20L95%2046%20L130%2054%20L185%2022%20L220%2038%20L255%2032%20L305%2060%20L360%2050%20L405%2014%20L440%2030%20L470%2026%20L520%2056%20L560%2048%20L600%2058%20V80%20H0%20Z%27%20fill%3D%27black%27/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
   opacity: 0.13;
 }
 .sezione-pagina > .barra-sezione::after {
@@ -257,7 +288,13 @@ h3 {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  :is(.ba-card, .im-carta, .carta-bandiera, .ba-miniatura, .tutte-griglia > div) {
+  :is(
+    .ba-card,
+    .im-carta,
+    .carta-bandiera,
+    .ba-miniatura,
+    .tutte-griglia > div
+  ) {
     transition: none;
     transform: none;
   }

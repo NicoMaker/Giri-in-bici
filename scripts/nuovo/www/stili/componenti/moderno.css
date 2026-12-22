@@ -35,14 +35,15 @@ input[type="file"]::file-selector-button {
   grid-template-columns: 1fr;
 }
 :is(
-  .ba-miniatura-modifica,
-  .azioni-immagine,
-  .carta-bandiera__azioni,
-  .im-carta-azioni,
-  .ia-scheda .azioni,
-  .utente-scheda .azioni,
-  .tutte-griglia
-) .btn {
+    .ba-miniatura-modifica,
+    .azioni-immagine,
+    .carta-bandiera__azioni,
+    .im-carta-azioni,
+    .ia-scheda .azioni,
+    .utente-scheda .azioni,
+    .tutte-griglia
+  )
+  .btn {
   justify-content: center;
   gap: 6px;
   min-height: 34px;
@@ -84,7 +85,9 @@ input[type="file"]::file-selector-button {
   border-radius: var(--r-l);
   background: var(--carta);
   box-shadow: var(--ombra-s);
-  transition: box-shadow 0.2s, border-color 0.2s;
+  transition:
+    box-shadow 0.2s,
+    border-color 0.2s;
 }
 .tutte-griglia > div:hover {
   border-color: color-mix(in srgb, var(--accento-2) 40%, var(--bordo));

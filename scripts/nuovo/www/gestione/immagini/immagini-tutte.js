@@ -38,9 +38,7 @@
     $("#im-tutte-conta").textContent = viste.length
       ? `${viste.length} ${viste.length === 1 ? "immagine" : "immagini"}`
       : "Nessuna immagine qui.";
-    $("#im-tutte-lista").replaceChildren(
-      ...viste.map(scheda),
-    );
+    $("#im-tutte-lista").replaceChildren(...viste.map(scheda));
   };
   const scheda = (i) => {
     const rel = `img/${i.file}`;
@@ -54,7 +52,11 @@
       avvisa(r.ok ? r.messaggio : r.errore, !r.ok);
       if (r.ok) carica();
     };
-    const campo = el("input", { type: "file", accept: "image/*", hidden: true });
+    const campo = el("input", {
+      type: "file",
+      accept: "image/*",
+      hidden: true,
+    });
     campo.addEventListener("change", () => sostituisci(campo.files[0]));
     return el(
       "div",

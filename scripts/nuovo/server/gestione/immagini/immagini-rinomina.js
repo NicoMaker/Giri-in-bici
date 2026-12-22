@@ -8,7 +8,9 @@ const rinominaImmagine = (d) => {
     throw new Error("Immagine non trovata.");
   const rel = `img/${file}`;
   if (path.posix.dirname(rel) === CARTELLA_BANDIERE)
-    throw new Error("Il nome di una bandiera non si può cambiare qui: usa la sezione Bandiere.");
+    throw new Error(
+      "Il nome di una bandiera non si può cambiare qui: usa la sezione Bandiere.",
+    );
   const vecchio = path.posix.parse(rel);
   let base = String(d.nome || "").trim();
   if (base.toLowerCase().endsWith(vecchio.ext.toLowerCase()))
