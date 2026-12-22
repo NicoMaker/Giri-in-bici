@@ -95,9 +95,7 @@ const salvaBandieraPersonalizzata = (nome, buffer) => {
       new Map([
         [
           FILE_BANDIERE_PERSONALIZZATE,
-          formattaJson(
-            senzaCodice([...archivio, { nome: etichetta, file }]),
-          ),
+          formattaJson(senzaCodice([...archivio, { nome: etichetta, file }])),
         ],
       ]),
     );

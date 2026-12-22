@@ -1,9 +1,5 @@
 // Modifica una bandiera: nuovo nome (rinomina il file e aggiorna tutti i riferimenti) e/o nuova immagine.
-const modificaBandieraPersonalizzata = (
-  codice,
-  nuovoNome,
-  buffer,
-) => {
+const modificaBandieraPersonalizzata = (codice, nuovoNome, buffer) => {
   sincronizzaBandiere();
   const archivio = leggiBandierePersonalizzate();
   const vecchia = archivio.find((b) => b.codice === codice);

@@ -43,9 +43,7 @@
     avviso(occupata);
     $("#dlg-bandiera .err-dlg").textContent = "";
     campo.setCustomValidity(
-      !nomeValido
-        ? "Scegli una nazione dall'elenco."
-        : occupata,
+      !nomeValido ? "Scegli una nazione dall'elenco." : occupata,
     );
   };
   window.nazioneValida = () => {
@@ -88,7 +86,10 @@
     );
     if (!trovate.length)
       lista.append(
-        el("span", { "aria-disabled": "true", text: "Nessuna nazione trovata" }),
+        el("span", {
+          "aria-disabled": "true",
+          text: "Nessuna nazione trovata",
+        }),
       );
     lista.hidden = false;
     campo.setAttribute("aria-expanded", "true");
@@ -199,7 +200,10 @@
     const r = await fetch(url, { method: "POST" });
     const esito = await r.json().catch(() => ({}));
     if (!r.ok || !esito.ok)
-      return avvisa(esito.errore || "Non riesco ad associare l'immagine.", true);
+      return avvisa(
+        esito.errore || "Non riesco ad associare l'immagine.",
+        true,
+      );
     const catalogo = await api("/api/gestione/paesi");
     if (catalogo.ok) paesi = catalogo.paesi;
     window.dispatchEvent(new Event("bandiere:aggiornate"));

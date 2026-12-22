@@ -54,7 +54,11 @@ const sincronizzaBandiere = () => {
   if (!cambiato) return false;
   fs.mkdirSync(path.dirname(FILE_BANDIERE_PERSONALIZZATE), { recursive: true });
   const temp = `${FILE_BANDIERE_PERSONALIZZATE}.tmp-${process.pid}`;
-  fs.writeFileSync(temp, `${JSON.stringify(senzaCodice(catalogo), null, 2)}\n`, "utf8");
+  fs.writeFileSync(
+    temp,
+    `${JSON.stringify(senzaCodice(catalogo), null, 2)}\n`,
+    "utf8",
+  );
   fs.renameSync(temp, FILE_BANDIERE_PERSONALIZZATE);
   return true;
 };
