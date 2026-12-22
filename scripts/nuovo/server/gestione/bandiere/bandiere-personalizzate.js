@@ -1,4 +1,4 @@
-// Bandiere personalizzate: ogni immagine sta direttamente in img/Icons/Bandiere/<Nome>.<ext>
+// Bandiere personalizzate: ogni immagine sta direttamente in Img/Icons/Bandiere/<Nome>.<ext>
 // ed è registrata in json/Bandiere-personalizzate.json. Creare, rinominare, sostituire ed eliminare
 // passano da qui; le immagini messe a mano nella cartella le registra sincronizzaBandiere().
 const estensioneImmagineBandiera = (buffer) => {
@@ -22,7 +22,7 @@ const estensioneImmagineBandiera = (buffer) => {
   throw new Error("Usa un'immagine PNG, JPG o WebP valida.");
 };
 const percorsoBandiera = (file) => assoluto(`${CARTELLA_BANDIERE}/${file}`);
-const urlBandiera = (file) => `/img/Icons/Bandiere/${file}`;
+const urlBandiera = (file) => `/Img/Icons/Bandiere/${file}`;
 const baseFile = (file) => path.parse(String(file)).name;
 const escRegExp = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const validaNomeBandiera = (nome) => {
@@ -61,7 +61,7 @@ const fileConStessoNome = (base, tranne) => {
 const bandieraDaCodice = (codice) =>
   leggiElencoPaesi().find((p) => p.codice === codice);
 
-// Crea la bandiera: img/Icons/Bandiere/<Nome>.<ext> + voce nel catalogo.
+// Crea la bandiera: Img/Icons/Bandiere/<Nome>.<ext> + voce nel catalogo.
 const salvaBandieraPersonalizzata = (nome, buffer) => {
   const { etichetta, base } = validaNomeBandiera(nome);
   const estensione = estensioneImmagineBandiera(buffer);
@@ -113,7 +113,7 @@ const salvaBandieraPersonalizzata = (nome, buffer) => {
 // Tutti i file di testo del sito (json e html) dove può comparire l'immagine di una bandiera.
 const fileConRiferimenti = (cartella = RADICE, trovati = []) => {
   for (const voce of fs.readdirSync(cartella, { withFileTypes: true })) {
-    if ([".git", "node_modules", "scripts", "img", "img"].includes(voce.name))
+    if ([".git", "node_modules", "scripts", "Img", "Img"].includes(voce.name))
       continue;
     const completo = path.join(cartella, voce.name);
     if (voce.isDirectory()) fileConRiferimenti(completo, trovati);

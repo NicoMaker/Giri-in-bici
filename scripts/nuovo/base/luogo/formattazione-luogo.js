@@ -7,7 +7,7 @@ const senzaSegnaposto = (t) =>
 const codiciNelLuogo = (luogo) => [
   ...new Set([...String(luogo).matchAll(RE_TOKEN)].map((m) => m[1])),
 ];
-// Da <img src="/img/Icons/..."> al codice: accetta il percorso attuale (Bandiere/Austria.png)
+// Da <img src="/Img/Icons/..."> al codice: accetta il percorso attuale (Bandiere/Austria.png)
 // e quelli vecchi (Bandiere/Austria/Austria.png, Austria), così i giri già salvati continuano a funzionare.
 const codiceDaFile = (percorso) => {
   const p = path
@@ -113,7 +113,7 @@ const costruisciPlace = ({ luogo, links = [] }) => {
 // Le immagini di bandiera tornano {XX}; ogni altra immagine o tag sparisce dal nome.
 const leggiPlace = (place) => {
   const testo = String(place || "").replace(
-    /<img\b[^>]*src=["']\/?img\/Icons\/([^"']+?)\.(?:png|jpe?g|webp|svg)["'][^>]*>/gi,
+    /<img\b[^>]*src=["']\/?Img\/Icons\/([^"']+?)\.(?:png|jpe?g|webp|svg)["'][^>]*>/gi,
     (m, nome) => {
       const c = codiceDaFile(decodeURIComponent(nome));
       return c ? `{${c}}` : "";

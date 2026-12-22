@@ -16,7 +16,7 @@ const imDisegnaCategorie = () => {
             el("strong", { text: c.etichetta }),
             el("small", {
               class: "aiuto",
-              text: `Le immagini nuove vanno in img/Bici/Intestazione/AI/${c.cartella}/ (la cartella si crea da sola)`,
+              text: `Le immagini nuove vanno in Img/Bici/Intestazione/AI/${c.cartella}/ (la cartella si crea da sola)`,
             }),
           ),
           imZona(

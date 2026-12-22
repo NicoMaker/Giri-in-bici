@@ -20,7 +20,7 @@ const immRiscriviRiferimenti = (rel, nuovaRel, modifiche) => {
     let nuovo = testo;
     for (const [vecchia, nuova] of coppie)
       nuovo = nuovo.replace(
-        new RegExp(`(img/)${escRegExp(vecchia)}`, "gi"),
+        new RegExp(`(Img/)${escRegExp(vecchia)}`, "gi"),
         (_, prefisso) => prefisso + nuova,
       );
     if (nuovo !== testo) modifiche.set(file, nuovo);
@@ -29,9 +29,9 @@ const immRiscriviRiferimenti = (rel, nuovaRel, modifiche) => {
 
 const sostituisciImmagineSito = (d) => {
   d = d || {};
-  // qualsiasi immagine di img/, non solo quelle fisse del sito
+  // qualsiasi immagine di Img/, non solo quelle fisse del sito
   const rel = String(d.rel || "");
-  if (!tutteLeImmagini().immagini.some((i) => `img/${i.file}` === rel))
+  if (!tutteLeImmagini().immagini.some((i) => `Img/${i.file}` === rel))
     throw new Error("Immagine non trovata.");
   const file = biciDecodificaFile(d.file);
   const attuale = path.parse(rel);

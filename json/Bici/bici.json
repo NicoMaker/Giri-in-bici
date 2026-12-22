@@ -15,28 +15,28 @@
   ],
   "intro": "La Madonnina in Bici ci ricorda perché pedaliamo: benessere, salute e libertà a ogni giro di pedale.",
   "intestazioni": {
-    "home": "/img/Bici/Intestazione/madonnina_Bici.jpg",
+    "home": "/Img/Bici/Intestazione/madonnina_Bici.jpg",
     "mtb": [
-      "/img/Bici/Intestazione/AI/MTB/MarioMTB.jpeg",
-      "/img/Bici/Intestazione/AI/MTB/SonicMTB.jpg",
-      "/img/Bici/Intestazione/AI/MTB/MarioSonicMTB.jpg",
-      "/img/Bici/Intestazione/AI/MTB/Sonichu01.jpg",
-      "/img/Bici/Intestazione/AI/MTB/Sonichu02.jpg",
-      "/img/Bici/Intestazione/AI/MTB/Sonichu03.jpg"
+      "/Img/Bici/Intestazione/AI/MTB/MarioMTB.jpeg",
+      "/Img/Bici/Intestazione/AI/MTB/SonicMTB.jpg",
+      "/Img/Bici/Intestazione/AI/MTB/MarioSonicMTB.jpg",
+      "/Img/Bici/Intestazione/AI/MTB/Sonichu01.jpg",
+      "/Img/Bici/Intestazione/AI/MTB/Sonichu02.jpg",
+      "/Img/Bici/Intestazione/AI/MTB/Sonichu03.jpg"
     ],
     "corsa": [
-      "/img/Bici/Intestazione/AI/Corsa/SonicCorsa.jpg",
-      "/img/Bici/Intestazione/AI/Corsa/MarioSonicCorsa.jpg",
-      "/img/Bici/Intestazione/AI/Corsa/SonicCorsa2.jpg",
-      "/img/Bici/Intestazione/AI/Corsa/SonicPikaku1.jpg",
-      "/img/Bici/Intestazione/AI/Corsa/SonicPikaku2.jpg",
-      "/img/Bici/Intestazione/AI/Corsa/SonicPikaku3.jpg",
-      "/img/Bici/Intestazione/AI/Corsa/MarioGiro.jpg",
-      "/img/Bici/Intestazione/AI/Corsa/Sonic.jpg",
-      "/img/Bici/Intestazione/AI/Corsa/Sonic_GiroTour.jpg",
-      "/img/Bici/Intestazione/AI/Corsa/SonicGiro.jpg",
-      "/img/Bici/Intestazione/AI/Corsa/SonicTour.jpg",
-      "/img/Bici/Intestazione/AI/Corsa/SonnicWorld.jpg"
+      "/Img/Bici/Intestazione/AI/Corsa/SonicCorsa.jpg",
+      "/Img/Bici/Intestazione/AI/Corsa/MarioSonicCorsa.jpg",
+      "/Img/Bici/Intestazione/AI/Corsa/SonicCorsa2.jpg",
+      "/Img/Bici/Intestazione/AI/Corsa/SonicPikaku1.jpg",
+      "/Img/Bici/Intestazione/AI/Corsa/SonicPikaku2.jpg",
+      "/Img/Bici/Intestazione/AI/Corsa/SonicPikaku3.jpg",
+      "/Img/Bici/Intestazione/AI/Corsa/MarioGiro.jpg",
+      "/Img/Bici/Intestazione/AI/Corsa/Sonic.jpg",
+      "/Img/Bici/Intestazione/AI/Corsa/Sonic_GiroTour.jpg",
+      "/Img/Bici/Intestazione/AI/Corsa/SonicGiro.jpg",
+      "/Img/Bici/Intestazione/AI/Corsa/SonicTour.jpg",
+      "/Img/Bici/Intestazione/AI/Corsa/SonnicWorld.jpg"
     ]
   },
   "bici": [
@@ -49,7 +49,7 @@
       "avanti": 3,
       "dietro": 7,
       "anno": 2016,
-      "immagine": "/img/Bici/MTB/La Pantera Nera .jpg"
+      "immagine": "/Img/Bici/MTB/La Pantera Nera .jpg"
     },
     {
       "nome": "La Fluo",
@@ -60,7 +60,7 @@
       "avanti": 3,
       "dietro": 7,
       "anno": 2020,
-      "immagine": "/img/Bici/MTB/La Fluo.jpg"
+      "immagine": "/Img/Bici/MTB/La Fluo.jpg"
     },
     {
       "nome": "La Bianconera",
@@ -71,7 +71,7 @@
       "avanti": 3,
       "dietro": 7,
       "anno": 2020,
-      "immagine": "/img/Bici/MTB/La Bianconera .jpg"
+      "immagine": "/Img/Bici/MTB/La Bianconera .jpg"
     },
     {
       "nome": "La Pimpa",
@@ -82,7 +82,7 @@
       "avanti": 3,
       "dietro": 8,
       "anno": 2021,
-      "immagine": "/img/Bici/MTB/La Pimpa.jpg"
+      "immagine": "/Img/Bici/MTB/La Pimpa.jpg"
     },
     {
       "nome": "La Splendente",
@@ -93,7 +93,7 @@
       "avanti": 3,
       "dietro": 7,
       "anno": 2022,
-      "immagine": "/img/Bici/MTB/La Splendente.jpg"
+      "immagine": "/Img/Bici/MTB/La Splendente.jpg"
     },
     {
       "nome": "La Corsara",
@@ -104,7 +104,7 @@
       "avanti": 2,
       "dietro": 11,
       "anno": 2022,
-      "immagine": "/img/Bici/Corsa/La Corsara .jpg"
+      "immagine": "/Img/Bici/Corsa/La Corsara .jpg"
     }
   ]
 }

@@ -12,9 +12,9 @@ const cartellaImg = () => {
     const trovata = fs
       .readdirSync(RADICE, { withFileTypes: true })
       .find((d) => d.isDirectory() && /^img$/i.test(d.name));
-    return trovata ? trovata.name : "img";
+    return trovata ? trovata.name : "Img";
   } catch {
-    return "img";
+    return "Img";
   }
 };
 

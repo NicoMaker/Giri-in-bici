@@ -82,12 +82,12 @@ const baImmagineBiciPresente = async (b) => {
   const [scelta] = await scegliImmaginiPresenti({
     soloPercorsi: true,
     cartella: `Bici/${cat.cartella}/`,
-    filtro: (f) => `/img/${f}` !== b.immagine,
+    filtro: (f) => `/Img/${f}` !== b.immagine,
   });
   if (scelta)
     await chiama(
       "/api/gestione/bici/salva",
-      { ...b, originale: b.nome, immagine: `/img/${scelta}` },
+      { ...b, originale: b.nome, immagine: `/Img/${scelta}` },
       baCarica,
     );
 };

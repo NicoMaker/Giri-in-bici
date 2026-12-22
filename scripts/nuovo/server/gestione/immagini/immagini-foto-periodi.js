@@ -104,7 +104,7 @@ const tutteLeImmagini = () => {
     ok: true,
     immagini: trovate.sort(ordineNomi).map((file) => ({
       file,
-      src: `/img/${file.split("/").map(encodeURIComponent).join("/")}`,
+      src: `/Img/${file.split("/").map(encodeURIComponent).join("/")}`,
     })),
   };
 };

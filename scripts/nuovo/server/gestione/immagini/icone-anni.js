@@ -1,4 +1,4 @@
-// ---------- icone (favicon) degli anni: img/Statistiche/Anni ----------
+// ---------- icone (favicon) degli anni: Img/Statistiche/Anni ----------
 // Ogni anno ha la sua icona, collegata nella pagina Statistiche/Anni/<anno>.html con
 // <link rel="icon">. Da qui si può:
 //  • vedere le icone già presenti nella cartella e scegliere quella di un anno (senza copiarla);
@@ -10,7 +10,7 @@ const { creaIconaAnno } = require("../../immagini/icona-anno");
 
 const ICA_FILE = /\.(?:png|jpe?g|webp|gif)$/i;
 const ICA_LINK =
-  /(<link\s+rel="icon"\s+href="\/img\/Statistiche\/Anni\/)([^"]+)(")/i;
+  /(<link\s+rel="icon"\s+href="\/Img\/Statistiche\/Anni\/)([^"]+)(")/i;
 const icaCartella = () => `${cartellaImmagini()}/Statistiche/Anni`;
 const icaPagina = (anno) => `Statistiche/Anni/${anno}.html`;
 
@@ -55,7 +55,7 @@ const iconeAnniPresenti = () => {
     const stato = fs.statSync(assoluto(`${cartella}/${file}`));
     return {
       file,
-      src: `/img/Statistiche/Anni/${encodeURIComponent(file)}?v=${Math.round(stato.mtimeMs)}`,
+      src: `/Img/Statistiche/Anni/${encodeURIComponent(file)}?v=${Math.round(stato.mtimeMs)}`,
       kb: Math.max(1, Math.round(stato.size / 1024)),
       usatoDa: anni.filter((a) => a.file === file).map((a) => a.anno),
     };

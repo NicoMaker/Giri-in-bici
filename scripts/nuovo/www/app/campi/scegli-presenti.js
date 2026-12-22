@@ -32,7 +32,7 @@ const scegliImmaginiPresenti = async ({
   return new Promise((fine) => {
     const galleria = galleriaImmagini({
       multiplo,
-      vuoto: `Nessuna immagine in img/${cartella}`,
+      vuoto: `Nessuna immagine in Img/${cartella}`,
       onRinomina: (prima, v) =>
         Object.assign(tutte.find((i) => i.file === prima) || {}, {
           file: v.file,
@@ -48,7 +48,7 @@ const scegliImmaginiPresenti = async ({
               gia.includes(i.file) ||
               i.file.toLowerCase().includes(q.trim().toLowerCase()),
           )
-          .map((i) => ({ file: i.file, src: i.src, titolo: `img/${i.file}` })),
+          .map((i) => ({ file: i.file, src: i.src, titolo: `Img/${i.file}` })),
       );
     };
     const cerca = casella("text", "", {
@@ -66,7 +66,7 @@ const scegliImmaginiPresenti = async ({
       "dialog",
       { class: "dlg-presenti", "aria-label": "Immagini già presenti" },
       el("h2", { text: "Immagini già presenti" }),
-      el("p", { class: "aiuto", text: `Cartella: img/${cartella}` }),
+      el("p", { class: "aiuto", text: `Cartella: Img/${cartella}` }),
       cerca,
       galleria.el,
       el(
@@ -96,7 +96,7 @@ const scegliImmaginiPresenti = async ({
             scelti.map(async (file) => {
               const voce = tutte.find((i) => i.file === file);
               const risposta = await fetch(voce.src);
-              if (!risposta.ok) throw new Error(`Non leggo img/${file}.`);
+              if (!risposta.ok) throw new Error(`Non leggo Img/${file}.`);
               const blob = await risposta.blob();
               return new File([blob], file.split("/").pop(), {
                 type: blob.type,
@@ -137,17 +137,17 @@ const mettiNelCampoFile = (input, files) => {
 };
 // Mette al posto di `rel` un'altra immagine già presente nella stessa cartella, senza copie.
 const usaPresenteAlPosto = async (rel, dopo, filtro) => {
-  const cartella = rel.slice("img/".length, rel.lastIndexOf("/") + 1);
+  const cartella = rel.slice("Img/".length, rel.lastIndexOf("/") + 1);
   const [scelta] = await scegliImmaginiPresenti({
     cartella,
     soloQui: true,
     soloPercorsi: true,
-    filtro: (f) => `img/${f}` !== rel && (!filtro || filtro(f)),
+    filtro: (f) => `Img/${f}` !== rel && (!filtro || filtro(f)),
   });
   if (!scelta) return;
   const r = await api("/api/gestione/immagini/usa", {
     rel,
-    con: `img/${scelta}`,
+    con: `Img/${scelta}`,
   });
   avvisa(r.ok ? r.messaggio : r.errore, !r.ok);
   if (r.ok && dopo) await dopo();

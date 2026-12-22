@@ -25,7 +25,7 @@ const baLeggiFile = (file) =>
   });
 const baNomeFile = (url) => decodeURIComponent(String(url).split("/").pop());
 const baSottopercorso = (url) =>
-  decodeURIComponent(String(url).replace(/^\/img\/Bici\//i, ""));
+  decodeURIComponent(String(url).replace(/^\/Img\/Bici\//i, ""));
 // Immagine vera se il file esiste, altrimenti un riquadro con l'icona.
 const baImmagine = (immagine, classe, alt) => {
   const segnaposto = () =>

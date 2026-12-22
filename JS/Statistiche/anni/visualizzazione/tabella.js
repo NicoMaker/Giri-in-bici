@@ -8,7 +8,7 @@ const renderDataTable = (mesi, chilometri, percentuali) => {
     <thead>
     <tr class="grassetto">
       <th>Mese</th>
-      <th>Distanza (km) <img src="/img/Icons/traguardo.png" alt="traguardo"></th>
+      <th>Distanza (km) <img src="/Img/Icons/traguardo.png" alt="traguardo"></th>
       <th>Percentuale sull'anno</th>
     </tr>
     </thead>

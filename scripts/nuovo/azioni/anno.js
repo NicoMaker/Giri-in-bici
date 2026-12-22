@@ -25,7 +25,7 @@ const applicaAnno = (piano, d) => {
   const img = cartellaImg();
   const cartellaIcone = `${img}/Statistiche/Anni`;
   const linkIcona =
-    /(<link\s+rel="icon"\s+href="\/img\/Statistiche\/Anni\/)[^"]+(")/i;
+    /(<link\s+rel="icon"\s+href="\/Img\/Statistiche\/Anni\/)[^"]+(")/i;
   if (!linkIcona.test(nuovoHtml))
     throw new Error(
       `Nel modello ${modello} non trovo il link dell'icona dell'anno.`,

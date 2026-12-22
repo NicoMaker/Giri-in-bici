@@ -17,7 +17,7 @@ window.GraficoTotaleMensile = window.GraficoTotaleMensile || {};
   ) => `
     <a href="StoricoMensile.html">
       <div class="colore">
-        <p class="misuracolore">Totale km ${formatItalianNumber(totale)} <img src="/img/Icons/traguardo.png"></p>
+        <p class="misuracolore">Totale km ${formatItalianNumber(totale)} <img src="/Img/Icons/traguardo.png"></p>
         <p class="misuracolore">km medi per mese ${mediaComplessiva}</p>
         <p class="misuracolore">Totale corse ${totaleCorse == null ? "n/d" : formatItalianNumber(totaleCorse)}</p>
         <p class="misuracolore">Medie corse per mese (12 mesi) ${mediacorse}</p>

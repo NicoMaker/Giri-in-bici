@@ -1,4 +1,4 @@
-// Sezione BICI: json/Bici/bici.json + immagini in img/Bici/.
+// Sezione BICI: json/Bici/bici.json + immagini in Img/Bici/.
 // Si gestiscono da qui: le bici (crea, modifica, elimina, con la loro foto), la foto e la frase
 // della schermata iniziale, le categorie (Mountain bike, Bici da corsa, ...) e le immagini
 // d'intestazione di ogni categoria. Ogni scrittura (JSON + immagini) passa da scriviTransazione:
@@ -6,7 +6,7 @@
 // Nota: questo file fa parte dello stesso modulo di archivio-giri.js, quindi i nomi
 // sono tutti con prefisso "bici" per non scontrarsi con gli altri file.
 const FILE_BICI = "json/Bici/bici.json";
-const CARTELLA_IMG_BICI = "img/Bici";
+const CARTELLA_IMG_BICI = "Img/Bici";
 const MAX_IMMAGINE_BICI = 50 * 1024 * 1024;
 const BICI_ICONE = [
   "bici",
@@ -94,12 +94,12 @@ const biciScrivi = (dati, modifiche = new Map()) => {
 const biciUrlValido = (url) => {
   const u = String(url || "");
   return (
-    /^\/img\/Bici\/[^\0]+\.(?:png|jpe?g|webp|gif)$/i.test(u) &&
+    /^\/Img\/Bici\/[^\0]+\.(?:png|jpe?g|webp|gif)$/i.test(u) &&
     !u.split("/").includes("..")
   );
 };
-const biciPercorso = (url) => `img/${String(url).slice("/img/".length)}`;
-const biciUrl = (rel) => `/img/${rel.slice("img/".length)}`;
+const biciPercorso = (url) => `Img/${String(url).slice("/Img/".length)}`;
+const biciUrl = (rel) => `/Img/${rel.slice("Img/".length)}`;
 const biciRiferimenti = (dati) => {
   const r = new Map();
   const aggiungi = (u) => {

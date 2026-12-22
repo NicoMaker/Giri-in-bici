@@ -90,7 +90,7 @@ const stampaDati = (
 
   document.getElementById("km").innerHTML = `
     <div class="colore">
-      <p class="misuracolore">Totale km ${formattedTotalKm} <img src="/img/Icons/traguardo.png" alt="Icona traguardo"></p>
+      <p class="misuracolore">Totale km ${formattedTotalKm} <img src="/Img/Icons/traguardo.png" alt="Icona traguardo"></p>
       <p class="misuracolore">km medi per giro ${avgKmPerRace}</p>
       <p class="misuracolore">Media km per mese ${avgKmPerMonth}</p>
       <p class="misuracolore">km medi per anno ${avgKmPerYear}</p>

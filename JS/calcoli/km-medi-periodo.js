@@ -67,7 +67,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("km").innerHTML = `
       <div class="colore">
         <p class="misuracolore">Totale km percorsi ${formattedTotalKm}
-          <img src="/img/Icons/traguardo.png" alt="Icona traguardo">
+          <img src="/Img/Icons/traguardo.png" alt="Icona traguardo">
         </p>
         <p class="misuracolore">Totale corse ${formatItalianNumber(totalRaces)}</p> 
         <p class="misuracolore">Media km percorsi ${mediaValue}</p>

@@ -65,9 +65,9 @@ window.StatGenerali = window.StatGenerali || {};
               return `
             <div class="Statistiche">
               <a href="Statistiche/Anni/${entry.year}.html">
-                <img class="immaginestagione" src="/img/Icons/Statistiche.png">
+                <img class="immaginestagione" src="/Img/Icons/Statistiche.png">
                 <p class="titoli">Statistiche ${entry.year}</p>
-                <p class="misuracolore">km totali ${formatItalianNumber(entry.km)} <img src="/img/Icons/traguardo.png">
+                <p class="misuracolore">km totali ${formatItalianNumber(entry.km)} <img src="/Img/Icons/traguardo.png">
                   ${Variazioni.badgeVariazione(percKm, "vs anno prec.")}
                 </p>
                 <p class="misuracolore">Percentuale periodo ${avgValues[globalIndex]} %</p>

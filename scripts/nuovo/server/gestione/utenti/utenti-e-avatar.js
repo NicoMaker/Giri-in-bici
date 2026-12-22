@@ -6,7 +6,7 @@ const avatarUtente = (u) => {
   if (!fs.existsSync(completo)) return { avatarSrc: "", avatarMancante: true };
   const v = Math.round(fs.statSync(completo).mtimeMs);
   return {
-    avatarSrc: `/img/About_US/${encodeURIComponent(file)}?v=${v}`,
+    avatarSrc: `/Img/About_US/${encodeURIComponent(file)}?v=${v}`,
     avatarMancante: false,
   };
 };
@@ -65,7 +65,7 @@ const salvaUtente = (body) => {
     messaggio: prima >= 0 ? "Utente modificato." : "Utente aggiunto.",
   };
 };
-// Salva l'immagine di un utente in img/About_US/Avatar<username>.<ext> e restituisce il nome del file.
+// Salva l'immagine di un utente in Img/About_US/Avatar<username>.<ext> e restituisce il nome del file.
 // Il tipo si riconosce dai byte del file (non dal nome): accetto solo PNG, JPG e WebP fino a 50 MB.
 const estensioneAvatar = (buffer) => {
   if (!Buffer.isBuffer(buffer) || buffer.length < 12)

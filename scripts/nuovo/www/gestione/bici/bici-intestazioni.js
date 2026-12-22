@@ -123,9 +123,9 @@ const baScegliUrl = async (multiplo, escludi = []) => {
     multiplo,
     soloPercorsi: true,
     cartella: "Bici/Intestazione/",
-    filtro: (f) => !escludi.includes(`/img/${f}`),
+    filtro: (f) => !escludi.includes(`/Img/${f}`),
   });
-  return scelte.map((f) => `/img/${f}`);
+  return scelte.map((f) => `/Img/${f}`);
 };
 const baRinomina = async (url) => {
   if (await rinominaImmaginePresente(url.slice(1))) {

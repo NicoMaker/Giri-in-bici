@@ -90,12 +90,12 @@ window.Stagioni = window.Stagioni || {};
     return `
     <div class="${season.containerClass}">
       <a href="${season.link}">
-        <img class="${season.imgClass}" src="/img/Icons/${season.icon}" alt="" onerror="this.style.display='none'">
+        <img class="${season.imgClass}" src="/Img/Icons/${season.icon}" alt="" onerror="this.style.display='none'">
         <p class="contornostagione misuracolore"><strong>${season.name}</strong></p>
         
         <p class="misuracolore">
           km totali ${formatItalianNumber(totalKm)}
-          <img src="/img/Icons/traguardo.png" onerror="this.style.display='none'">
+          <img src="/Img/Icons/traguardo.png" onerror="this.style.display='none'">
           ${prevSeason ? Variazioni.badgeVariazione(percKm, etichetta) : ""}
         </p>
         

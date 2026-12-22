@@ -49,7 +49,7 @@ const biciEliminaOrfane = (urls, dati) => {
     if (fs.existsSync(file)) {
       fs.rmSync(file, { force: true });
       eliminate += 1;
-      // se la cartella (sotto img/Bici) è rimasta vuota la tolgo
+      // se la cartella (sotto Img/Bici) è rimasta vuota la tolgo
       const cartella = path.dirname(file);
       if (
         cartella !== assoluto(CARTELLA_IMG_BICI) &&

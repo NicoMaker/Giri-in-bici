@@ -4,7 +4,7 @@
 // Tutti i nomi iniziano con "imm" perché il file fa parte dello stesso modulo di bici.js.
 const IMM_IMMAGINE = /\.(?:png|jpe?g|webp|gif)$/i;
 const IMM_TESTO = /\.(?:html|json|js|css)$/i;
-const IMM_ESCLUSE = new Set([".git", "node_modules", "scripts", "img", "img"]);
+const IMM_ESCLUSE = new Set([".git", "node_modules", "scripts", "Img", "Img"]);
 
 // Tutti i file di testo del sito dove può comparire un'immagine (html, json, js, css).
 const immTesti = (cartella = RADICE, trovati = []) => {
@@ -17,13 +17,13 @@ const immTesti = (cartella = RADICE, trovati = []) => {
   }
   return trovati;
 };
-// Come si può scrivere il percorso nei file del sito: con e senza codifica (spazi), sempre dopo "img/".
+// Come si può scrivere il percorso nei file del sito: con e senza codifica (spazi), sempre dopo "Img/".
 const immForme = (rel) => {
-  const sotto = rel.slice("img/".length);
+  const sotto = rel.slice("Img/".length);
   return [...new Set([sotto, encodeURI(sotto)])];
 };
 const immUsi = (rel, testi) => {
-  const forme = immForme(rel).map((s) => `img/${s}`.toLowerCase());
+  const forme = immForme(rel).map((s) => `Img/${s}`.toLowerCase());
   return testi
     .filter((t) => forme.some((f) => t.testo.includes(f)))
     .map((t) => t.file);
@@ -49,7 +49,7 @@ const immGruppi = () => {
   const stagioni = new Set(
     Object.values(STAGIONI).map((s) => s.cartella.toLowerCase()),
   );
-  const radice = immFileCartella("img");
+  const radice = immFileCartella("Img");
   const eCopertina = (rel) => stagioni.has(path.parse(rel).name.toLowerCase());
   return [
     {
@@ -63,10 +63,10 @@ const immGruppi = () => {
       id: "statistiche",
       titolo: "Statistiche: logo e icone degli anni",
       descrizione:
-        "Il logo della pagina Statistiche e l'icona di ogni anno (img/Statistiche/Anni).",
+        "Il logo della pagina Statistiche e l'icona di ogni anno (Img/Statistiche/Anni).",
       file: [
-        ...immFileCartella("img/Statistiche"),
-        ...immFileCartella("img/Statistiche/Anni"),
+        ...immFileCartella("Img/Statistiche"),
+        ...immFileCartella("Img/Statistiche/Anni"),
       ],
     },
     {
@@ -80,7 +80,7 @@ const immGruppi = () => {
 
 const immScheda = (rel, testi) => {
   const stato = fs.statSync(assoluto(rel));
-  const url = `/img/${rel.slice("img/".length)}`;
+  const url = `/Img/${rel.slice("Img/".length)}`;
   return {
     rel,
     url,

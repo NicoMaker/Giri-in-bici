@@ -24,7 +24,7 @@ const nomeFileImmagine = (nome, estensioni = ESTENSIONI_IMMAGINE) => {
     throw new Error("Nome del file immagine non valido.");
   return t;
 };
-const cartellaImmagini = () => (fs.existsSync(assoluto("img")) ? "img" : "img");
+const cartellaImmagini = () => (fs.existsSync(assoluto("Img")) ? "Img" : "Img");
 
 // File immagine di una cartella (percorso relativo alla radice), in ordine naturale.
 const elencaImmaginiCartella = (
@@ -59,7 +59,7 @@ const trovaImmagineIdentica = (
   return null;
 };
 
-// ---------- avatar (img/About_US) ----------
+// ---------- avatar (Img/About_US) ----------
 const utentiCheUsanoAvatar = (file, tranne) =>
   leggiUtenti()
     .filter((u) => u.avatar === file && u.username !== tranne)
@@ -72,7 +72,7 @@ const avatarPresenti = () =>
     );
     return {
       file,
-      src: `/img/About_US/${encodeURIComponent(file)}?v=${v}`,
+      src: `/Img/About_US/${encodeURIComponent(file)}?v=${v}`,
       usatoDa: utentiCheUsanoAvatar(file),
     };
   });
@@ -112,7 +112,7 @@ const eliminaAvatarFile = ({ file, tranne }) => {
   };
 };
 
-// ---------- foto dei periodi (img/<Stagione>/<periodo>) ----------
+// ---------- foto dei periodi (Img/<Stagione>/<periodo>) ----------
 const FOTO_JPG = /\.jpe?g$/i;
 const datiPeriodoFoto = (stagione, periodo) => {
   const s = STAGIONI[String(stagione || "")];
@@ -125,6 +125,6 @@ const datiPeriodoFoto = (stagione, periodo) => {
     s,
     pagina: `${s.cartella}/${periodo}.html`,
     cartella: `${cartellaImmagini()}/${s.cartella}/${periodo}`,
-    base: `/img/${s.cartella}/${periodo}`,
+    base: `/Img/${s.cartella}/${periodo}`,
   };
 };

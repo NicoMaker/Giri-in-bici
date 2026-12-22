@@ -5,7 +5,7 @@
   if (!nodi.length) return;
   const crea = (b) => {
     const img = document.createElement("img");
-    img.src = `/img/Icons/Bandiere/${encodeURIComponent(b.file)}`;
+    img.src = `/Img/Icons/Bandiere/${encodeURIComponent(b.file)}`;
     img.alt = b.nome;
     img.title = b.nome;
     img.style.cssText =

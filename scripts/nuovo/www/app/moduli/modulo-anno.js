@@ -53,7 +53,7 @@ moduli.anno = () => {
       "Facoltativa: se la salti la creo io, con l'anno scritto sul colore scelto.",
   });
   const mese = sezionePrimoMese();
-  // Icone già presenti in img/Statistiche/Anni: se ne scegli una la uso così com'è (nessuna copia).
+  // Icone già presenti in Img/Statistiche/Anni: se ne scegli una la uso così com'è (nessuna copia).
   // Se non c'è nulla di adatto: carichi la tua oppure la creo io con l'anno scritto sul colore.
   let voci = [];
   let automatica = true; // la scelta l'ho fatta io (file con il nome dell'anno)
@@ -63,7 +63,7 @@ moduli.anno = () => {
         if (voce.file === prima)
           Object.assign(voce, { file: v.file, src: v.src });
     },
-    vuoto: "Nessuna icona in img/Statistiche/Anni.",
+    vuoto: "Nessuna icona in Img/Statistiche/Anni.",
     onCambio: () => {
       automatica = false;
     },
@@ -99,7 +99,7 @@ moduli.anno = () => {
       { class: "campo pieno" },
       el("span", {
         class: "etichetta",
-        text: "Icona già presente in img/Statistiche/Anni (facoltativa)",
+        text: "Icona già presente in Img/Statistiche/Anni (facoltativa)",
       }),
       galleria.el,
       el("small", {

@@ -130,11 +130,11 @@ const eliminaCategoriaBici = (d) => {
   };
 };
 
-// Un'immagine già presente in img/Bici, da usare così com'è.
+// Un'immagine già presente in Img/Bici, da usare così com'è.
 const biciUrlPresente = (url) => {
   const u = String(url || "");
   if (!biciUrlValido(u) || !fs.existsSync(assoluto(biciPercorso(u))))
-    throw new Error("Immagine non trovata in img/Bici.");
+    throw new Error("Immagine non trovata in Img/Bici.");
   return u;
 };
 // Cambia un'immagine d'intestazione restando al suo posto: con una già presente (d.nuovoUrl,

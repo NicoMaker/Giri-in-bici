@@ -8,7 +8,7 @@ const fs = require("fs");
 const path = require("path");
 const { RADICE } = require("../../base/impostazioni");
 
-const CARTELLE = ["img", "json"];
+const CARTELLE = ["Img", "json"];
 const ATTESA_MS = 250; // raggruppa più modifiche ravvicinate in un solo avviso
 const CONTROLLO_MS = 3000; // rete di sicurezza se fs.watch non vede una modifica
 const BATTITO_MS = 20000; // tiene viva la connessione
@@ -55,7 +55,7 @@ const visita = (cartella, trovati) => {
 };
 
 const area = (rel) => {
-  if (/^img\/Icons\/Bandiere\//i.test(rel) || /^json\/Bandiere-/i.test(rel))
+  if (/^Img\/Icons\/Bandiere\//i.test(rel) || /^json\/Bandiere-/i.test(rel))
     return "bandiere";
   if (/^(img|json)\/About_US\//i.test(rel)) return "utenti";
   if (/^(img|json)\/Bici\//i.test(rel)) return "bici";

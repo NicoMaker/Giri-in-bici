@@ -94,7 +94,7 @@ const applicaFoto = (piano, d) => {
   const r2 = `${r1}  `;
   const r3 = `${r2}  `;
   const blocchi = daAggiungere.map((nome) => {
-    const src = `/img/${s.cartella}/${periodo}/${encodeURIComponent(nome)}`;
+    const src = `/Img/${s.cartella}/${periodo}/${encodeURIComponent(nome)}`;
     const numero = nome.replace(/\.jpe?g$/i, "");
     return [
       `${r1}<a`,

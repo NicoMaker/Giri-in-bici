@@ -44,7 +44,7 @@ const imBottoneFile = (
   );
 };
 const imPercorso = (url) =>
-  url ? decodeURIComponent(String(url)).replace(/^\/img\//i, "img/") : "";
+  url ? decodeURIComponent(String(url)).replace(/^\/Img\//i, "Img/") : "";
 
 // ---------- Madonnina in Bici ----------
 const imDisegnaMadonnina = () => {

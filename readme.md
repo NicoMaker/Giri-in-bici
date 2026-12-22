@@ -133,7 +133,7 @@ Se preferisci non usare il server, tutto si può fare modificando direttamente i
    - Crea un nuovo file JSON per l'anno nella cartella: [`json/Statistiche/anni/`](json/Statistiche/anni/) con il nome del nuovo anno.
 
 3. **Aggiornare le Immagini**
-   - Aggiungi l'icona (favicon) dell'anno in [`Img/Statistiche/Anni/`](img/Statistiche/Anni/) con il nome del nuovo anno (`<anno>.jpg`), e verifica che il link `rel="icon"` della pagina punti a quel file. Con lo script guidato lo fa in automatico.
+   - Aggiungi l'icona (favicon) dell'anno in [`Img/Statistiche/Anni/`](Img/Statistiche/Anni/) con il nome del nuovo anno (`<anno>.jpg`), e verifica che il link `rel="icon"` della pagina punti a quel file. Con lo script guidato lo fa in automatico.
 
 4. **Aggiornare il File di Storia Generale**
    - Tutte le pagine di Statistiche (Statistiche, Statistiche Totali, Statistiche Mensili, Storico Mensile) leggono ora un unico file: [`json/Statistiche/History/Storico.json`](json/Statistiche/History/Storico.json).
@@ -169,7 +169,7 @@ Le bandiere si inseriscono a mano così:
 
    ```html
    Da Tarvisio a Bled
-   <img src="/img/Icons/Bandiere/Slovenia.png" alt="Slovenia" />
+   <img src="/Img/Icons/Bandiere/Slovenia.png" alt="Slovenia" />
    ```
 
 4. Le pagine **Giri** e **About us** leggono `json/Bandiere-personalizzate.json` e mostrano da sole le bandiere registrate: la voce nel file di riferimento è quindi **obbligatoria** anche senza server.

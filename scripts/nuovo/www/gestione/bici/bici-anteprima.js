@@ -53,7 +53,7 @@ $("#bk-galleria").replaceChildren(baGalleriaBici.el);
 // Mostra le immagini della cartella della categoria scelta (più quella già scelta, sempre visibile).
 const baDisegnaGalleriaBici = () => {
   const cat = baDati.categorie.find((c) => c.id === $("#bk-tipo").value);
-  const cartella = cat ? `/img/Bici/${cat.cartella}/`.toLowerCase() : "";
+  const cartella = cat ? `/Img/Bici/${cat.cartella}/`.toLowerCase() : "";
   const scelta = $("#bk-presenti").value;
   const tutte = $("#bk-tutte").checked;
   const voci = baDati.immaginiPresenti

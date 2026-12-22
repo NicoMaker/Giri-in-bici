@@ -1,5 +1,5 @@
-// ---------- foto dei periodi (img/<Stagione>/<periodo>/) e caricamento della sezione ----------
-// Le foto nuove vanno nella cartella del periodo scelto (es. Estate 2020 -> img/Estate/2020/):
+// ---------- foto dei periodi (Img/<Stagione>/<periodo>/) e caricamento della sezione ----------
+// Le foto nuove vanno nella cartella del periodo scelto (es. Estate 2020 -> Img/Estate/2020/):
 // se la cartella non c'è la crea il server, e la galleria della pagina del periodo si aggiorna da sola.
 let imPeriodi = [];
 const imScelta = () => ({
@@ -77,7 +77,7 @@ const imCaricaFoto = async () => {
                         r.foto.some(
                           (x) =>
                             !x.inGalleria &&
-                            `${r.cartella}/${x.file}` === `img/${p}`,
+                            `${r.cartella}/${x.file}` === `Img/${p}`,
                         ),
                     ),
                   )
@@ -195,8 +195,8 @@ const imScegliFotoPresenti = async () => {
     multiplo: true,
     soloPercorsi: true,
     soloQui: true,
-    cartella: r.cartella.slice("img/".length) + "/",
-    filtro: (f) => libere.has(`img/${f}`),
+    cartella: r.cartella.slice("Img/".length) + "/",
+    filtro: (f) => libere.has(`Img/${f}`),
   });
   if (scelte.length)
     await imMettiInGalleria(scelte.map((f) => f.split("/").pop()));

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Controlla che ogni riferimento locale (HTML, CSS, import JS, percorsi
-// json/img/js scritti nel codice) punti a un file che esiste DAVVERO,
+// json/Img/js scritti nel codice) punti a un file che esiste DAVVERO,
 // maiuscole comprese: su Windows/macOS un percorso sbagliato di
 // maiuscole funziona, su Linux (Netlify, GitHub Pages) dà 404.
 //

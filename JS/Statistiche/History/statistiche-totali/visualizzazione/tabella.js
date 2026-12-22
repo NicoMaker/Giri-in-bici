@@ -13,7 +13,7 @@ window.GraficoTotale = window.GraficoTotale || {};
       <thead>
       <tr class="grassetto">
         <th>Mese</th>
-        <th>Distanza (km) <img src="/img/Icons/traguardo.png"></th>
+        <th>Distanza (km) <img src="/Img/Icons/traguardo.png"></th>
         <th>Percentuale sul totale</th>
        </tr>
        </thead>

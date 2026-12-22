@@ -38,7 +38,7 @@ const disegnaUtenti = () => {
                         "span",
                         {
                           class: `ride-tag ${u.avatarMancante ? "tag-avviso" : ""}`,
-                          title: `img/About_US/${u.avatar}`,
+                          title: `Img/About_US/${u.avatar}`,
                         },
                         ico(u.avatarMancante ? "alert" : "image"),
                         u.avatarMancante ? "Avatar non trovato" : u.avatar,
@@ -114,7 +114,7 @@ const disegnaUtenti = () => {
               u.avatar && !u.avatarMancante
                 ? baBottone("edit", "Modifica nome", async () => {
                     if (
-                      await rinominaImmaginePresente(`img/About_US/${u.avatar}`)
+                      await rinominaImmaginePresente(`Img/About_US/${u.avatar}`)
                     )
                       await dopoModifica();
                   })

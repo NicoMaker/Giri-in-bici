@@ -1,12 +1,12 @@
-// ---------- cambiare nome a una qualsiasi immagine di img/ ----------
+// ---------- cambiare nome a una qualsiasi immagine di Img/ ----------
 // L'estensione resta la stessa; i riferimenti nel sito (anche l'avatar in Users.json)
 // vengono aggiornati nella stessa transazione. Le bandiere si rinominano dalla loro sezione.
 const rinominaImmagine = (d) => {
   d = d || {};
-  const file = String(d.rel || "").replace(/^img\//, "");
+  const file = String(d.rel || "").replace(/^Img\//, "");
   if (!tutteLeImmagini().immagini.some((i) => i.file === file))
     throw new Error("Immagine non trovata.");
-  const rel = `img/${file}`;
+  const rel = `Img/${file}`;
   if (path.posix.dirname(rel) === CARTELLA_BANDIERE)
     throw new Error(
       "Il nome di una bandiera non si può cambiare qui: usa la sezione Bandiere.",
@@ -41,7 +41,7 @@ Object.assign(module.exports, { rinominaImmagine });
 // che da `rel` passano a `con` (stessa cartella). La vecchia immagine resta disponibile.
 const usaImmaginePresente = (d) => {
   d = d || {};
-  const tutte = new Set(tutteLeImmagini().immagini.map((i) => `img/${i.file}`));
+  const tutte = new Set(tutteLeImmagini().immagini.map((i) => `Img/${i.file}`));
   const rel = String(d.rel || "");
   const con = String(d.con || "");
   if (!tutte.has(rel) || !tutte.has(con))

@@ -41,7 +41,7 @@
     $("#im-tutte-lista").replaceChildren(...viste.map(scheda));
   };
   const scheda = (i) => {
-    const rel = `img/${i.file}`;
+    const rel = `Img/${i.file}`;
     const azione = (testo, onclick) =>
       el("button", { type: "button", class: "btn", text: testo, onclick });
     const sostituisci = async (file) => {

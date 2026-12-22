@@ -16,7 +16,7 @@ const gestisci = async (req, res) => {
     });
     return res.end(contenuto);
   }
-  if (req.method === "GET" && url.pathname.startsWith("/img/")) {
+  if (req.method === "GET" && url.pathname.startsWith("/Img/")) {
     const file = percorsoImmagine(url.pathname);
     if (!file) {
       res.writeHead(404);

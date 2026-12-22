@@ -51,7 +51,7 @@ class TeamManager {
 
   createTeamMemberCard(user) {
     const avatarHtml = user.avatar
-      ? `<img src="/img/About_US/${user.avatar}" alt="Avatar ${user.name}" />`
+      ? `<img src="/Img/About_US/${user.avatar}" alt="Avatar ${user.name}" />`
       : "";
     const descriptionHtml = user.description
       ? `<p>${user.description}</p>`

@@ -38,7 +38,7 @@ const costruisciGalleria = (html, s, periodo, nomi) => {
   const r1 = `${rientroDiv}  `;
   const r2 = `${r1}  `;
   const blocchi = nomi.map((nome) => {
-    const src = `/img/${s.cartella}/${periodo}/${encodeURIComponent(nome)}`;
+    const src = `/Img/${s.cartella}/${periodo}/${encodeURIComponent(nome)}`;
     return [
       `${r1}<a`,
       `${r2}class="shot"`,

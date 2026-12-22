@@ -5,7 +5,7 @@ galleriaAvatar = galleriaImmagini({
     await caricaAvatarPresenti();
     await dopoModifica();
   },
-  vuoto: "Nessuna immagine in img/About_US: caricane una qui sopra.",
+  vuoto: "Nessuna immagine in Img/About_US: caricane una qui sopra.",
   onCambio: ([file]) => {
     // Scegliere (o togliere la scelta) cambia solo il nome file: non si carica e non si copia nulla.
     azzeraAvatarScelto();

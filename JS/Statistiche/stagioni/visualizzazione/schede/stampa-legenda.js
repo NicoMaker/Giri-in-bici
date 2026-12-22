@@ -81,7 +81,7 @@ window.Stagioni = window.Stagioni || {};
       <div class="colore">
         <p class="misuracolore">
           Totale km percorsi ${formatItalianNumber(data.totale)}
-          <img src="/img/Icons/traguardo.png" onerror="this.style.display='none'">
+          <img src="/Img/Icons/traguardo.png" onerror="this.style.display='none'">
         </p>
         <p class="misuracolore">Media km per stagione ${data.avgmediastagione}</p>
         <p class="misuracolore">Media km per periodo ${data.avgperiod}</p>

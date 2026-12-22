@@ -1,4 +1,4 @@
-// ---------- bandiere: creare, sostituire ed eliminare le immagini (img/Icons/Bandiere/<Nome>.<ext>) ----------
+// ---------- bandiere: creare, sostituire ed eliminare le immagini (Img/Icons/Bandiere/<Nome>.<ext>) ----------
 const MAX_BANDIERA_MB = 50;
 let bandieraFile = null;
 let bandieraUrlLocale = null;
@@ -21,7 +21,7 @@ const selezioneBandiere = creaSelezione({
     const nomi = codici.map(
       (c) => (paesi.find((p) => p.codice === c) || { nome: c }).nome,
     );
-    return `${nomi.join(", ")}: verranno tolte dal catalogo e i file cancellati da img/Icons/Bandiere. Quelle ancora usate nei giri restano.`;
+    return `${nomi.join(", ")}: verranno tolte dal catalogo e i file cancellati da Img/Icons/Bandiere. Quelle ancora usate nei giri restano.`;
   },
   ridisegna: () => disegnaBandiere(),
 });
@@ -54,7 +54,7 @@ const percorsoBandiera = () => {
       tipo === "image/jpeg" ? "jpg" : tipo === "image/webp" ? "webp" : "png";
   }
   $("#b-percorso").textContent = cartella
-    ? `Verrà salvata in img/Icons/Bandiere/${cartella}.${estensione}`
+    ? `Verrà salvata in Img/Icons/Bandiere/${cartella}.${estensione}`
     : "Il file prende il nome che scrivi qui.";
 };
 const scegliFileBandiera = (file) => {
