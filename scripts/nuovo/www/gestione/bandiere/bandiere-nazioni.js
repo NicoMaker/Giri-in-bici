@@ -22,11 +22,6 @@
     const esito = await api("/api/gestione/nazioni");
     if (esito?.ok) nazioni = esito.nazioni;
   };
-  const chiudi = () => {
-    lista.hidden = true;
-    attiva = -1;
-    campo.setAttribute("aria-expanded", "false");
-  };
   // Avviso sotto il campo: vale solo per quello che c'è scritto adesso.
   const avviso = (testo) => {
     $("#b-avviso").textContent = testo;
@@ -60,7 +55,7 @@
   const scegli = (n) => {
     campo.value = n.nome;
     campo.dispatchEvent(new Event("input")); // aggiorna codice ISO e percorso
-    chiudi();
+    mostra(); // l'elenco resta aperto sulla nazione scelta
   };
   const mostra = () => {
     // Se il nome è già completo mostro di nuovo tutto l'elenco, lì posizionato.
@@ -72,19 +67,20 @@
       .filter((n) => semplice(n.nome).includes(q) || semplice(n.codice) === q)
       .sort((a, b) => inizia(a) - inizia(b) || a.nome.localeCompare(b.nome));
     attiva = -1;
+    const dove = lista.scrollTop;
     lista.replaceChildren(
       ...trovate.map((n) => {
         const usata = !libera(n);
         const voce = el(
           "span",
-          { role: "option", "aria-disabled": String(usata) },
+          { role: "option", "aria-selected": String(n === scelta) },
           el("span", { text: n.nome }),
           el("small", { text: usata ? "già presente" : n.codice }),
         );
         // mousedown: scelgo prima che il campo perda il focus
         voce.addEventListener("mousedown", (e) => {
           e.preventDefault();
-          if (!usata) scegli(n);
+          scegli(n); // se ha già una bandiera compare l'avviso
         });
         voce.addEventListener("click", (e) => e.preventDefault());
         return voce;
@@ -96,17 +92,16 @@
       );
     lista.hidden = false;
     campo.setAttribute("aria-expanded", "true");
-    lista.scrollTop = 0;
-    if (scelta) {
-      const voce = lista.children[trovate.indexOf(scelta)];
-      lista.scrollTop = voce.offsetTop - lista.offsetTop;
-    }
+    lista.scrollTop = scelta ? dove : 0;
+    if (scelta)
+      lista.children[trovate.indexOf(scelta)].scrollIntoView({
+        block: "nearest",
+      });
   };
 
   lista.addEventListener("mousedown", (e) => e.preventDefault());
   campo.addEventListener("focus", async () => {
     await carica();
-    if (document.activeElement === campo && !campo.value) mostra();
   });
   campo.addEventListener("input", (e) => {
     if (e.isTrusted) mostra();
@@ -115,7 +110,6 @@
   campo.addEventListener("click", mostra);
   // Basta l'inizio del nome: se è uno solo lo completo.
   campo.addEventListener("blur", () => {
-    chiudi();
     const q = semplice(campo.value);
     if (q.length < 2 || nazioni.some((n) => semplice(n.nome) === q)) return;
     const trovate = nazioni.filter(
@@ -124,11 +118,7 @@
     if (trovate.length === 1) scegli(trovate[0]);
   });
   campo.addEventListener("keydown", (e) => {
-    if (lista.hidden) {
-      if (e.key === "ArrowDown") mostra();
-      return;
-    }
-    const voci = [...lista.querySelectorAll('[aria-disabled="false"]')];
+    const voci = [...lista.querySelectorAll('[role="option"]')];
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
       if (!voci.length) return;
@@ -142,20 +132,19 @@
       );
       voci[attiva].scrollIntoView({ block: "nearest" });
     } else if (e.key === "Enter" && voci.length) {
+      // Nome già completo: Invio salva come al solito.
+      const completo = nazioni.some(
+        (n) => semplice(n.nome) === semplice(campo.value),
+      );
+      if (attiva < 0 && completo) return;
       e.preventDefault();
       (voci[attiva] || voci[0]).dispatchEvent(new MouseEvent("mousedown"));
-    } else if (e.key === "Escape") {
-      e.preventDefault(); // chiude l'elenco, non la finestra
-      e.stopPropagation();
-      chiudi();
     }
   });
   $("#b-salva").addEventListener("click", controlla);
 
   // Codice ISO scritto a mano: compare il nome della nazione.
   const iso = $("#b-iso");
-  iso.addEventListener("focus", () => iso.select());
-  iso.addEventListener("click", () => setTimeout(() => iso.select()));
   iso.addEventListener("input", async () => {
     await carica();
     const codice = iso.value.trim().toUpperCase();
@@ -163,12 +152,12 @@
     if (n) {
       scegli(n);
       iso.value = n.codice;
-      iso.select(); // così il prossimo codice sostituisce questo
       return;
     }
     // Codice incompleto o sconosciuto: il nome di prima non vale più.
     campo.value = "";
     controlla();
+    mostra();
     if (codice.length === 2) avviso(`Codice ${codice} sconosciuto.`);
   });
   // Se esco con un codice non valido torna quello della nazione scritta.
@@ -220,7 +209,9 @@
     $("#dlg-bandiera").close();
   };
   new MutationObserver(() => {
-    if ($("#dlg-bandiera").open) disegnaGalleria();
+    if (!$("#dlg-bandiera").open) return;
+    disegnaGalleria();
+    carica().then(mostra);
   }).observe($("#dlg-bandiera"), { attributeFilter: ["open"] });
 
   // La stessa finestra si apre anche dalla sezione Immagini.
