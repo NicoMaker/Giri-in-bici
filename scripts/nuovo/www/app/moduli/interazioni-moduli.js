@@ -110,7 +110,10 @@ const mostraSezione = (nome) => {
     if (testata && testata.offsetHeight)
       document.documentElement.style.setProperty(
         "--altezza-testata",
-        `${testata.offsetHeight}px`,
+        // con il menu laterale la testata non copre nulla dall'alto
+        testata.offsetHeight > innerHeight / 2
+          ? "0px"
+          : `${testata.offsetHeight}px`,
       );
     const barra = document.querySelector(
       ".sezione-pagina:not([hidden]) > .barra-sezione",

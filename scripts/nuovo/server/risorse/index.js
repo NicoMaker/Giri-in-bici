@@ -97,6 +97,7 @@ const PACCHETTI = {
       "pagine/immagini.css",
       "componenti/moderno.css",
       "responsive/responsive.css",
+      "componenti/tema-strada.css",
     ],
   },
 };
