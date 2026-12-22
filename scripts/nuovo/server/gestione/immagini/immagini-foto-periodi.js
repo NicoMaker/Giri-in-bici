@@ -70,6 +70,20 @@ const eliminaFotoPeriodo = ({ stagione, periodo, files }) => {
   };
 };
 
+// Sostituisce una foto del periodo: stesso nome, così la galleria della pagina non cambia.
+const sostituisciFotoPeriodo = ({ stagione, periodo, file, nuovo }) => {
+  const d = datiPeriodoFoto(stagione, periodo);
+  const nome = nomeFileImmagine(file, FOTO_JPG);
+  const percorso = assoluto(`${d.cartella}/${nome}`);
+  if (!fs.existsSync(percorso))
+    throw new Error(`Foto non trovata in ${d.cartella}: ${nome}.`);
+  const scelta = biciDecodificaFile(nuovo);
+  if (!["jpg", "jpeg"].includes(scelta.estensione))
+    throw new Error("Per le foto dei periodi serve un'immagine .jpg.");
+  scriviTransazione(new Map([[`${d.cartella}/${nome}`, scelta.buffer]]));
+  return { ok: true, messaggio: `Foto ${nome} sostituita.` };
+};
+
 // ---------- tutte le immagini di img, per sceglierne una già presente ----------
 const tutteLeImmagini = () => {
   const radice = cartellaImmagini();
@@ -101,4 +115,5 @@ Object.assign(module.exports, {
   eliminaAvatarFile,
   fotoPeriodo,
   eliminaFotoPeriodo,
+  sostituisciFotoPeriodo,
 });

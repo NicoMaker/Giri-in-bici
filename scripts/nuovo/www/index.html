@@ -675,30 +675,51 @@
           <input id="b-codice" type="hidden" />
           <div class="griglia">
             <label class="campo pieno"
-              ><span class="etichetta">Nome della bandiera</span
+              ><span class="etichetta">Nazione</span
               ><input
                 id="b-nome"
                 required
                 maxlength="60"
                 autocomplete="off"
-                placeholder="es. Slovenia" /><small
-                class="aiuto"
-                id="b-percorso"
+                role="combobox"
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-controls="b-nazioni"
+                placeholder="Scrivi per cercare, es. Slo" /><span
+                id="b-nazioni"
+                class="nazioni"
+                role="listbox"
+                aria-label="Nazioni"
+                hidden
+              ></span
+              ><small
+                id="b-avviso"
+                class="avviso-nazione"
+                role="alert"
+                hidden
               ></small
+              ><small class="aiuto" id="b-percorso"></small
             ></label>
-            <label class="campo pieno" id="b-iso-campo"
-              ><span class="etichetta">Codice ISO (facoltativo)</span
+            <label class="campo pieno"
+              ><span class="etichetta">Codice ISO</span
               ><input
                 id="b-iso"
-                maxlength="16"
+                maxlength="2"
                 autocomplete="off"
-                placeholder="es. SI — se vuoto uso il nome: SLOVENIA"
+                placeholder="es. SI"
               /><small class="aiuto"
-                >È il codice che scrivi tra graffe nei giri, es. {SI}. Lo puoi
-                cambiare anche dopo: i giri già salvati restano
-                com'erano.</small
+                >Si compila da solo; oppure scrivilo tu e compare la
+                nazione.</small
               ></label
             >
+            <div class="campo pieno" id="b-galleria-campo" hidden>
+              <span class="etichetta">Immagini già nella cartella</span>
+              <div id="b-galleria" class="galleria-bandiere"></div>
+              <small class="aiuto"
+                >Scegli la nazione, poi tocca un'immagine per associarla senza
+                copiarla.</small
+              >
+            </div>
             <div class="campo pieno">
               <span class="etichetta"
                 >Immagine (PNG, JPG o WebP, max 5 MB)</span
@@ -1032,6 +1053,29 @@
             crea il server e le pagine del sito si aggiornano da sole.
           </p>
         </div>
+      </section>
+      <section class="scheda">
+        <h2 data-ico="image">Tutte le immagini</h2>
+        <p class="sotto">
+          Guarda le immagini per stagione o per sezione. Un clic apre quella
+          grande.
+        </p>
+        <div class="filtri-fissi">
+          <label class="campo"
+            ><span class="etichetta">Stagione o sezione</span
+            ><select id="im-tutte-gruppo"></select
+          ></label>
+          <label class="campo"
+            ><span class="etichetta">Anno o cartella</span
+            ><select id="im-tutte-sotto"></select
+          ></label>
+          <label class="campo"
+            ><span class="etichetta">Cerca per nome</span
+            ><input id="im-tutte-cerca" type="search"
+          /></label>
+        </div>
+        <p class="sotto" id="im-tutte-conta" role="status"></p>
+        <div id="im-tutte-lista" class="tutte-griglia"></div>
       </section>
       <section class="scheda">
         <h2 data-ico="image">Madonnina in Bici</h2>

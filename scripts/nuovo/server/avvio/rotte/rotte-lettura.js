@@ -9,5 +9,12 @@ const rotteLettura = async (req, res, url) => {
     return risposto(res, 200, { ok: true, giri: gestione.elencoGiri() });
   if (req.method === "GET" && url.pathname === "/api/gestione/paesi")
     return risposto(res, 200, { ok: true, paesi: gestione.elencoPaesi() });
+  if (req.method === "GET" && url.pathname === "/api/gestione/nazioni")
+    return risposto(res, 200, { ok: true, nazioni: gestione.elencoNazioni() });
+  if (req.method === "GET" && url.pathname === "/api/gestione/bandiere/codice")
+    return risposto(res, 200, {
+      ok: true,
+      codice: gestione.codiceBandiera(url.searchParams.get("nome")),
+    });
   return false;
 };

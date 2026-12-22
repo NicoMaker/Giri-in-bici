@@ -33,8 +33,6 @@ const salvaBandiera = async (e) => {
     );
     url.searchParams.set("nome", nome);
     if (codice) url.searchParams.set("codice", codice);
-    if ($("#b-iso").value.trim())
-      url.searchParams.set("codiceIso", $("#b-iso").value.trim());
     const risposta = await fetch(url, {
       method: "POST",
       headers: {
@@ -70,7 +68,6 @@ $("#nuova-bandiera").addEventListener("click", () => {
 });
 $("#form-bandiera").addEventListener("submit", salvaBandiera);
 $("#b-nome").addEventListener("input", percorsoBandiera);
-$("#b-iso").addEventListener("input", percorsoBandiera);
 $("#b-filtro").addEventListener("input", disegnaBandiere);
 $("#b-file").addEventListener("change", (e) =>
   scegliFileBandiera(e.target.files?.[0]),

@@ -18,7 +18,7 @@ const eliminaBandieraPersonalizzata = (codice) => {
     new Map([
       [
         FILE_BANDIERE_PERSONALIZZATE,
-        formattaJson(archivio.filter((b) => b.codice !== codice)),
+        formattaJson(senzaCodice(archivio.filter((b) => b.codice !== codice))),
       ],
     ]),
   );
@@ -62,7 +62,9 @@ const eliminaBandiere = ({ codici }) => {
     new Map([
       [
         FILE_BANDIERE_PERSONALIZZATE,
-        formattaJson(archivio.filter((b) => !codiciVia.has(b.codice))),
+        formattaJson(
+          senzaCodice(archivio.filter((b) => !codiciVia.has(b.codice))),
+        ),
       ],
     ]),
   );
@@ -101,6 +103,8 @@ module.exports = {
   modificaBandieraPersonalizzata,
   eliminaBandieraPersonalizzata,
   eliminaBandiere,
+  codiceBandiera,
+  elencoNazioni,
   elencoGiri,
   listaStagioni,
   listaPeriodiGestibili,

@@ -51,15 +51,34 @@ const codiceDaNome = (nome) => {
   return c.slice(0, 63).replace(/_+$/g, "") || "BANDIERA";
 };
 
-const bandiereValide = (dati) =>
-  dati.filter(
-    (b) =>
-      b &&
-      RE_CODICE_BANDIERA.test(b.codice) &&
-      typeof b.nome === "string" &&
-      typeof b.file === "string" &&
-      RE_FILE_BANDIERA.test(b.file),
+// Il codice non sta nel catalogo: si ricava dal nome leggendo json/Codici-ISO.json.
+// Se il nome non è uno Stato (es. una regione) vale il nome in maiuscolo.
+const codiceBandiera = (nome) => {
+  const paesi = JSON.parse(
+    fs.readFileSync(path.join(RADICE, "json", "Codici-ISO.json"), "utf8"),
   );
+  const k = codiceDaNome(nomeCartella(nome));
+  const paese = paesi.find((p) =>
+    [p.nome, p.inglese].some((n) => codiceDaNome(nomeCartella(n)) === k),
+  );
+  return paese?.codice || k;
+};
+const elencoNazioni = () =>
+  JSON.parse(
+    fs.readFileSync(path.join(RADICE, "json", "Codici-ISO.json"), "utf8"),
+  ).map(({ codice, nome }) => ({ codice, nome }));
+const senzaCodice = (catalogo) =>
+  catalogo.map(({ codice, sigla, ...resto }) => resto);
+const bandiereValide = (dati) =>
+  dati
+    .filter(
+      (b) =>
+        b &&
+        typeof b.nome === "string" &&
+        typeof b.file === "string" &&
+        RE_FILE_BANDIERA.test(b.file),
+    )
+    .map((b) => ({ ...b, codice: codiceBandiera(b.nome) }));
 const leggiBandierePersonalizzate = () => {
   if (!fs.existsSync(FILE_BANDIERE_PERSONALIZZATE)) return [];
   const dati = JSON.parse(
