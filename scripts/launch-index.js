@@ -79,15 +79,15 @@ function findChromeBinary() {
       ? [
           path.join(
             process.env["ProgramFiles"] || "C:\\Program Files",
-            "Google\\Chrome\\Application\\chrome.exe"
+            "Google\\Chrome\\Application\\chrome.exe",
           ),
           path.join(
             process.env["ProgramFiles(x86)"] || "C:\\Program Files (x86)",
-            "Google\\Chrome\\Application\\chrome.exe"
+            "Google\\Chrome\\Application\\chrome.exe",
           ),
           path.join(
             process.env.LOCALAPPDATA || "",
-            "Google\\Chrome\\Application\\chrome.exe"
+            "Google\\Chrome\\Application\\chrome.exe",
           ),
         ]
       : process.platform === "darwin"
@@ -149,7 +149,7 @@ function waitForDataPortAndOpen(urlsToOpen, attemptsLeft = 30) {
     if (attemptsLeft > 0) {
       setTimeout(
         () => waitForDataPortAndOpen(urlsToOpen, attemptsLeft - 1),
-        500
+        500,
       );
     } else {
       opened = true;
@@ -164,7 +164,11 @@ let webServer = null;
 
 if (target === "gestionale") {
   console.log(`Solo gestionale su ${DATA_URL}`);
-  waitForDataPortAndOpen(openBoth ? [DATA_URL, `http://localhost:${WEB_PORT}/${INDEX_PAGE}`] : DATA_URL);
+  waitForDataPortAndOpen(
+    openBoth
+      ? [DATA_URL, `http://localhost:${WEB_PORT}/${INDEX_PAGE}`]
+      : DATA_URL,
+  );
 } else {
   // 2. Avvia il server statico per l'app web sulla porta 5500
   webServer = http.createServer((req, res) => {
@@ -173,7 +177,9 @@ if (target === "gestionale") {
     if (safePath === "/") safePath = `/${INDEX_PAGE}`;
 
     const filePath = path.join(rootDir, safePath);
-    const rootWithSep = rootDir.endsWith(path.sep) ? rootDir : rootDir + path.sep;
+    const rootWithSep = rootDir.endsWith(path.sep)
+      ? rootDir
+      : rootDir + path.sep;
 
     if (filePath !== rootDir && !filePath.startsWith(rootWithSep)) {
       res.writeHead(403);
