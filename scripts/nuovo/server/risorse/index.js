@@ -67,6 +67,7 @@ const PACCHETTI = {
       "immagini/immagini-foto.js",
       "immagini/icone-anni.js",
       "immagini/immagini-aggiornamento.js",
+      "immagini/immagini-tutte.js",
       "interfaccia/riepilogo.js",
       "interfaccia/esperienza.js",
       "interfaccia/palette-e-stato-server.js",

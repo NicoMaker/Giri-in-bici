@@ -326,3 +326,23 @@
 .ba-home-campi .azioni .btn {
   border-radius: var(--r-l);
 }
+
+.tutte-griglia {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+  max-height: 520px;
+  overflow-y: auto;
+}
+.tutte-griglia a {
+  color: inherit;
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+.tutte-griglia img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: var(--carta-2);
+  border-radius: var(--r-s);
+}
