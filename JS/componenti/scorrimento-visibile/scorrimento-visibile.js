@@ -9,6 +9,17 @@ import { STILE } from "./stile.js";
 
 const TABELLE = "main .table-wrap, main .storico-tabella-wrapper";
 const GRAFICI = "main .grafico-tutti-mesi .gs-vista";
+const icona = (tracciato) =>
+  `<svg class="sv-icona" viewBox="0 0 16 16" aria-hidden="true"><path d="${tracciato}"/></svg>`;
+// barra con due triangoli che la indicano: in alto = inizio, in basso = fine
+const ICONE = {
+  su: icona("M3 1h10v2H3zM8 3l5 6H3zM8 9l5 6H3z"),
+  giu: icona("M3 13h10v2H3zM8 13 3 7h10zM8 7 3 1h10z"),
+};
+// righe: le stesse icone del grafico; se ci sono anche le colonne, quelle
+// verticali, per non avere due coppie di tasti uguali
+const perRighe = (comeGrafico, verticale) =>
+  `<span class="sv-solo">${comeGrafico}</span><span class="sv-insieme">${verticale}</span>`;
 const motoRidotto = window.matchMedia("(prefers-reduced-motion: reduce)");
 const viste = new Map(); // riquadro che scorre -> pezzi aggiunti
 
@@ -119,6 +130,8 @@ const installa = (box, grafico) => {
   const su = passo("▲", "Mostra le righe sopra", 0, -1);
   const giu = passo("▼", "Mostra le righe sotto", 0, 1);
   const destra = passo("▶", "Mostra i dati a destra", 1, 0);
+  su.innerHTML = perRighe("◀", "▲");
+  giu.innerHTML = perRighe("▶", "▼");
   barra.append(sinistra, su, centro, giu, destra);
   if (grafico) {
     // "inizio" e "fine" del grafico passano dalla barra in alto a questa
@@ -131,14 +144,19 @@ const installa = (box, grafico) => {
       barra.append(fine);
     }
   }
-  // salti a inizio e fine, in verticale e in orizzontale (solo tabelle)
+  // salti a inizio e fine, ai lati delle frecce come nel grafico (solo tabelle)
   const salti = {};
   if (!grafico) {
-    const riga = crea("div", "sv-salti");
-    const salto = (chiave, testo, nome, dest) => {
-      const b = crea("button", "sv-salto");
+    const salto = (chiave, simbolo, nome, dest) => {
+      const b = crea("button", "sv-passo");
       b.type = "button";
-      b.textContent = testo;
+      // per le righe c'è anche l'icona verticale disegnata
+      if (ICONE[simbolo])
+        b.innerHTML = perRighe(
+          simbolo === "su" ? "⏮\uFE0E" : "⏭\uFE0E",
+          ICONE[simbolo],
+        );
+      else b.textContent = `${simbolo}\uFE0E`;
       b.title = nome;
       b.setAttribute("aria-label", nome);
       b.addEventListener("click", (e) => {
@@ -151,22 +169,23 @@ const installa = (box, grafico) => {
         });
       });
       salti[chiave] = b;
-      riga.append(b);
+      return b;
     };
-    salto("cima", "⤒ In cima", "Vai alla prima riga", () => [null, 0]);
-    salto("fondo", "⤓ In fondo", "Vai all'ultima riga", () => [
+    const cima = salto("cima", "su", "Vai alla prima riga", () => [null, 0]);
+    const fondo = salto("fondo", "giu", "Vai all'ultima riga", () => [
       null,
       box.scrollHeight,
     ]);
-    salto("inizioX", "⇤ Prima colonna", "Vai alla prima colonna", () => [
+    const inizioX = salto("inizioX", "⏮", "Vai alla prima colonna", () => [
       0,
       null,
     ]);
-    salto("fineX", "⇥ Ultima colonna", "Vai all'ultima colonna", () => [
+    const fineX = salto("fineX", "⏭", "Vai all'ultima colonna", () => [
       box.scrollWidth,
       null,
     ]);
-    barra.append(riga);
+    barra.prepend(cima, inizioX);
+    barra.append(fineX, fondo);
   }
   if (grafico) area.closest(".grafico-tutti-mesi").append(barra);
   else box.after(barra);
@@ -298,6 +317,8 @@ const aggiornaBarra = (v, stato) => {
   const { sx, dx, scorreX, scorreY, tabella, prima, dopo } = stato;
   v.barra.hidden = !scorreX && !scorreY;
   if (v.barra.hidden) return;
+  // con entrambe le direzioni i tasti sono otto: vanno sotto al testo
+  v.barra.classList.toggle("sv-barra--doppia", scorreX && scorreY);
 
   const lato = dx ? "Altri dati a destra →" : "Altri dati a sinistra ←";
   let titolo = scorreX ? "Scorri di lato" : "";

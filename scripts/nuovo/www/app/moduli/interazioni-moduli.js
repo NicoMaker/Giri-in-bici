@@ -64,13 +64,6 @@ const mostraSezione = (nome) => {
     .forEach((b) =>
       b.setAttribute("aria-current", String(b.dataset.vai === nome)),
     );
-  if (
-    location.hash.slice(1) !== nome &&
-    ["archivio", "utenti", "bandiere", "bici", "immagini", "colori"].includes(
-      nome,
-    )
-  )
-    history.replaceState(null, "", `#${nome}`);
   document.dispatchEvent(new CustomEvent("sezione", { detail: nome }));
 };
 (async () => {
@@ -91,16 +84,12 @@ const mostraSezione = (nome) => {
     .forEach((b) =>
       b.addEventListener("click", () => mostraSezione(b.dataset.vai)),
     );
+  // All'avvio si parte sempre da "Inserimento": tolgo dall'indirizzo un
+  // eventuale #bici (o altra sezione) rimasto nel browser.
   const h = location.hash.slice(1);
-  if (
-    ["archivio", "utenti", "bandiere", "bici", "immagini", "colori"].includes(h)
-  ) {
-    apriCaso("giro");
-    mostraSezione(h);
-  } else {
-    mostraSezione("inserimento");
-    apriCaso(h || "giro");
-  }
+  if (h) history.replaceState(null, "", location.pathname + location.search);
+  mostraSezione("inserimento");
+  apriCaso(stato.casi.some((c) => c.id === h) ? h : "giro");
 })();
 
 // Altezze reali di testata e barra titolo: la barra e i filtri fissi le usano per agganciarsi subito sotto.

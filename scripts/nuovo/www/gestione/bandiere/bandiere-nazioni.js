@@ -146,7 +146,13 @@
 
   // Codice ISO scritto a mano: compare il nome della nazione.
   const iso = $("#b-iso");
+  // Solo lettere: numeri e simboli non si possono scrivere né incollare.
+  iso.addEventListener("beforeinput", (e) => {
+    if (e.data && /[^a-z]/i.test(e.data)) e.preventDefault();
+  });
   iso.addEventListener("input", async () => {
+    // alcune tastiere del telefono saltano beforeinput: ripulisco qui
+    iso.value = iso.value.replace(/[^a-z]/gi, "").toUpperCase();
     await carica();
     const codice = iso.value.trim().toUpperCase();
     const n = nazioni.find((x) => x.codice === codice);
