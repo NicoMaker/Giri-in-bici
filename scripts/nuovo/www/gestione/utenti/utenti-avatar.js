@@ -1,6 +1,10 @@
 // utenti-avatar.js — continua utenti-elenco.js.
 // ---------- scegliere tra le immagini già presenti (senza crearne copie) ----------
 galleriaAvatar = galleriaImmagini({
+  onRinomina: async () => {
+    await caricaAvatarPresenti();
+    await dopoModifica();
+  },
   vuoto: "Nessuna immagine in img/About_US: caricane una qui sopra.",
   onCambio: ([file]) => {
     // Scegliere (o togliere la scelta) cambia solo il nome file: non si carica e non si copia nulla.
@@ -46,7 +50,7 @@ async function caricaAvatarPresenti() {
 // ---------- caricamento immagine profilo ----------
 const TIPI_AVATAR = ["image/png", "image/jpeg", "image/webp"];
 const LATO_AVATAR = 512;
-const MAX_AVATAR = 5 * 1024 * 1024;
+const MAX_AVATAR = 50 * 1024 * 1024;
 // Ritaglia al centro in un quadrato di LATO_AVATAR px: l'avatar si vede piccolo e tondo,
 // quindi una foto da telefono da 6 MB non serve (e non appesantisce il repository).
 const ritagliaAvatar = async (file) => {
@@ -82,7 +86,7 @@ const scegliAvatar = async (file) => {
   if (!TIPI_AVATAR.includes(file.type))
     return avvisa("Usa un'immagine PNG, JPG o WebP.", true);
   if (file.size > MAX_AVATAR)
-    return avvisa("L'immagine è troppo grande: il limite è 5 MB.", true);
+    return avvisa("L'immagine è troppo grande: il limite è 50 MB.", true);
   liberaAnteprima();
   avatarScelto = await ritagliaAvatar(file);
   avatarAnteprimaUrl = URL.createObjectURL(avatarScelto);

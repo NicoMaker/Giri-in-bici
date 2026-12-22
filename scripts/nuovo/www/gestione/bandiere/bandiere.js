@@ -1,5 +1,5 @@
 // ---------- bandiere: creare, sostituire ed eliminare le immagini (img/Icons/Bandiere/<Nome>.<ext>) ----------
-const MAX_BANDIERA_MB = 5;
+const MAX_BANDIERA_MB = 50;
 let bandieraFile = null;
 let bandieraUrlLocale = null;
 const nomeCartellaBandiera = (nome) =>

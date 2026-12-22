@@ -6,6 +6,8 @@ const scegliImmaginiPresenti = async ({
   cartella = "",
   soloQui = false,
   prima = "",
+  soloPercorsi = false,
+  filtro = null,
 } = {}) => {
   const r = await api("/api/gestione/immagini-tutte");
   if (!r || !r.ok) {
@@ -20,12 +22,22 @@ const scegliImmaginiPresenti = async ({
     f.toLowerCase().startsWith(base) &&
     (!soloQui || !f.slice(base.length).includes("/"));
   const tutte = r.immagini
-    .filter((i) => accetta.test(i.file) && pertinente(i.file))
+    .filter(
+      (i) =>
+        accetta.test(i.file) &&
+        pertinente(i.file) &&
+        (!filtro || filtro(i.file)),
+    )
     .sort((a, b) => inCima(a.file) - inCima(b.file));
   return new Promise((fine) => {
     const galleria = galleriaImmagini({
       multiplo,
       vuoto: `Nessuna immagine in img/${cartella}`,
+      onRinomina: (prima, v) =>
+        Object.assign(tutte.find((i) => i.file === prima) || {}, {
+          file: v.file,
+          src: v.src,
+        }),
     });
     const mostra = (q = "") => {
       const gia = galleria.scelte();
@@ -77,6 +89,7 @@ const scegliImmaginiPresenti = async ({
     dlg.addEventListener("close", async () => {
       dlg.remove();
       if (dlg.returnValue !== "ok") return fine([]);
+      if (soloPercorsi) return fine(scelti);
       try {
         fine(
           await Promise.all(
@@ -121,4 +134,52 @@ const mettiNelCampoFile = (input, files) => {
   files.forEach((f) => dt.items.add(f));
   input.files = dt.files;
   input.dispatchEvent(new Event("change", { bubbles: true }));
+};
+// Mette al posto di `rel` un'altra immagine già presente nella stessa cartella, senza copie.
+const usaPresenteAlPosto = async (rel, dopo, filtro) => {
+  const cartella = rel.slice("img/".length, rel.lastIndexOf("/") + 1);
+  const [scelta] = await scegliImmaginiPresenti({
+    cartella,
+    soloQui: true,
+    soloPercorsi: true,
+    filtro: (f) => `img/${f}` !== rel && (!filtro || filtro(f)),
+  });
+  if (!scelta) return;
+  const r = await api("/api/gestione/immagini/usa", { rel, con: `img/${scelta}` });
+  avvisa(r.ok ? r.messaggio : r.errore, !r.ok);
+  if (r.ok && dopo) await dopo();
+};
+// Chiede un file dal computer (restituisce null se annulli).
+const chiediFile = (accept = "image/png,image/jpeg,image/webp,image/gif") =>
+  new Promise((ok) => {
+    const campo = el("input", { type: "file", accept });
+    campo.addEventListener("change", () => ok(campo.files[0] || null));
+    campo.addEventListener("cancel", () => ok(null));
+    campo.click();
+  });
+const leggiBase64 = (file) =>
+  new Promise((ok, no) => {
+    if (file.size > 50 * 1024 * 1024)
+      return no(new Error(`"${file.name}" supera il limite di 50 MB.`));
+    const lettore = new FileReader();
+    lettore.onload = () =>
+      ok({ nome: file.name, base64: String(lettore.result).split(",")[1] });
+    lettore.onerror = () => no(new Error("Non riesco a leggere il file."));
+    lettore.readAsDataURL(file);
+  });
+// Carica un file nuovo al posto di `rel`; restituisce il percorso finale o null.
+const caricaNuovaImmagine = async (rel) => {
+  const scelto = await chiediFile();
+  if (!scelto) return null;
+  try {
+    const r = await api("/api/gestione/immagini/sostituisci", {
+      rel,
+      file: await leggiBase64(scelto),
+    });
+    avvisa(r.ok ? r.messaggio : r.errore, !r.ok);
+    return r.ok ? r.rel || rel : null;
+  } catch (e) {
+    avvisa(e.message, true);
+    return null;
+  }
 };

@@ -29,7 +29,10 @@ const immRiscriviRiferimenti = (rel, nuovaRel, modifiche) => {
 
 const sostituisciImmagineSito = (d) => {
   d = d || {};
-  const rel = immVerifica(d.rel);
+  // qualsiasi immagine di img/, non solo quelle fisse del sito
+  const rel = String(d.rel || "");
+  if (!tutteLeImmagini().immagini.some((i) => `img/${i.file}` === rel))
+    throw new Error("Immagine non trovata.");
   const file = biciDecodificaFile(d.file);
   const attuale = path.parse(rel);
   const stessoFormato =
@@ -38,6 +41,9 @@ const sostituisciImmagineSito = (d) => {
   const nuovaRel = stessoFormato
     ? rel
     : `${attuale.dir}/${attuale.name}.${file.estensione}`;
+  // avatar e bandiere sono collegati col solo nome: il formato deve restare uguale
+  if (nuovaRel !== rel && [CARTELLA_AVATAR, CARTELLA_BANDIERE].includes(attuale.dir))
+    throw new Error("Per questa immagine devi usare lo stesso formato di quella attuale.");
   if (nuovaRel !== rel && fs.existsSync(assoluto(nuovaRel)))
     throw new Error(
       `Esiste già ${nuovaRel}: eliminala prima, oppure carica un'immagine dello stesso formato di quella attuale.`,
@@ -56,6 +62,7 @@ const sostituisciImmagineSito = (d) => {
   if (nuovaRel !== rel) fs.rmSync(assoluto(rel), { force: true });
   return {
     ok: true,
+    rel: nuovaRel,
     messaggio:
       nuovaRel === rel
         ? `Immagine ${rel} sostituita.`

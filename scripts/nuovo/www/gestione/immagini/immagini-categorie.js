@@ -27,6 +27,9 @@ const imDisegnaCategorie = () => {
             (f) => baAggiungiIntestazioni(c, f),
             true,
           ),
+          baBottone("image", "Scegli tra le presenti", () =>
+            baAggiungiPresenti(c),
+          ),
         ),
         immagini.length
           ? el(

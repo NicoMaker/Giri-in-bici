@@ -66,12 +66,12 @@ const salvaUtente = (body) => {
   };
 };
 // Salva l'immagine di un utente in img/About_US/Avatar<username>.<ext> e restituisce il nome del file.
-// Il tipo si riconosce dai byte del file (non dal nome): accetto solo PNG, JPG e WebP fino a 5 MB.
+// Il tipo si riconosce dai byte del file (non dal nome): accetto solo PNG, JPG e WebP fino a 50 MB.
 const estensioneAvatar = (buffer) => {
   if (!Buffer.isBuffer(buffer) || buffer.length < 12)
     throw new Error("Il file dell'avatar non è valido: immagine vuota.");
-  if (buffer.length > 5 * 1024 * 1024)
-    throw new Error("L'immagine è troppo grande: il limite è 5 MB.");
+  if (buffer.length > 50 * 1024 * 1024)
+    throw new Error("L'immagine è troppo grande: il limite è 50 MB.");
   const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
   if (buffer.subarray(0, 8).equals(png)) return "png";
   if (buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff)

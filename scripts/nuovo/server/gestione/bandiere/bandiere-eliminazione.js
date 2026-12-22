@@ -101,6 +101,7 @@ module.exports = {
   sincronizzaBandiere,
   salvaBandieraPersonalizzata,
   modificaBandieraPersonalizzata,
+  scambiaImmaginiBandiere,
   eliminaBandieraPersonalizzata,
   eliminaBandiere,
   codiceBandiera,

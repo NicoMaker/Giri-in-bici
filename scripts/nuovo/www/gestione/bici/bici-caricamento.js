@@ -23,6 +23,15 @@ const baNodoBici = (b) =>
         baBottone("edit", "Modifica", () => baApriBici(b)),
         baBottone("trash", "Elimina", () => baEliminaBici(b), "btn danger"),
       ),
+      el(
+        "div",
+        { class: "azioni azioni-immagine" },
+        baBottone("image", "Scegli presente", () => baImmagineBiciPresente(b)),
+        baBottone("upload", "Carica nuova", () => baImmagineBiciNuova(b)),
+        b.immagineEsiste
+          ? baBottone("edit", "Modifica nome", () => baRinomina(b.immagine))
+          : null,
+      ),
     ),
   );
 const baEliminaBici = async (b) => {
@@ -65,4 +74,33 @@ const baCarica = async () => {
   baVersione = Date.now();
   baDisegna();
   window.dispatchEvent(new Event("bici:caricata")); // la sezione Immagini si ridisegna
+};
+
+// Cambia solo l'immagine di una bici (il resto della scheda resta com'è).
+const baImmagineBiciPresente = async (b) => {
+  const cat = baDati.categorie.find((c) => c.id === b.tipo);
+  const [scelta] = await scegliImmaginiPresenti({
+    soloPercorsi: true,
+    cartella: `Bici/${cat.cartella}/`,
+    filtro: (f) => `/img/${f}` !== b.immagine,
+  });
+  if (scelta)
+    await chiama(
+      "/api/gestione/bici/salva",
+      { ...b, originale: b.nome, immagine: `/img/${scelta}` },
+      baCarica,
+    );
+};
+const baImmagineBiciNuova = async (b) => {
+  const scelto = await chiediFile();
+  if (!scelto) return;
+  try {
+    await chiama(
+      "/api/gestione/bici/salva",
+      { ...b, originale: b.nome, file: await leggiBase64(scelto) },
+      baCarica,
+    );
+  } catch (e) {
+    avvisa(e.message, true);
+  }
 };

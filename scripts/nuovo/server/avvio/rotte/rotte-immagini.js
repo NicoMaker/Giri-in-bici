@@ -1,7 +1,7 @@
 // Rotte API: sezione Immagini (copertine, statistiche, loghi, Madonnina).
 // Le immagini arrivano dentro il JSON come base64 ({ nome, base64 }).
 // Ogni funzione restituisce true se ha risposto alla richiesta, false se la rotta non è sua.
-const MAX_IMMAGINI_JSON = 24 * 1024 * 1024;
+const MAX_IMMAGINI_JSON = 70 * 1024 * 1024;
 const rotteImmagini = async (req, res, url) => {
   const p = url.pathname;
   if (
@@ -19,6 +19,8 @@ const rotteImmagini = async (req, res, url) => {
   const AZIONI = {
     "/api/gestione/icone-anni/imposta": gestione.impostaIconaAnno,
     "/api/gestione/icone-anni/elimina": gestione.eliminaIconaAnno,
+    "/api/gestione/immagini/rinomina": gestione.rinominaImmagine,
+    "/api/gestione/immagini/usa": gestione.usaImmaginePresente,
     "/api/gestione/immagini/sostituisci": gestione.sostituisciImmagineSito,
     "/api/gestione/immagini/elimina": gestione.eliminaImmagineSito,
   };

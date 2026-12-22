@@ -7,6 +7,7 @@ Object.assign(module.exports, {
   aggiungiIntestazioniBici,
   rimuoviIntestazioneBici,
   spostaIntestazioneBici,
+  cambiaIntestazioneBici,
   salvaCategoriaBici,
   eliminaCategoriaBici,
 });

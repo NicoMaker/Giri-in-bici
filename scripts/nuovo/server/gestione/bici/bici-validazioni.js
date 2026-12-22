@@ -5,7 +5,7 @@ const biciDecodificaFile = (f) => {
   const buffer = Buffer.from(f.base64, "base64");
   if (buffer.length < 12) throw new Error("L'immagine non è valida.");
   if (buffer.length > MAX_IMMAGINE_BICI)
-    throw new Error("L'immagine è troppo grande: il limite è 15 MB.");
+    throw new Error("L'immagine è troppo grande: il limite è 50 MB.");
   return {
     buffer,
     estensione: biciEstensione(buffer),

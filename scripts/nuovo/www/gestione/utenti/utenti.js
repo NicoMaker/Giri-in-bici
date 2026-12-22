@@ -31,7 +31,7 @@ const azzeraAvatarScelto = () => {
   $("#u-drop-testo").textContent = TESTO_DROP_AVATAR;
 };
 const TESTO_DROP_AVATAR =
-  "Trascinala qui o scegli un file · PNG, JPG o WebP, max 5 MB";
+  "Trascinala qui o scegli un file · PNG, JPG o WebP, max 50 MB";
 const azzeraUtente = () => {
   azzeraAvatarScelto();
   $("#u-originale").value = "";

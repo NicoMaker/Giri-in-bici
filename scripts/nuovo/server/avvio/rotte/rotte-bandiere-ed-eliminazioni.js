@@ -29,6 +29,17 @@ const rotteBandiereEEliminazioni = async (req, res, url) => {
   }
   if (
     req.method === "POST" &&
+    url.pathname === "/api/gestione/bandiere/scambia"
+  )
+    return risposto(
+      res,
+      200,
+      gestione.scambiaImmaginiBandiere(
+        await leggiJsonRichiesta(req, 64 * 1024),
+      ),
+    );
+  if (
+    req.method === "POST" &&
     url.pathname === "/api/gestione/bandiere/elimina"
   )
     return risposto(

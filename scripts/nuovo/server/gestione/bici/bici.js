@@ -7,7 +7,7 @@
 // sono tutti con prefisso "bici" per non scontrarsi con gli altri file.
 const FILE_BICI = "json/Bici/bici.json";
 const CARTELLA_IMG_BICI = "img/Bici";
-const MAX_IMMAGINE_BICI = 15 * 1024 * 1024;
+const MAX_IMMAGINE_BICI = 50 * 1024 * 1024;
 const BICI_ICONE = [
   "bici",
   "montagna",

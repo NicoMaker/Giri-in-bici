@@ -54,13 +54,15 @@ const imCartaBandiera = (p) => {
     el(
       "div",
       { class: "im-carta-azioni" },
+      baBottone("image", "Scegli presente", () => imScambiaBandiera(p)),
       imBottoneFile(
-        "Sostituisci",
+        "Carica nuova",
         "upload",
         "image/png,image/jpeg,image/webp",
         false,
         (x) => imSostituisciBandiera(p, x),
       ),
+      baBottone("edit", "Modifica nome", () => imRinominaBandiera(p)),
       baBottone("trash", "Elimina", () => eliminaBandiera(p), "btn danger"),
     ),
   );
@@ -76,4 +78,43 @@ const imDisegnaBandiere = () => {
           }),
         ]),
   );
+};
+const imRinominaBandiera = async (p) => {
+  const nome = window.prompt("Nuovo nome della bandiera (nazione)", p.nome);
+  if (!nome || nome.trim() === p.nome) return;
+  const url = new URL("/api/gestione/bandiere/modifica", window.location.href);
+  url.searchParams.set("codice", p.codice);
+  url.searchParams.set("nome", nome.trim());
+  const r = await fetch(url, { method: "POST" });
+  const esito = await r.json().catch(() => ({}));
+  if (!r.ok || !esito.ok)
+    return avvisa(esito.errore || "Non riesco a cambiare il nome.", true);
+  const catalogo = await api("/api/gestione/paesi");
+  if (catalogo.ok) paesi = catalogo.paesi;
+  window.dispatchEvent(new Event("bandiere:aggiornate"));
+  avvisa(esito.messaggio);
+};
+const imScambiaBandiera = async (p) => {
+  const [scelta] = await scegliImmaginiPresenti({
+    soloPercorsi: true,
+    soloQui: true,
+    cartella: "Icons/Bandiere/",
+    filtro: (f) => f !== `Icons/Bandiere/${p.file}`,
+  });
+  if (!scelta) return;
+  const si = await conferma(
+    "Scambiare le immagini?",
+    `${p.nome} prende ${scelta.split("/").pop()} e l'altra nazione prende l'immagine di ${p.nome}.`,
+    "Scambia",
+  );
+  if (!si) return;
+  const r = await api("/api/gestione/bandiere/scambia", {
+    codice: p.codice,
+    file: scelta.split("/").pop(),
+  });
+  if (!r.ok) return avvisa(r.errore, true);
+  const catalogo = await api("/api/gestione/paesi");
+  if (catalogo.ok) paesi = catalogo.paesi;
+  window.dispatchEvent(new Event("bandiere:aggiornate"));
+  avvisa(r.messaggio);
 };

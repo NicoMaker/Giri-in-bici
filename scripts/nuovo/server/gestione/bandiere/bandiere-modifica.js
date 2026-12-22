@@ -114,3 +114,28 @@ const modificaBandieraPersonalizzata = (codice, nuovoNome, buffer) => {
     throw errore;
   }
 };
+// Due bandiere si scambiano l'immagine: utile se una è finita sulla nazione sbagliata.
+// Nessun file viene creato e i riferimenti nei giri restano validi.
+const scambiaImmaginiBandiere = (d) => {
+  d = d || {};
+  const archivio = leggiBandierePersonalizzate();
+  const a = archivio.find((b) => b.codice === d.codice);
+  const b = archivio.find((x) => x.file === d.file);
+  if (!a || !b) throw new Error("Bandiera non trovata.");
+  if (a === b) return { ok: true, messaggio: "È già quella in uso." };
+  if (path.extname(a.file).toLowerCase() !== path.extname(b.file).toLowerCase())
+    throw new Error(
+      "Le due immagini hanno formati diversi: usa “Carica nuova”.",
+    );
+  const rel = (x) => `${CARTELLA_BANDIERE}/${x.file}`;
+  scriviTransazione(
+    new Map([
+      [rel(a), fs.readFileSync(assoluto(rel(b)))],
+      [rel(b), fs.readFileSync(assoluto(rel(a)))],
+    ]),
+  );
+  return {
+    ok: true,
+    messaggio: `${a.nome} e ${b.nome} si sono scambiate l'immagine.`,
+  };
+};

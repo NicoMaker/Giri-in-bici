@@ -50,6 +50,7 @@ const iaCaricaFile = async (anno, [file]) => {
 
 const iaGalleria = (a) => {
   const g = galleriaImmagini({
+    onRinomina: () => iaFatto(),
     vuoto: `Nessuna icona in ${iaDati.cartella}: caricane una o creala con l'anno.`,
     onCambio: ([file]) =>
       file && file !== a.file && iaImposta({ anno: a.anno, file }),
@@ -119,6 +120,12 @@ const iaScheda = (a) => {
       imBottoneFile("Carica", "upload", IA_ACCETTA, false, (f) =>
         iaCaricaFile(a.anno, f),
       ),
+      a.file && a.esiste
+        ? baBottone("edit", "Modifica nome", async () => {
+            const rel = `${iaDati.cartella}/${a.file}`;
+            if (await rinominaImmaginePresente(rel)) iaFatto();
+          })
+        : null,
       baBottone("plus", "Crea con l'anno", () => iaImposta({ anno: a.anno })),
       a.file && a.esiste
         ? baBottone(

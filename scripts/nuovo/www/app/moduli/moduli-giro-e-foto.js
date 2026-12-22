@@ -12,7 +12,6 @@ moduli.foto = () => {
   const zona = zonaFile({
     multiplo: true,
     titolo: "Trascina qui le foto .jpg o clicca per sceglierle",
-    presenti: () => ({ cartella: `${st.get()}/`, prima: `/${periodo.value}/` }),
     sotto:
       "Continuano la numerazione e non sovrascrivono nulla. Se una foto è già nella cartella del periodo non la copio di nuovo.",
   });
@@ -26,6 +25,7 @@ moduli.foto = () => {
         ? `${scelte.length} ${scelte.length === 1 ? "foto presente scelta" : "foto presenti scelte"}: verranno aggiunte alla galleria, senza copiarle.`
         : "";
     },
+    onRinomina: () => aggiornaPresenti(),
     onElimina: async (voce) => {
       const r = await api("/api/gestione/foto/elimina", {
         stagione: st.get(),

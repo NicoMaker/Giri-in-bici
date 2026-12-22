@@ -31,12 +31,8 @@ $("#im-foto-aggiungi").replaceChildren(
     true,
     imAggiungiFoto,
     "btn primario",
-    () => ({
-      accetta: /\.jpe?g$/i,
-      cartella: `${imScelta().stagione}/`,
-      prima: `/${imScelta().periodo}/`,
-    }),
   ),
+  baBottone("image", "Scegli tra le presenti", imScegliFotoPresenti),
 );
 document.addEventListener("sezione", (e) => {
   if (e.detail === "immagini") imCarica();

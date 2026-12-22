@@ -4,8 +4,8 @@
 const estensioneImmagineBandiera = (buffer) => {
   if (!Buffer.isBuffer(buffer) || buffer.length < 12)
     throw new Error("Il file della bandiera non è valido.");
-  if (buffer.length > 5 * 1024 * 1024)
-    throw new Error("L'immagine è troppo grande: il limite è 5 MB.");
+  if (buffer.length > 50 * 1024 * 1024)
+    throw new Error("L'immagine è troppo grande: il limite è 50 MB.");
   if (
     buffer
       .subarray(0, 8)

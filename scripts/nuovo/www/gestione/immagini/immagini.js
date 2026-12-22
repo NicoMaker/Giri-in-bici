@@ -74,8 +74,11 @@ const imDisegnaMadonnina = () => {
             false,
             imSalvaMadonnina,
             true,
-            { cartella: "Bici/Intestazione/" },
           ),
+          baBottone("image", "Scegli tra le presenti", baScegliMadonnina),
+          home.url
+            ? baBottone("edit", "Modifica nome", () => baRinomina(home.url))
+            : null,
           home.url
             ? baBottone("trash", "Elimina", imEliminaMadonnina, "btn danger")
             : null,

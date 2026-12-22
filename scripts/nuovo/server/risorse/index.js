@@ -95,6 +95,7 @@ const PACCHETTI = {
       "pagine/inserimento-guidato.css",
       "pagine/bici.css",
       "pagine/immagini.css",
+      "componenti/moderno.css",
       "responsive/responsive.css",
     ],
   },

@@ -1,3 +1,16 @@
+// Chiede il nuovo nome e rinomina il file sul server; restituisce il nuovo percorso o null.
+const rinominaImmaginePresente = async (rel) => {
+  const attuale = rel.split("/").pop().replace(/\.[^.]+$/, "");
+  const nome = window.prompt("Nuovo nome dell'immagine", attuale);
+  if (!nome || nome.trim() === attuale) return null;
+  const r = await api("/api/gestione/immagini/rinomina", { rel, nome });
+  if (!r.ok) {
+    avvisa(r.errore, true);
+    return null;
+  }
+  avvisa(r.messaggio);
+  return r.rel;
+};
 // Galleria per scegliere tra le immagini già presenti in una cartella (senza ricaricarle ne' copiarle).
 // voci: [{ file, src, etichetta?, avviso?, titolo?, bloccata? }]
 // onElimina(voce) (facoltativa): mostra il cestino su ogni immagine; il primo clic chiede conferma, il secondo elimina.
@@ -6,6 +19,7 @@ const galleriaImmagini = ({
   vuoto,
   onCambio,
   onElimina,
+  onRinomina,
 } = {}) => {
   const nodo = el("div", { class: "galleria-img" });
   let voci = [];
@@ -39,6 +53,31 @@ const galleriaImmagini = ({
     disegna();
     await onElimina(voce);
   };
+  const percorso = (v) =>
+    decodeURIComponent(new URL(v.src, location.href).pathname).slice(1);
+  // Dopo una modifica sul server: la voce segue il file (nome e miniatura nuovi).
+  const aggiornaVoce = (v, vecchio, nuovo) => {
+    const prima = v.file;
+    v.file =
+      prima.slice(0, prima.length - vecchio.split("/").pop().length) +
+      nuovo.split("/").pop();
+    v.src = `/${encodeURI(nuovo)}?v=${Date.now()}`;
+    if (nuovo !== vecchio) v.titolo = nuovo;
+    if (scelte.delete(prima)) scelte.add(v.file);
+    if (onRinomina) onRinomina(prima, v);
+    disegna();
+    cambiato();
+  };
+  const rinomina = async (v) => {
+    const vecchio = percorso(v);
+    const nuovo = await rinominaImmaginePresente(vecchio);
+    if (nuovo) aggiornaVoce(v, vecchio, nuovo);
+  };
+  const caricaNuova = async (v) => {
+    const vecchio = percorso(v);
+    const nuovo = await caricaNuovaImmagine(vecchio);
+    if (nuovo) aggiornaVoce(v, vecchio, nuovo);
+  };
   function disegna() {
     nodo.replaceChildren(
       ...(voci.length
@@ -70,6 +109,28 @@ const galleriaImmagini = ({
                       text: v.etichetta,
                     })
                   : null,
+              ),
+              el(
+                "button",
+                {
+                  type: "button",
+                  class: "gi-rinomina",
+                  title: `Modifica nome di ${v.file}`,
+                  "aria-label": `Modifica nome di ${v.file}`,
+                  onclick: () => rinomina(v),
+                },
+                el("span", { text: "✎" }),
+              ),
+              el(
+                "button",
+                {
+                  type: "button",
+                  class: "gi-carica",
+                  title: `Carica una nuova immagine al posto di ${v.file}`,
+                  "aria-label": `Carica una nuova immagine al posto di ${v.file}`,
+                  onclick: () => caricaNuova(v),
+                },
+                ico("upload"),
               ),
               onElimina
                 ? el(

@@ -4,7 +4,8 @@ const aggiungiIntestazioniBici = (d) => {
   const dati = biciLeggi();
   const c = biciCategoriaDa(dati, d.categoria);
   const files = Array.isArray(d.files) ? d.files : [];
-  if (!files.length)
+  const presenti = (Array.isArray(d.urls) ? d.urls : []).map(biciUrlPresente);
+  if (!files.length && !presenti.length)
     throw new Error("Seleziona almeno un'immagine da aggiungere.");
   const modifiche = new Map();
   let aggiunte = 0;
@@ -20,6 +21,11 @@ const aggiungiIntestazioniBici = (d) => {
       aggiunte += 1;
     }
   }
+  for (const url of presenti)
+    if (!dati.intestazioni[c.id].includes(url)) {
+      dati.intestazioni[c.id].push(url);
+      aggiunte += 1;
+    }
   biciScrivi(dati, modifiche);
   return {
     ok: true,
@@ -122,4 +128,39 @@ const eliminaCategoriaBici = (d) => {
     ok: true,
     messaggio: `Categoria "${c.etichetta}" eliminata${tolte ? ` con ${tolte} ${tolte === 1 ? "immagine" : "immagini"}` : ""}.`,
   };
+};
+
+// Un'immagine già presente in img/Bici, da usare così com'è.
+const biciUrlPresente = (url) => {
+  const u = String(url || "");
+  if (!biciUrlValido(u) || !fs.existsSync(assoluto(biciPercorso(u))))
+    throw new Error("Immagine non trovata in img/Bici.");
+  return u;
+};
+// Cambia un'immagine d'intestazione restando al suo posto: con una già presente (d.nuovoUrl,
+// nessun file creato) oppure con una nuova (d.file, e la vecchia si toglie se non serve più).
+const cambiaIntestazioneBici = (d) => {
+  d = d || {};
+  const dati = biciLeggi();
+  const c = biciCategoriaDa(dati, d.categoria);
+  const lista = dati.intestazioni[c.id];
+  const i = lista.indexOf(String(d.url || ""));
+  if (i < 0) throw new Error("Immagine non trovata in questa categoria.");
+  const vecchia = lista[i];
+  const modifiche = new Map();
+  const nuova = d.file
+    ? biciPrevediFile(
+        `${CARTELLA_IMG_BICI}/Intestazione/AI/${c.cartella}`,
+        d.file.nome,
+        biciDecodificaFile(d.file),
+        modifiche,
+      )
+    : biciUrlPresente(d.nuovoUrl);
+  if (nuova === vecchia) return { ok: true, messaggio: "È già quella in uso." };
+  if (lista.includes(nuova))
+    throw new Error("Questa immagine è già nella categoria.");
+  lista[i] = nuova;
+  biciScrivi(dati, modifiche);
+  if (d.file) biciEliminaOrfane([vecchia], dati);
+  return { ok: true, messaggio: `Immagine di "${c.etichetta}" cambiata.` };
 };

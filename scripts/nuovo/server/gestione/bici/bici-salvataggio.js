@@ -60,8 +60,9 @@ const salvaBici = (d) => {
     dati.bici = prima;
     throw e;
   }
+  // la vecchia si toglie solo se l'hai sostituita caricandone una nuova
   const tolte =
-    vecchia && vecchia.immagine !== finale.immagine
+    d.file && vecchia && vecchia.immagine !== finale.immagine
       ? biciEliminaOrfane([vecchia.immagine], dati)
       : 0;
   return {
@@ -98,7 +99,8 @@ const impostaIntroBici = (d) => {
   const vecchia = dati.intestazioni.home;
   const modifiche = new Map();
   dati.intro = intro;
-  if (d.file)
+  if (d.url) dati.intestazioni.home = biciUrlPresente(d.url);
+  else if (d.file)
     dati.intestazioni.home = biciPrevediFile(
       `${CARTELLA_IMG_BICI}/Intestazione`,
       "madonnina_Bici",
@@ -106,11 +108,11 @@ const impostaIntroBici = (d) => {
       modifiche,
     );
   biciScrivi(dati, modifiche);
-  if (vecchia && vecchia !== dati.intestazioni.home)
+  if (d.file && vecchia && vecchia !== dati.intestazioni.home)
     biciEliminaOrfane([vecchia], dati);
   return {
     ok: true,
-    messaggio: d.file
+    messaggio: d.file || d.url
       ? "Immagine e frase della schermata iniziale salvate."
       : "Frase della schermata iniziale salvata.",
   };

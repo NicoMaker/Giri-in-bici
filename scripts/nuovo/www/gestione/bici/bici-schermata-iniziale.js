@@ -63,12 +63,15 @@ const baDisegnaHome = () => {
           { class: "campo" },
           el("span", {
             class: "etichetta",
-            text: "Sostituisci l'immagine (PNG, JPG, WebP o GIF, max 15 MB)",
+            text: "Sostituisci l'immagine (PNG, JPG, WebP o GIF, max 50 MB)",
           }),
           file,
-          bottonePresenti({ cartella: "Bici/Intestazione/" }, (f) =>
-            mettiNelCampoFile(file, f),
-          ),
+          baBottone("image", "Scegli tra le presenti", baScegliMadonnina),
+          baDati.home && baDati.home.url
+            ? baBottone("edit", "Modifica nome", () =>
+                baRinomina(baDati.home.url),
+              )
+            : null,
           stato,
         ),
         el(

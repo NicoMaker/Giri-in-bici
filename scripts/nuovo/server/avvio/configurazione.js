@@ -18,7 +18,7 @@ const FILE_STATICI = {
   "/gestione.js": ["gestione.js", "text/javascript; charset=utf-8"],
   "/icona.svg": ["icona.svg", "image/svg+xml"],
 };
-const MAX_BANDIERA = 5 * 1024 * 1024;
+const MAX_BANDIERA = 50 * 1024 * 1024;
 const TIPI_IMMAGINE = {
   ".png": "image/png",
   ".jpg": "image/jpeg",

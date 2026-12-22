@@ -39,14 +39,38 @@
       ? `${viste.length} ${viste.length === 1 ? "immagine" : "immagini"}`
       : "Nessuna immagine qui.";
     $("#im-tutte-lista").replaceChildren(
-      ...viste.map((i) =>
-        el(
-          "a",
-          { href: i.src, target: "_blank", rel: "noopener" },
-          el("img", { src: i.src, alt: "", loading: "lazy" }),
-          el("span", { text: i.file }),
-        ),
+      ...viste.map(scheda),
+    );
+  };
+  const scheda = (i) => {
+    const rel = `img/${i.file}`;
+    const azione = (testo, onclick) =>
+      el("button", { type: "button", class: "btn", text: testo, onclick });
+    const sostituisci = async (file) => {
+      const r = await api("/api/gestione/immagini/sostituisci", {
+        rel,
+        file: await baLeggiFile(file),
+      });
+      avvisa(r.ok ? r.messaggio : r.errore, !r.ok);
+      if (r.ok) carica();
+    };
+    const campo = el("input", { type: "file", accept: "image/*", hidden: true });
+    campo.addEventListener("change", () => sostituisci(campo.files[0]));
+    return el(
+      "div",
+      {},
+      el(
+        "a",
+        { href: i.src, target: "_blank", rel: "noopener" },
+        el("img", { src: i.src, alt: "", loading: "lazy" }),
+        el("span", { text: i.file }),
       ),
+      azione("Modifica nome", async () => {
+        if (await rinominaImmaginePresente(rel)) carica();
+      }),
+      azione("Carica nuova immagine", () => campo.click()),
+      azione("Scegli tra le presenti", () => usaPresenteAlPosto(rel, carica)),
+      campo,
     );
   };
   const carica = async () => {

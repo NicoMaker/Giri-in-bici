@@ -48,7 +48,8 @@ document.querySelectorAll("dialog").forEach((d) => {
     b.addEventListener("click", () => d.close()),
   );
 });
-const avvisa = (testo, errore = false) => {
+// usata anche da app.js (scelta e rinomina delle immagini)
+const avvisa = (window.avvisa = (testo, errore = false) => {
   const box = $("#notifica");
   box.replaceChildren(
     ico(errore ? "alert" : "check"),
@@ -76,7 +77,7 @@ const avvisa = (testo, errore = false) => {
       el("span", { text: `${errore ? "Errore: " : "Fatto: "}${testo}` }),
     ),
   );
-};
+});
 const chiama = async (url, corpo, ok) => {
   const r = await api(url, corpo);
   if (!r.ok) {

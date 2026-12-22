@@ -30,6 +30,17 @@ const baAggiornaAnteprimaBici = () => {
 // Galleria con le miniature: scegli l'immagine da un elenco e la vedi subito.
 // Il menu nascosto #bk-presenti resta il "contenitore" del valore scelto.
 const baGalleriaBici = galleriaImmagini({
+  onRinomina: (prima, v) => {
+    for (const im of baDati.immaginiPresenti)
+      if (im.url === prima) im.url = v.file;
+    for (const o of $("#bk-presenti").options)
+      if (o.value === prima) {
+        o.value = v.file;
+        o.textContent = baSottopercorso(v.file);
+      }
+    baVersione = Date.now();
+    baCarica();
+  },
   vuoto: "Nessuna immagine in questa categoria: caricane una qui sopra.",
   onCambio: ([url]) => {
     $("#bk-presenti").value = url || "";

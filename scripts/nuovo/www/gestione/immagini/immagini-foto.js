@@ -57,15 +57,32 @@ const imCaricaFoto = async () => {
               "div",
               { class: "ba-miniatura-azioni" },
               imBottoneFile(
-                "Sostituisci",
+                "Carica nuova",
                 "upload",
                 "image/jpeg",
                 false,
                 (x) => imSostituisciFoto(f, x),
-                "btn",
-                // si può scegliere una .jpg già presente in qualunque cartella
-                { accetta: /\.jpe?g$/i },
               ),
+              baBottone("edit", "Modifica nome", async () => {
+                if (await rinominaImmaginePresente(`${r.cartella}/${f.file}`))
+                  imCaricaFoto();
+              }),
+              f.inGalleria
+                ? baBottone("image", "Scegli tra le presenti", () =>
+                    usaPresenteAlPosto(
+                      `${r.cartella}/${f.file}`,
+                      imCaricaFoto,
+                      // solo foto di questo periodo non ancora in galleria
+                      (p) =>
+                        r.foto.some(
+                          (x) =>
+                            !x.inGalleria && `${r.cartella}/${x.file}` === `img/${p}`,
+                        ),
+                    ),
+                  )
+                : baBottone("plus", "Metti in galleria", () =>
+                    imMettiInGalleria([f.file]),
+                  ),
               baBottone(
                 "trash",
                 "Elimina",
@@ -150,4 +167,36 @@ const imEliminaFoto = async (f) => {
       { stagione, periodo, files: [f.file] },
       imCaricaFoto,
     );
+};
+// Foto già nella cartella del periodo: entrano in galleria senza copie.
+const imMettiInGalleria = async (presenti) => {
+  const { stagione, periodo } = imScelta();
+  const esito = await api("/api/conferma", {
+    azione: "foto",
+    dati: { stagione, periodo, presenti },
+  });
+  if (!esito.ok) return avvisa(esito.errore, true);
+  avvisa(`Aggiunte alla galleria senza copie: ${presenti.join(", ")}.`);
+  await imCaricaFoto();
+};
+const imScegliFotoPresenti = async () => {
+  const { stagione, periodo } = imScelta();
+  const r = await api(
+    `/api/gestione/foto?stagione=${encodeURIComponent(stagione)}&periodo=${encodeURIComponent(periodo)}`,
+  );
+  if (!r.ok) return avvisa(r.errore, true);
+  const libere = new Set(
+    r.foto.filter((f) => !f.inGalleria).map((f) => `${r.cartella}/${f.file}`),
+  );
+  if (!libere.size)
+    return avvisa("Le foto di questa cartella sono già tutte in galleria.");
+  const scelte = await scegliImmaginiPresenti({
+    multiplo: true,
+    soloPercorsi: true,
+    soloQui: true,
+    cartella: r.cartella.slice("img/".length) + "/",
+    filtro: (f) => libere.has(`img/${f}`),
+  });
+  if (scelte.length)
+    await imMettiInGalleria(scelte.map((f) => f.split("/").pop()));
 };

@@ -30,6 +30,9 @@ const baNodoCategoria = (c) => {
         "div",
         { class: "azioni" },
         baBottone("plus", "Aggiungi immagini", () => aggiungi.click()),
+        baBottone("image", "Scegli tra le presenti", () =>
+          baAggiungiPresenti(c),
+        ),
         baBottone("edit", "Modifica", () => baApriCategoria(c)),
         baBottone(
           "trash",
@@ -101,6 +104,13 @@ const baMiniatura = (c, im, i, totale) =>
         },
         ico("next"),
       ),
+    ),
+    el(
+      "div",
+      { class: "ba-miniatura-azioni ba-miniatura-modifica" },
+      baBottone("image", "Scegli presente", () => baCambiaConPresente(c, im)),
+      baBottone("upload", "Carica nuova", () => baCambiaConNuova(c, im)),
+      baBottone("edit", "Modifica nome", () => baRinomina(im.url)),
     ),
   );
 const baSposta = (c, im, direzione) =>

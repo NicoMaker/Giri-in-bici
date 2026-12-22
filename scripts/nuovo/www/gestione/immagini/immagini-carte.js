@@ -23,21 +23,22 @@ const imCarta = (f) =>
     el(
       "div",
       { class: "im-carta-azioni" },
-      imBottoneFile(
-        "Sostituisci",
-        "upload",
-        IM_ACCETTA,
-        false,
-        (x) => imSostituisci(f, x),
-        "btn",
-        // solo la cartella di questa immagine (es. img/Statistiche/Anni/)
-        // copertine e loghi (direttamente in img/): da qualunque cartella
-        f.rel.split("/").length === 2
-          ? {}
-          : {
-              cartella: f.rel.slice(4, f.rel.lastIndexOf("/") + 1),
-              soloQui: true,
-            },
+      imBottoneFile("Carica nuova", "upload", IM_ACCETTA, false, (x) =>
+        imSostituisci(f, x),
+      ),
+      baBottone("image", "Scegli tra le presenti", () =>
+        usaPresenteAlPosto(f.rel, imCarica),
+      ),
+      el(
+        "button",
+        {
+          class: "btn",
+          type: "button",
+          onclick: async () => {
+            if (await rinominaImmaginePresente(f.rel)) imCarica();
+          },
+        },
+        "Modifica nome",
       ),
       el(
         "button",

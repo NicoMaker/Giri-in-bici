@@ -6,7 +6,7 @@ let baDati = null;
 let baVersione = Date.now();
 let baFileHome = null;
 let baHomeModificata = false;
-const BA_MAX_BYTE = 15 * 1024 * 1024;
+const BA_MAX_BYTE = 50 * 1024 * 1024;
 // Stessa frase che la pagina Bici del sito usa quando non ne è stata scritta un'altra.
 const BA_FRASE_DEFAULT =
   "La Madonnina in Bici ci ricorda perché pedaliamo: benessere, salute e libertà a ogni giro di pedale.";
@@ -14,7 +14,7 @@ const BA_FRASE_DEFAULT =
 const baLeggiFile = (file) =>
   new Promise((ok, no) => {
     if (file.size > BA_MAX_BYTE) {
-      no(new Error(`"${file.name}" supera il limite di 15 MB.`));
+      no(new Error(`"${file.name}" supera il limite di 50 MB.`));
       return;
     }
     const lettore = new FileReader();

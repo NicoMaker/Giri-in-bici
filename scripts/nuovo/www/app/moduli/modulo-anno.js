@@ -58,6 +58,11 @@ moduli.anno = () => {
   let voci = [];
   let automatica = true; // la scelta l'ho fatta io (file con il nome dell'anno)
   const galleria = galleriaImmagini({
+    onRinomina: (prima, v) => {
+      for (const voce of voci)
+        if (voce.file === prima)
+          Object.assign(voce, { file: v.file, src: v.src });
+    },
     vuoto: "Nessuna icona in img/Statistiche/Anni.",
     onCambio: () => {
       automatica = false;

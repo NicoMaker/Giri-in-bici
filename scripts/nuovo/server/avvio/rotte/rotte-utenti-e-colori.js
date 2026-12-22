@@ -64,7 +64,7 @@ const rotteUtentiEColori = async (req, res, url) => {
       res,
       200,
       gestione.sostituisciFotoPeriodo(
-        await leggiJsonRichiesta(req, 24 * 1024 * 1024),
+        await leggiJsonRichiesta(req, 70 * 1024 * 1024),
       ),
     );
   if (req.method === "GET" && url.pathname === "/api/gestione/stagioni")
