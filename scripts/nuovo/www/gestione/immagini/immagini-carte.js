@@ -31,7 +31,10 @@ const imCarta = (f) =>
         (x) => imSostituisci(f, x),
         "btn",
         // solo la cartella di questa immagine (es. img/Statistiche/Anni/)
-        { cartella: f.rel.slice(4, f.rel.lastIndexOf("/") + 1), soloQui: true },
+        // copertine e loghi (direttamente in img/): da qualunque cartella
+        f.rel.split("/").length === 2
+          ? {}
+          : { cartella: f.rel.slice(4, f.rel.lastIndexOf("/") + 1), soloQui: true },
       ),
       el(
         "button",

@@ -27,6 +27,11 @@
     attiva = -1;
     campo.setAttribute("aria-expanded", "false");
   };
+  // Avviso sotto il campo: vale solo per quello che c'è scritto adesso.
+  const avviso = (testo) => {
+    $("#b-avviso").textContent = testo;
+    $("#b-avviso").hidden = !testo;
+  };
   // Il nome già salvato resta valido in modifica (es. una regione).
   const controlla = () => {
     const codice = $("#b-codice").value;
@@ -38,12 +43,14 @@
     );
     const n = nazioni.find((x) => semplice(x.nome) === semplice(campo.value));
     nomeValido = Boolean(invariato || presente || !nazioni.length);
+    const occupata =
+      !invariato && n && !libera(n) ? `${n.nome} ha già una bandiera.` : "";
+    avviso(occupata);
+    $("#dlg-bandiera .err-dlg").textContent = "";
     campo.setCustomValidity(
       !nomeValido
         ? "Scegli una nazione dall'elenco."
-        : !invariato && n && !libera(n)
-          ? `${n.nome} ha già una bandiera.`
-          : "",
+        : occupata,
     );
   };
   window.nazioneValida = () => {
@@ -157,13 +164,12 @@
       scegli(n);
       iso.value = n.codice;
       iso.select(); // così il prossimo codice sostituisce questo
-      if (!libera(n)) avvisa(`${n.nome} ha già una bandiera.`, true);
       return;
     }
     // Codice incompleto o sconosciuto: il nome di prima non vale più.
     campo.value = "";
     controlla();
-    if (codice.length === 2) avvisa(`Codice ${codice} sconosciuto.`, true);
+    if (codice.length === 2) avviso(`Codice ${codice} sconosciuto.`);
   });
   // Se esco con un codice non valido torna quello della nazione scritta.
   iso.addEventListener("blur", () => percorsoBandiera());

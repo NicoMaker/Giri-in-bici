@@ -56,6 +56,16 @@ const imCaricaFoto = async () => {
             el(
               "div",
               { class: "ba-miniatura-azioni" },
+              imBottoneFile(
+                "Sostituisci",
+                "upload",
+                "image/jpeg",
+                false,
+                (x) => imSostituisciFoto(f, x),
+                "btn",
+                // si può scegliere una .jpg già presente in qualunque cartella
+                { accetta: /\.jpe?g$/i },
+              ),
               baBottone(
                 "trash",
                 "Elimina",
@@ -101,6 +111,27 @@ const imAggiungiFoto = async (files) => {
       `${jpg.length === 1 ? "Foto aggiunta" : `${jpg.length} foto aggiunte`} a ${stagione.replace("_", " ")} ${periodo}.`,
     );
     await imCaricaFoto();
+  } catch (e) {
+    avvisa(e.message, true);
+  } finally {
+    occupato();
+  }
+};
+const imSostituisciFoto = async (f, [file]) => {
+  const { stagione, periodo } = imScelta();
+  const si = await conferma(
+    "Sostituire la foto?",
+    `${f.file} prende la nuova immagine. Quella di adesso non si potrà recuperare.`,
+  );
+  if (!si) return;
+  try {
+    const nuovo = await baLeggiFile(file);
+    occupato("Sostituisco la foto…");
+    await chiama(
+      "/api/gestione/foto/sostituisci",
+      { stagione, periodo, file: f.file, nuovo },
+      imCaricaFoto,
+    );
   } catch (e) {
     avvisa(e.message, true);
   } finally {

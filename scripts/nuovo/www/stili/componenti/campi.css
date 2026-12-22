@@ -771,3 +771,12 @@ input[type="file"]::file-selector-button:hover {
 .galleria-bandiere [aria-pressed="true"] {
   outline: 3px solid var(--accento);
 }
+.avviso-nazione {
+  padding: 8px 12px;
+  border-radius: var(--r-s);
+  background: var(--avviso-sfondo);
+  color: var(--avviso);
+}
+.avviso-nazione[hidden] {
+  display: none;
+}
