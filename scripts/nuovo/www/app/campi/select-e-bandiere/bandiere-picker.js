@@ -60,7 +60,11 @@ const bandierePicker = (campoOFn, { compatto = false } = {}) => {
                 title: `Inserisci ${p.nome}`,
                 onclick: () => inserisci(p.codice),
               },
-              el("img", { src: p.src, alt: "", loading: "lazy" }),
+              immagineBandiera(p.codice, {
+                src: p.src,
+                alt: "",
+                loading: "lazy",
+              }),
               el("span", { text: p.nome }),
             ),
           )

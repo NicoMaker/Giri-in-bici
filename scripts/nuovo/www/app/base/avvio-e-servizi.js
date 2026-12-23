@@ -44,8 +44,7 @@ const api = async (url, corpo) => {
   } catch {
     return {
       ok: false,
-      errore:
-        "Il server non risponde. Controlla che `node scripts/server.js` sia ancora acceso.",
+      errore: "Il server deve essere avviato.",
     };
   }
 };

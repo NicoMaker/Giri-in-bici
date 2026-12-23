@@ -12,6 +12,20 @@ new MutationObserver((muts) => {
 
 // ---------- componenti condivisi con gestione.js: bandiere e link con titolo ----------
 let paesi = [];
+// Se il file della bandiera manca, al suo posto compare il codice (es. AT)
+const immagineBandiera = (codice, attributi) => {
+  const img = el("img", attributi);
+  img.addEventListener("error", () =>
+    img.replaceWith(
+      el("span", {
+        class: "bandiera-sigla",
+        title: "Immagine della bandiera mancante",
+        text: codice,
+      }),
+    ),
+  );
+  return img;
+};
 const luogoNodi = (testo) =>
   String(testo)
     .split(/(\{[A-Z][A-Z0-9_]{1,63}\})/)
@@ -21,7 +35,7 @@ const luogoNodi = (testo) =>
       if (!m) return document.createTextNode(p);
       const paese = paesi.find((x) => x.codice === m[1]);
       if (!paese) return document.createTextNode(p);
-      return el("img", {
+      return immagineBandiera(paese.codice, {
         class: "bandiera-img",
         src: paese.src,
         alt: paese.nome,

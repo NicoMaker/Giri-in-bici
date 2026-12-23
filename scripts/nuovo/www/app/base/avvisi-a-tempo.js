@@ -1,6 +1,6 @@
 // avvisi-a-tempo.js — i messaggi "Fatto" ed "Errore" spariscono da soli.
 (() => {
-  const SECONDI = 6; // cambia qui la durata
+  const SECONDI = 10; // cambia qui la durata
   document.querySelectorAll(".msg-box, .err-dlg").forEach((box) => {
     let timer;
     new MutationObserver(() => {

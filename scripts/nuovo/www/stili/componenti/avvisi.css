@@ -58,13 +58,16 @@
 }
 .notifica {
   position: fixed;
-  right: 22px;
-  bottom: 22px;
+  top: 18px;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: fit-content;
   z-index: 100;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 10px;
-  max-width: min(440px, calc(100vw - 32px));
+  max-width: min(560px, calc(100vw - 32px));
   overflow: hidden;
   padding: 14px 18px 18px;
   border: 1px solid color-mix(in srgb, var(--ok) 35%, var(--bordo));
@@ -72,6 +75,7 @@
   background: var(--ok-sfondo);
   box-shadow: var(--ombra-l);
   color: var(--ok);
+  font-size: 1.05rem;
   font-weight: 700;
   backdrop-filter: blur(10px);
   animation: dialogo 0.25s var(--molla) both;
@@ -80,6 +84,24 @@
   border-color: color-mix(in srgb, var(--errore) 35%, var(--bordo));
   background: var(--errore-sfondo);
   color: var(--errore);
+}
+.notifica[hidden] {
+  display: none;
+}
+.notifica-testo {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.notifica-ok {
+  flex: none;
+  min-width: 52px;
+  min-height: 40px;
+  border: 2px solid currentColor;
+  border-radius: var(--r-s);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
 }
 .notifica .ico {
   margin-top: 0.1em;
@@ -96,7 +118,7 @@
   transform-origin: left;
 }
 .notifica.mostra::after {
-  animation: tempo 5s linear forwards;
+  animation: tempo var(--durata, 10s) linear forwards;
 }
 @keyframes tempo {
   from {

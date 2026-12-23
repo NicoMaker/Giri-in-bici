@@ -54,7 +54,7 @@ const salvaBandiera = async (e) => {
     azzeraBandiera();
   } catch {
     avvisa(
-      "Il server non risponde. Controlla che `node scripts/server.js` sia acceso.",
+      "Il server deve essere avviato.",
       true,
     );
   } finally {

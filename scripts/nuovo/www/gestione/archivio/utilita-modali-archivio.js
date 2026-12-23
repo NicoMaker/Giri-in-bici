@@ -17,6 +17,13 @@ const nomiPaesi = (codici) =>
     .map((c) => (paesi.find((p) => p.codice === c) || { nome: c }).nome)
     .join(" ");
 let timer;
+const DURATA_AVVISO = 10; // secondi: cambia qui per l'avviso in evidenza
+const chiudiAvviso = () => {
+  clearTimeout(timer);
+  const box = $("#notifica");
+  box.hidden = true;
+  document.body.append(box);
+};
 // ---------- finestre modali ----------
 const conferma = (titolo, testo, etichetta = "Elimina") =>
   new Promise((ok) => {
@@ -44,6 +51,11 @@ document.querySelectorAll("dialog").forEach((d) => {
   d.addEventListener("click", (e) => {
     if (e.target === d) d.close();
   });
+  // se si chiude la finestra che ospita l'avviso, l'avviso resta a schermo
+  d.addEventListener("close", () => {
+    const box = $("#notifica");
+    if (d.contains(box)) document.body.append(box);
+  });
   d.querySelectorAll("[data-chiudi]").forEach((b) =>
     b.addEventListener("click", () => d.close()),
   );
@@ -53,17 +65,26 @@ const avvisa = (window.avvisa = (testo, errore = false) => {
   const box = $("#notifica");
   box.replaceChildren(
     ico(errore ? "alert" : "check"),
-    el("span", { text: testo }),
+    el("span", { class: "notifica-testo", text: testo }),
+    el("button", {
+      class: "notifica-ok",
+      type: "button",
+      text: "OK",
+      onclick: chiudiAvviso,
+    }),
   );
+  box.setAttribute("role", errore ? "alert" : "status");
+  // dentro la finestra aperta, altrimenti l'avviso finisce nascosto dietro
+  const aperta = document.querySelector("dialog[open]:not(#dlg-conferma)");
+  (aperta || document.body).append(box);
   box.classList.toggle("errore", errore);
   box.hidden = false;
   box.classList.remove("mostra");
   void box.offsetWidth; // riavvia la barra del tempo
   box.classList.add("mostra");
   clearTimeout(timer);
-  timer = setTimeout(() => {
-    box.hidden = true;
-  }, 5000);
+  box.style.setProperty("--durata", `${DURATA_AVVISO}s`);
+  timer = setTimeout(chiudiAvviso, DURATA_AVVISO * 1000);
   const dlg = document.querySelector(
     "dialog[open]:not(#dlg-conferma) .err-dlg",
   );
@@ -84,7 +105,10 @@ const chiama = async (url, corpo, ok) => {
     avvisa(r.errore, true);
     return null;
   }
-  if (r.messaggio) avvisa(r.messaggio);
+  // ogni eliminazione riuscita va confermata, anche se il server non dice nulla
+  const messaggio =
+    r.messaggio || (url.includes("/elimina") ? "Eliminazione completata." : "");
+  if (messaggio) avvisa(messaggio);
   if (ok) await ok(r);
   return r;
 };

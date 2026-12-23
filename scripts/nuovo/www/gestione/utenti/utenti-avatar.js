@@ -123,7 +123,7 @@ const caricaAvatarScelto = async () => {
     return true;
   } catch {
     avvisa(
-      "Il server non risponde. Controlla che `node scripts/server.js` sia acceso.",
+      "Il server deve essere avviato.",
       true,
     );
     return false;

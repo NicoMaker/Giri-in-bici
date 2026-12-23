@@ -195,7 +195,7 @@ Dal server (`node scripts/server.js`):
 
 ## 📊 Anno scritto nei grafici
 
-Il plugin `JS/chart/plugin-etichette-anno.js` scrive l'anno dentro fette, barre e punti, non solo come colore. Nei grafici a barre dei mesi il nome del mese è scritto dentro la barra e i km sopra, dove c'è spazio. Nel grafico dello storico totale l'anno compare dove inizia (anche con i filtri attivi).
+Il plugin `js/chart/plugin-etichette-anno.js` scrive l'anno dentro fette, barre e punti, non solo come colore. Nei grafici a barre dei mesi il nome del mese è scritto dentro la barra e i km sopra, dove c'è spazio. Nel grafico dello storico totale l'anno compare dove inizia (anche con i filtri attivi).
 
 ## 🔐 Credenziali
 

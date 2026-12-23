@@ -82,10 +82,7 @@ const controllaServer = async () => {
   pillola.title = ok ? "Server connesso" : "Server non raggiungibile";
   $("#stato-server-testo").textContent = ok ? "Online" : "Offline";
   if (!ok && serverRaggiungibile)
-    avvisa(
-      "Il server non risponde. Controlla che `node scripts/server.js` sia acceso.",
-      true,
-    );
+    avvisa("Il server deve essere avviato.", true);
   serverRaggiungibile = ok;
 };
 controllaServer();

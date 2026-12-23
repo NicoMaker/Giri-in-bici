@@ -109,7 +109,7 @@
   .notifica {
     right: 12px;
     left: 12px;
-    bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    top: calc(12px + env(safe-area-inset-top, 0px));
     max-width: none;
   }
   /* le finestre diventano schede che salgono dal basso */
