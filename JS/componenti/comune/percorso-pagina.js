@@ -101,8 +101,7 @@
       a.setAttribute("href", base + LINK[a.dataset.link](info));
     });
     const h1 = doc.querySelector('h1[data-testo="titolo"]');
-    if (h1 && info.stagione)
-      h1.classList.add(info.stagione.replace("_", "-"));
+    if (h1 && info.stagione) h1.classList.add(info.stagione.replace("_", "-"));
     doc.title = titolo(info);
     return info;
   };

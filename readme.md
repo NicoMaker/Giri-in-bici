@@ -3,15 +3,15 @@ Questa guida descrive come aggiornare i file e creare nuove stagioni e anni per 
 
 ## 🗂 Dove stanno i file
 
-| Cartella          | Contenuto                                                            |
-| ----------------- | -------------------------------------------------------------------- |
-| `JS/`             | JavaScript del sito                                                  |
-| `JS/gestionale/`  | JavaScript del gestionale: `app/`, `sezioni/`, `avvio/`              |
-| `css/`            | Fogli di stile del sito                                              |
-| `css/gestionale/` | Fogli di stile del gestionale                                        |
-| `scripts/`        | Server Node.js; `scripts/nuovo/www/` contiene solo pagina e icona    |
-| `json/`           | Dati                                                                 |
-| `Img/`            | Immagini                                                             |
+| Cartella          | Contenuto                                                         |
+| ----------------- | ----------------------------------------------------------------- |
+| `JS/`             | JavaScript del sito                                               |
+| `JS/gestionale/`  | JavaScript del gestionale: `app/`, `sezioni/`, `avvio/`           |
+| `css/`            | Fogli di stile del sito                                           |
+| `css/gestionale/` | Fogli di stile del gestionale                                     |
+| `scripts/`        | Server Node.js; `scripts/nuovo/www/` contiene solo pagina e icona |
+| `json/`           | Dati                                                              |
+| `Img/`            | Immagini                                                          |
 
 Il server unisce i file del gestionale in `/app.js`, `/gestione.js` e `/styles.css`. Un file nuovo va aggiunto, nell'ordine giusto, all'elenco in [`scripts/nuovo/server/risorse/index.js`](scripts/nuovo/server/risorse/index.js).
 
@@ -113,12 +113,12 @@ Se preferisci non usare il server, tutto si può fare modificando direttamente i
 
 Nelle pagine delle stagioni e degli anni non si scrivono anno, periodo, stagione, percorso del JSON né icona: lo script [`JS/componenti/comune/percorso-pagina.js`](JS/componenti/comune/percorso-pagina.js) li ricava dalla cartella e dal nome del file.
 
-| Pagina                           | Dati letti                                  | Icona                                |
-| -------------------------------- | ------------------------------------------- | ------------------------------------ |
-| `Estate.html`                    | `json/Estate/generale.json`                 | `Img/Estate.jpg`                     |
-| `Estate/2025.html`               | `json/Estate/Periodi/2025.json`             | `Img/Estate.jpg`                     |
-| `Autunno_Inverno/2025-2026.html` | `json/Autunno_Inverno/Periodi/2025-2026.json` | `Img/Autunno_Inverno.jpg`            |
-| `Statistiche/Anni/2025.html`     | `json/Statistiche/anni/2025.json`           | `Img/Statistiche/Anni/2025.jpg` (o `.png`) |
+| Pagina                           | Dati letti                                    | Icona                                      |
+| -------------------------------- | --------------------------------------------- | ------------------------------------------ |
+| `Estate.html`                    | `json/Estate/generale.json`                   | `Img/Estate.jpg`                           |
+| `Estate/2025.html`               | `json/Estate/Periodi/2025.json`               | `Img/Estate.jpg`                           |
+| `Autunno_Inverno/2025-2026.html` | `json/Autunno_Inverno/Periodi/2025-2026.json` | `Img/Autunno_Inverno.jpg`                  |
+| `Statistiche/Anni/2025.html`     | `json/Statistiche/anni/2025.json`             | `Img/Statistiche/Anni/2025.jpg` (o `.png`) |
 
 Primavera funziona come Estate. Nell'HTML, un elemento con `data-testo="..."` viene riempito dallo script, e un link con `data-link="..."` riceve stagione e anno. Il nome del file è quindi obbligatorio: anno (`2027`) oppure biennio per Autunno - Inverno (`2027-2028`).
 

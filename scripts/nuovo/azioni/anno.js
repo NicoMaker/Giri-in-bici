@@ -18,7 +18,7 @@ const applicaAnno = (piano, d) => {
   // Icona (favicon) dell'anno
   const img = cartellaImg();
   const cartellaIcone = `${img}/Statistiche/Anni`;
-    // La pagina cerca il file <anno>.<estensione>: qui si fa in modo che esista.
+  // La pagina cerca il file <anno>.<estensione>: qui si fa in modo che esista.
   const presente = (n) =>
     fs.existsSync(piano.assoluto(`${cartellaIcone}/${n}`));
   const gia = ["jpg", "png", "jpeg", "webp", "gif"]
