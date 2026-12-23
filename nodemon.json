@@ -1,4 +1,0 @@
-{
-  "watch": ["scripts", "json/Gestionale"],
-  "ext": "js,json"
-}
