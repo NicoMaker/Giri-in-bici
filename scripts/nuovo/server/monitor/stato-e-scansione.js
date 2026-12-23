@@ -55,7 +55,7 @@ const visita = (cartella, trovati) => {
 };
 
 const area = (rel) => {
-  if (/^Img\/Icons\/Bandiere\//i.test(rel) || /^json\/Bandiere-/i.test(rel))
+  if (/^Img\/Icons\/Bandiere\//i.test(rel) || /^json\/Bandiere\//i.test(rel))
     return "bandiere";
   if (/^(img|json)\/About_US\//i.test(rel)) return "utenti";
   if (/^(img|json)\/Bici\//i.test(rel)) return "bici";

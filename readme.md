@@ -43,7 +43,7 @@ Il gestionale controlla le cartelle `Img` e `json`: se aggiungi o cambi un file 
 ### Bandiere con il server
 
 1. Apri la sezione **Bandiere** → **Nuova bandiera**, scrivi il nome (es. `Slovenia`) e scegli l'immagine PNG, JPG o WebP. Il campo **Codice** è facoltativo: se lo lasci vuoto il codice è il nome in maiuscolo (`SLOVENIA`), altrimenti scrivi per esempio il codice ISO (`SI`). Il codice si sceglie alla creazione e poi non cambia; sotto il nome vedi subito quale verrà usato nei giri (es. `{SLOVENIA}`).
-2. Il server salva l'immagine in `Img/Icons/Bandiere/Slovenia.png` e la registra, con il suo codice, in [`json/Bandiere-personalizzate.json`](json/Bandiere-personalizzate.json).
+2. Il server salva l'immagine in `Img/Icons/Bandiere/Slovenia.png` e la registra, con il suo codice, in [`json/Bandiere/Bandiere-personalizzate.json`](json/Bandiere/Bandiere-personalizzate.json).
 3. Nei giri la bandiera si sceglie dal campo "bandiera" del luogo. Le pagine **Giri** e **About us** mostrano da sole l'elenco dei paesi con le loro bandiere: non serve toccare l'HTML.
 
 Se metti un'immagine direttamente in `Img/Icons/Bandiere/` il server la registra da solo all'avvio e mentre è acceso.
@@ -154,7 +154,7 @@ Se preferisci non usare il server, tutto si può fare modificando direttamente i
 Le bandiere si inseriscono a mano così:
 
 1. **Metti l'immagine** (PNG, JPG o WebP, con un nome senza spazi né accenti, es. `Slovenia.png`) direttamente in [`Img/Icons/Bandiere/`](Img/Icons/Bandiere).
-2. **Registrala nel file di riferimento** [`json/Bandiere-personalizzate.json`](json/Bandiere-personalizzate.json) aggiungendo una voce:
+2. **Registrala nel file di riferimento** [`json/Bandiere/Bandiere-personalizzate.json`](json/Bandiere/Bandiere-personalizzate.json) aggiungendo una voce:
 
    ```json
    {
@@ -178,7 +178,7 @@ Le bandiere si inseriscono a mano così:
    <img src="/Img/Icons/Bandiere/Slovenia.png" alt="Slovenia" />
    ```
 
-4. Le pagine **Giri** e **About us** leggono `json/Bandiere-personalizzate.json` e mostrano da sole le bandiere registrate: la voce nel file di riferimento è quindi **obbligatoria** anche senza server.
+4. Le pagine **Giri** e **About us** leggono `json/Bandiere/Bandiere-personalizzate.json` e mostrano da sole le bandiere registrate: la voce nel file di riferimento è quindi **obbligatoria** anche senza server.
 
 Per eliminarla fai il contrario: togli la voce dal JSON, cancella l'immagine e rimuovi l'`<img>` dai giri che la usano.
 

@@ -7,6 +7,7 @@ const apriPalette = () => {
   $("#palette-q").focus();
   // i giri si caricano alla prima apertura di una sezione: qui servono per la ricerca
   if (!giri.length) caricaTutto().then(disegnaPalette);
+  if (!baDati) baCarica().then(disegnaPalette);
 };
 palette.addEventListener("click", (e) => {
   if (e.target === palette) palette.close();

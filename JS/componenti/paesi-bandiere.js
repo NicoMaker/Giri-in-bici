@@ -1,5 +1,5 @@
 // Elenco dei paesi con bandiera nelle pagine Giri e About us: si costruisce da solo
-// da json/Bandiere-personalizzate.json, quindi una bandiera creata nel gestionale compare qui senza toccare l'HTML.
+// da json/Bandiere/Bandiere-personalizzate.json, quindi una bandiera creata nel gestionale compare qui senza toccare l'HTML.
 (() => {
   const nodi = document.querySelectorAll("[data-paesi-bandiere]");
   if (!nodi.length) return;
@@ -12,7 +12,7 @@
       "height:1.2em;vertical-align:-0.15em;margin:0 0.15em;display:inline-block";
     return img;
   };
-  fetch("/json/Bandiere-personalizzate.json", { cache: "no-cache" })
+  fetch("/json/Bandiere/Bandiere-personalizzate.json", { cache: "no-cache" })
     .then((r) => (r.ok ? r.json() : []))
     .then((lista) => {
       const bandiere = (Array.isArray(lista) ? lista : []).filter(

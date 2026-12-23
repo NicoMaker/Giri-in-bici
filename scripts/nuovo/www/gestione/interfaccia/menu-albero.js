@@ -27,7 +27,10 @@ const voceAlbero = (s) => {
   const attuale = s === sezioneAttuale;
   const icona = document.querySelector(`.tabs [data-vai="${s}"] svg`);
   const figli = aperta
-    ? componentiSezione(s, ".scheda:not(.barra-sezione) h2")
+    ? componentiSezione(
+        s,
+        ".barra-sezione button, .scheda:not(.barra-sezione) h2, .sezione-colori h3",
+      )
     : [];
   return el(
     "div",

@@ -1,5 +1,5 @@
 // bandiere-nazioni.js — campo "Nazione" con ricerca mentre si scrive.
-// Si può salvare solo una nazione presente in json/Codici-ISO.json.
+// Si può salvare solo una nazione presente in json/Bandiere/Codici-ISO.json.
 (() => {
   const campo = $("#b-nome");
   const lista = $("#b-nazioni");

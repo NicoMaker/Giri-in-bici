@@ -10,7 +10,7 @@ const { RADICE } = require("./impostazioni");
 //   "Da Tarvisio a Bled {SLOVENIA}"   →   <img src="/Img/Icons/Bandiere/Slovenia.png" alt="Slovenia">
 // Esistono SOLO le bandiere create dall'utente (sezione "Bandiere" dell'interfaccia): ogni
 // immagine sta direttamente in Img/Icons/Bandiere/<Nome>.png|jpg|webp ed è registrata in
-// json/Bandiere-personalizzate.json (codice, nome, file).
+// json/Bandiere/Bandiere-personalizzate.json (codice, nome, file).
 // Se un'immagine viene messa in quella cartella a mano (o da codice), sincronizzaBandiere() la
 // registra da sola nel catalogo: compare subito nel gestionale e nelle pagine del sito.
 //
@@ -23,6 +23,7 @@ const CARTELLA_BANDIERE = "Img/Icons/Bandiere";
 const FILE_BANDIERE_PERSONALIZZATE = path.join(
   RADICE,
   "json",
+  "Bandiere",
   "Bandiere-personalizzate.json",
 );
 const RE_FILE_BANDIERA = /^[A-Za-z0-9_-]+\.(?:png|jpe?g|webp)$/i;
@@ -51,11 +52,14 @@ const codiceDaNome = (nome) => {
   return c.slice(0, 63).replace(/_+$/g, "") || "BANDIERA";
 };
 
-// Il codice non sta nel catalogo: si ricava dal nome leggendo json/Codici-ISO.json.
+// Il codice non sta nel catalogo: si ricava dal nome leggendo json/Bandiere/Codici-ISO.json.
 // Se il nome non è uno Stato (es. una regione) vale il nome in maiuscolo.
 const codiceBandiera = (nome) => {
   const paesi = JSON.parse(
-    fs.readFileSync(path.join(RADICE, "json", "Codici-ISO.json"), "utf8"),
+    fs.readFileSync(
+      path.join(RADICE, "json", "Bandiere", "Codici-ISO.json"),
+      "utf8",
+    ),
   );
   const k = codiceDaNome(nomeCartella(nome));
   const paese = paesi.find((p) =>
@@ -65,7 +69,10 @@ const codiceBandiera = (nome) => {
 };
 const elencoNazioni = () =>
   JSON.parse(
-    fs.readFileSync(path.join(RADICE, "json", "Codici-ISO.json"), "utf8"),
+    fs.readFileSync(
+      path.join(RADICE, "json", "Bandiere", "Codici-ISO.json"),
+      "utf8",
+    ),
   ).map(({ codice, nome }) => ({ codice, nome }));
 const senzaCodice = (catalogo) =>
   catalogo.map(({ codice, sigla, ...resto }) => resto);

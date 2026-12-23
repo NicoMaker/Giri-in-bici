@@ -51,7 +51,7 @@ const palette = el(
   el("input", {
     id: "palette-q",
     type: "search",
-    placeholder: "Cerca una sezione, un campo, un pulsante o un giro…",
+    placeholder: "Cerca giri, bici, utenti, bandiere, sezioni…",
     autocomplete: "off",
     "aria-label": "Cerca azioni e giri",
   }),
@@ -73,6 +73,62 @@ const palette = el(
 document.body.append(palette);
 let vociPalette = [];
 let attiva = 0;
+// contenuti delle sezioni: bici, utenti, bandiere e periodi
+const filtraIn = (sezione, campo, valore) =>
+  vaiA(sezione, () => {
+    const c = $(campo);
+    c.value = valore;
+    c.dispatchEvent(new Event("input", { bubbles: true }));
+    c.closest(".scheda")?.scrollIntoView({ behavior: "smooth" });
+  });
+const contenutiPalette = (q) => {
+  const voce = (t, s, i, sezione, campo, valore, altro = "") => ({
+    t,
+    s,
+    i,
+    testo: `${t} ${altro}`,
+    f: () => filtraIn(sezione, campo, valore),
+  });
+  return [
+    ...(baDati?.bici || []).map((b) =>
+      voce(b.nome, "Bici", "bike", "bici", "#ba-filtro", b.nome),
+    ),
+    ...utenti.map((u) =>
+      voce(
+        u.name || u.username,
+        "Utente",
+        "users",
+        "utenti",
+        "#u-filtro",
+        u.username,
+        u.username,
+      ),
+    ),
+    ...paesi.map((p) =>
+      voce(
+        p.nome,
+        "Bandiera",
+        "flag",
+        "bandiere",
+        "#b-filtro",
+        p.nome,
+        p.codice,
+      ),
+    ),
+    ...stagioni.map((x) =>
+      voce(
+        `${x.etichetta} ${x.periodo}`,
+        "Periodo",
+        "calendar",
+        "colori",
+        "#p-filtro",
+        x.periodo,
+      ),
+    ),
+  ]
+    .filter((v) => norm(v.testo).includes(q))
+    .slice(0, 12);
+};
 const disegnaPalette = () => {
   const q = norm($("#palette-q").value.trim());
   const azioni = azioniPalette().filter(
@@ -114,7 +170,24 @@ const disegnaPalette = () => {
           .filter((c) => norm(c.testo).includes(q))
           .slice(0, 12)
       : [];
-  vociPalette = [...azioni, ...componenti, ...trovati];
+  const opzioniModuli =
+    q.length >= 2
+      ? campiNascosti()
+          .filter((c) => norm(`${c.t} ${c.dove}`).includes(q))
+          .slice(0, 12)
+          .map((c) => ({ t: c.t, s: `In ${c.dove}`, i: "search", f: c.f }))
+      : [];
+  const contenuti = q.length >= 2 ? contenutiPalette(q) : [];
+  // niente doppioni (es. il nome di una bici che è anche un titolo nella pagina)
+  const giaTrovati = new Set(contenuti.map((v) => v.t));
+  const altri = componenti.filter((c) => !giaTrovati.has(c.t));
+  vociPalette = [
+    ...azioni,
+    ...contenuti,
+    ...altri,
+    ...opzioniModuli,
+    ...trovati,
+  ];
   attiva = Math.min(attiva, Math.max(0, vociPalette.length - 1));
   $("#palette-lista").replaceChildren(
     ...(vociPalette.length

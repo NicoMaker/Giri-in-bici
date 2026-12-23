@@ -17,7 +17,7 @@ const modificaBandieraPersonalizzata = (codice, nuovoNome, buffer) => {
       );
     }
   }
-  // Il codice segue il nome (json/Codici-ISO.json).
+  // Il codice segue il nome (json/Bandiere/Codici-ISO.json).
   const codiceFinale = codiceBandiera(etichetta);
   if (
     codiceFinale !== codice &&

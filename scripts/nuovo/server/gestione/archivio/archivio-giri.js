@@ -31,7 +31,8 @@ const {
 const { parseData } = require("./date");
 
 const assoluto = (rel) => path.join(RADICE, rel);
-const FILE_BANDIERE_PERSONALIZZATE = "json/Bandiere-personalizzate.json";
+const FILE_BANDIERE_PERSONALIZZATE =
+  "json/Bandiere/Bandiere-personalizzate.json";
 const leggi = (rel) => JSON.parse(fs.readFileSync(assoluto(rel), "utf8"));
 const formattaJson = (x) => `${JSON.stringify(x, null, 2)}\n`;
 const escapeHtml = (s) =>

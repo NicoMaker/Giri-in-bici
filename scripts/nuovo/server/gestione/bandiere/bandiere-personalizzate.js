@@ -1,5 +1,5 @@
 // Bandiere personalizzate: ogni immagine sta direttamente in Img/Icons/Bandiere/<Nome>.<ext>
-// ed è registrata in json/Bandiere-personalizzate.json. Creare, rinominare, sostituire ed eliminare
+// ed è registrata in json/Bandiere/Bandiere-personalizzate.json. Creare, rinominare, sostituire ed eliminare
 // passano da qui; le immagini messe a mano nella cartella le registra sincronizzaBandiere().
 const estensioneImmagineBandiera = (buffer) => {
   if (!Buffer.isBuffer(buffer) || buffer.length < 12)
@@ -65,7 +65,7 @@ const bandieraDaCodice = (codice) =>
 const salvaBandieraPersonalizzata = (nome, buffer) => {
   const { etichetta, base } = validaNomeBandiera(nome);
   const estensione = estensioneImmagineBandiera(buffer);
-  // Codice usato nei giri: ricavato dal nome con json/Codici-ISO.json.
+  // Codice usato nei giri: ricavato dal nome con json/Bandiere/Codici-ISO.json.
   const codice = codiceBandiera(etichetta);
   const file = `${base}.${estensione}`;
   sincronizzaBandiere(); // così vedo anche le immagini messe a mano
