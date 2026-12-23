@@ -21,7 +21,7 @@ const rigaPalette = (v, classe, ...dentro) => {
     "li",
     {
       class: `${classe}${n === attiva ? " attiva" : ""}`,
-      style: tinta(v.z),
+      "data-tinta": v.z,
       "data-n": String(n),
       onmousemove: () => n !== attiva && segnaAttiva(n),
       onclick: () => eseguiPalette(n),
@@ -63,7 +63,7 @@ const figliPalette = (z) => {
   return [
     el("li", {
       class: "palette-sotto",
-      style: tinta(z),
+      "data-tinta": z,
       text: "In questa sezione",
     }),
     ...figli.map((c) =>
@@ -75,7 +75,7 @@ const testaGruppo = (g, chiudibile) => {
   const chiuso = chiudibile && paletteChiusi.has(g.nome);
   return el(
     "li",
-    { class: "palette-gruppo", style: `--tinta: ${g.colore}` },
+    { class: "palette-gruppo" },
     el(
       "button",
       {

@@ -20,7 +20,7 @@ const voceAlbero = (s) => {
   const figli = aperta ? componentiSezione(s, SELETTORE_FIGLI) : [];
   return el(
     "div",
-    { class: `albero-voce${attuale ? " attuale" : ""}`, style: tinta(s) },
+    { class: `albero-voce${attuale ? " attuale" : ""}`, "data-tinta": s },
     el(
       "div",
       { class: "albero-riga" },
@@ -83,7 +83,6 @@ const disegnaAlbero = () =>
         {
           type: "button",
           class: "albero-gruppo",
-          style: `--tinta: ${g.colore}`,
           "aria-expanded": String(!chiuso),
           onclick: () => alterna(gruppiChiusi, g.nome),
         },

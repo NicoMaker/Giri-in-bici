@@ -8,14 +8,15 @@ const path = require("path");
 const { STAGIONI } = require("../base/impostazioni");
 const { leggiJson, ordinaPeriodi } = require("../base/utilita");
 const { cartellaImg, elencaFoto } = require("../immagini/foto");
+const { percorsoFoto, scriviGalleria } = require("./stagione");
 
 const applicaFoto = (piano, d) => {
   const { s, periodo } = d;
   const foto = d.foto || [];
-  const fileHtml = `${s.cartella}/${periodo}.html`;
-  let html = piano.leggi(fileHtml);
-  const gal = html.match(/(<div class="gallery">)([\s\S]*?)(\n[ \t]*<\/div>)/);
-  if (!gal) throw new Error(`In ${fileHtml} non trovo <div class="gallery">.`);
+  const fileJson = `json/${s.cartella}/Foto/${periodo}.json`;
+  const galleria = piano.esiste(fileJson)
+    ? JSON.parse(piano.leggi(fileJson))
+    : [];
 
   // Le foto nuove continuano la numerazione e non sovrascrivono mai quelle che ci sono.
   // Se un file caricato è identico a uno già nella cartella del periodo non lo copio:
@@ -24,11 +25,8 @@ const applicaFoto = (piano, d) => {
   const img = cartellaImg();
   const cartellaFoto = `${img}/${s.cartella}/${periodo}`;
   const dirFoto = piano.assoluto(cartellaFoto);
-  const nelHtml = (gal[2].match(/class="shot"/g) || []).length;
   const inGalleria = new Set(
-    [...gal[2].matchAll(/href="[^"]*\/([^"\/]+)"/g)].map((m) =>
-      decodeURIComponent(m[1]),
-    ),
+    galleria.map((src) => decodeURIComponent(src.split("/").pop())),
   );
   const nellaCartella = fs.existsSync(dirFoto)
     ? fs.readdirSync(dirFoto).filter((n) => /\.jpe?g$/i.test(n))
@@ -38,7 +36,7 @@ const applicaFoto = (piano, d) => {
     const m = n.match(/^(\d+)\.jpe?g$/i);
     if (m) nelleCartella = Math.max(nelleCartella, parseInt(m[1], 10));
   }
-  let prossimo = Math.max(nelHtml, nelleCartella) + 1;
+  let prossimo = Math.max(galleria.length, nelleCartella) + 1;
   const impronta = (b) => crypto.createHash("sha1").update(b).digest("hex");
   const hashCartella = new Map(); // nome -> impronta (calcolata solo se serve)
   const trovaIdentica = (buf) => {
@@ -86,45 +84,10 @@ const applicaFoto = (piano, d) => {
       "Niente da aggiungere: le foto scelte sono già nella galleria di questo periodo.",
     );
 
-  const rientroDiv = html.slice(
-    html.lastIndexOf("\n", gal.index) + 1,
-    gal.index,
-  );
-  const r1 = `${rientroDiv}  `;
-  const r2 = `${r1}  `;
-  const r3 = `${r2}  `;
-  const blocchi = daAggiungere.map((nome) => {
-    const src = `/Img/${s.cartella}/${periodo}/${encodeURIComponent(nome)}`;
-    const numero = nome.replace(/\.jpe?g$/i, "");
-    return [
-      `${r1}<a`,
-      `${r2}class="shot"`,
-      `${r2}href="${src}"`,
-      `${r2}download`,
-      `${r2}target="_blank"`,
-      `${r2}rel="noopener"`,
-      `${r1}>`,
-      `${r2}<img`,
-      `${r3}class="immagine"`,
-      `${r3}src="${src}"`,
-      `${r3}alt="Foto ${s.testo} ${periodo} numero ${numero}"`,
-      `${r3}loading="lazy"`,
-      `${r2}/>`,
-      `${r1}</a>`,
-    ].join("\n");
-  });
-
-  // tolgo il commento segnaposto della galleria vuota, se c'è
-  const dentro = gal[2].replace(/\n[ \t]*<!-- Foto:[\s\S]*?-->/, "");
-  html =
-    html.slice(0, gal.index) +
-    gal[1] +
-    dentro +
-    "\n" +
-    blocchi.join("\n") +
-    gal[3] +
-    html.slice(gal.index + gal[0].length);
-  piano.modifica(fileHtml, html);
+  scriviGalleria(piano, s, periodo, [
+    ...galleria,
+    ...daAggiungere.map((nome) => percorsoFoto(s, periodo, nome)),
+  ]);
 
   piano.note.push(
     `${daAggiungere.length} foto aggiunte alla galleria di ${s.testo} ${periodo}`,
@@ -137,7 +100,7 @@ const applicaFoto = (piano, d) => {
         ]
       : []),
     ...(gia.length ? [`• già in galleria, saltate: ${gia.join(", ")}`] : []),
-    `• ${fileHtml}: aggiunti ${daAggiungere.length} blocchi alla galleria`,
+    `• ${fileJson}: aggiunte ${daAggiungere.length} foto alla galleria`,
   );
 };
 

@@ -26,6 +26,7 @@ dialog.palette {
   list-style: none;
 }
 .palette-gruppo {
+  --tinta: #5a6784;
   margin-top: 6px;
   border-top: 1px solid var(--bordo);
   color: color-mix(in srgb, var(--tinta, #556079) 68%, #000);

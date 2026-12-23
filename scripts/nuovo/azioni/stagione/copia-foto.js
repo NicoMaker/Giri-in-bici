@@ -1,5 +1,7 @@
 module.exports = {
-  costruisciGalleria,
+  fileFoto,
+  percorsoFoto,
+  scriviGalleria,
   contaGiroInStatistiche,
   applicaStagione,
 };

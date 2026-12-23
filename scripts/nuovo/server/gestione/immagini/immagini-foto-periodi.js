@@ -1,20 +1,14 @@
 // immagini-foto-periodi.js — continua immagini-presenti.js.
-// Nomi dei file citati nella galleria della pagina del periodo.
-const fotoInGalleria = (html, base) => {
-  const trovate = new Set();
-  const re = new RegExp(`href="${escRegExp(base)}/([^"/]+)"`, "g");
-  for (const m of html.matchAll(re)) trovate.add(decodeURIComponent(m[1]));
-  return trovate;
-};
-const leggiPagina = (rel) => {
-  const file = assoluto(rel);
-  if (!fs.existsSync(file)) throw new Error(`Pagina non trovata: ${rel}`);
-  return fs.readFileSync(file, "utf8");
+// Nomi dei file in galleria (json/<Stagione>/Foto/<periodo>.json).
+const fotoInGalleria = (d, periodo) => {
+  const file = `json/${d.s.cartella}/Foto/${periodo}.json`;
+  const elenco = fs.existsSync(assoluto(file)) ? leggi(file) : [];
+  return new Set(elenco.map((src) => decodeURIComponent(src.split("/").pop())));
 };
 
 const fotoPeriodo = ({ stagione, periodo }) => {
   const d = datiPeriodoFoto(stagione, periodo);
-  const nella = fotoInGalleria(leggiPagina(d.pagina), d.base);
+  const nella = fotoInGalleria(d, periodo);
   const foto = elencaImmaginiCartella(d.cartella, FOTO_JPG).map((file) => ({
     file,
     src: `${d.base}/${encodeURIComponent(file)}?v=${Math.round(fs.statSync(assoluto(`${d.cartella}/${file}`)).mtimeMs)}`,

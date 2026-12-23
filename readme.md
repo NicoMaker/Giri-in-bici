@@ -104,6 +104,47 @@ Se preferisci non usare il server, tutto si può fare modificando direttamente i
 1. **Struttura HTML**
 
    Crea il file HTML per la stagione nelle cartelle di riferimento, seguendo il percorso indicato, e inserendo l'anno della stagione:
+
+- **Primavera** 🌸: [`Primavera/`](Primavera/)
+- **Estate** 🌞: [`Estate/`](Estate/)
+- **Autunno Inverno** 🍁❄️: [`Autunno_Inverno/`](Autunno_Inverno/)
+
+2. **File JSON per la Nuova Stagione**
+
+   Crea un file JSON per la nuova stagione all'interno della cartella di riferimento con il nome dell'anno:
+
+- **Primavera** 🌸: [`json/Primavera/Periodi/`](json/Primavera/Periodi/)
+- **Estate** 🌞: [`json/Estate/Periodi/`](json/Estate/Periodi/)
+- **Autunno Inverno** 🍁❄️: [`json/Autunno_Inverno/Periodi/`](json/Autunno_Inverno/Periodi/)
+
+3. **File JSON per le Foto della Nuova Stagione**
+
+   Crea il file JSON dedicato alle foto della stagione con il nome dell'anno nel percorso `json/<Stagione>/Foto/<anno>.json`:
+
+- **Primavera** 🌸: [`json/Primavera/Foto/`](json/Primavera/Foto/)
+- **Estate** 🌞: [`json/Estate/Foto/`](json/Estate/Foto/)
+- **Autunno Inverno** 🍁❄️: [`json/Autunno_Inverno/Foto/`](json/Autunno_Inverno/Foto/)
+
+4. **Aggiornamento del File Principale della Stagione 🌸🌞🍁❄️**
+
+   Aggiorna il file principale del nuovo periodo nella stagione in cui hai creato la nuova sottostagione, specificando il percorso del file con il nome e il colore del nuovo periodo come fatto per gli altri. Il percorso da inserire nel campo `subPeriods` deve puntare al file JSON reale sotto `json/`:
+
+- **Primavera** 🌸: [`json/Primavera/generale.json`](json/Primavera/generale.json)
+- **Estate** 🌞: [`json/Estate/generale.json`](json/Estate/generale.json)
+- **Autunno Inverno** 🍁❄️: [`json/Autunno_Inverno/generale.json`](json/Autunno_Inverno/generale.json)
+
+5. **Sistemazione file Stagioni.json**
+
+- **Stagione Generale** 🌸🌞🍁❄️: [`json/Statistiche/anni/stagioni/stagioni.json`](json/Statistiche/anni/stagioni/stagioni.json)
+  Aggiungi il percorso del nuovo anno nella stagione interessata all'interno dei vari sottoperiodi, usando il percorso reale `json/<Stagione>/Periodi/<anno>.json`.
+
+### Creazione della Nuova Stagione
+
+### Passaggi da Seguire
+
+1. **Struttura HTML**
+
+   Crea il file HTML per la stagione nelle cartelle di riferimento, seguendo il percorso indicato, e inserendo l'anno della stagione:
    - **Primavera** 🌸: [`Primavera/`](Primavera/)
    - **Estate** 🌞: [`Estate/`](Estate/)
    - **Autunno Inverno** 🍁❄️: [`Autunno_Inverno/`](Autunno_Inverno/)

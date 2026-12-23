@@ -57,7 +57,12 @@ const eliminaPeriodo = ({ stagione, periodo }) => {
       backup.set(p, null);
     } else backup.set(p, fs.readFileSync(p));
   };
-  const destinazioni = [assoluto(giroFile), assoluto(pagina), immaginiAssoluto];
+  const destinazioni = [
+    assoluto(giroFile),
+    assoluto(pagina),
+    assoluto(`json/${s.cartella}/Foto/${periodo}.json`),
+    immaginiAssoluto,
+  ];
   destinazioni.forEach(raccogliBackup);
   const fileOriginali = new Map(
     [...changes.keys()].map((rel) => [

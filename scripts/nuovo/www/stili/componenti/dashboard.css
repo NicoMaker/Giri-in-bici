@@ -64,6 +64,8 @@
     /* barra di scorrimento ben visibile, con le frecce su e giù */
     scrollbar-width: auto;
     scrollbar-color: #9db4c0 #eef1f8;
+    /* bianco per tutta la lunghezza, anche quando il menu è scorso */
+    background: #fff;
   }
   .testata::before {
     background: #fff;
@@ -257,6 +259,7 @@
     color: color-mix(in srgb, var(--tinta) 68%, #000);
   }
   .albero .albero-gruppo {
+    --tinta: #5a6784;
     display: flex;
     align-items: center;
     gap: 10px;

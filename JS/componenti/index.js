@@ -28,6 +28,8 @@ import "./ancore/ancore.js"; // ancore alle sezioni di ogni pagina
 import "./ricerca-tabelle/ricerca-tabelle.js"; // campo "Cerca" sopra ogni tabella di dati
 import "./frecce-tabelle/frecce-tabelle.js"; // frecce su/giù/sinistra/destra dentro ogni tabella
 import "./scorrimento-visibile/scorrimento-visibile.js"; // fa capire che ci sono altri dati da scorrere
+import "./galleria/immagini-mancanti.js"; // niente riquadri rotti se un'immagine manca
+import "./galleria/galleria.js"; // foto dei periodi, lette da json/<Stagione>/Foto/<periodo>.json
 import "./colori-stagioni.js"; // colore delle stagioni scelto dal gestionale
 import { registra } from "./comune/registra.js";
 import { GibBarra } from "./barra/barra.js";

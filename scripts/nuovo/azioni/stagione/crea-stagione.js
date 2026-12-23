@@ -25,47 +25,15 @@ const {
 const { cartellaImg, ordineNaturale } = require("../immagini/foto");
 const { aggiungiAArray, aggiungiAOggetto } = require("../json/json-chirurgico");
 
-const costruisciGalleria = (html, s, periodo, nomi) => {
-  const gal = html.match(
-    /(<div class="gallery">)([\s\S]*?)(\n[ \t]*<\/div>|<\/div>)/,
-  );
-  if (!gal)
-    throw new Error('Nel modello HTML non trovo <div class="gallery">.');
-  const rientroDiv = html.slice(
-    html.lastIndexOf("\n", gal.index) + 1,
-    gal.index,
-  );
-  const r1 = `${rientroDiv}  `;
-  const r2 = `${r1}  `;
-  const blocchi = nomi.map((nome) => {
-    const src = `/Img/${s.cartella}/${periodo}/${encodeURIComponent(nome)}`;
-    return [
-      `${r1}<a`,
-      `${r2}class="shot"`,
-      `${r2}href="${src}"`,
-      `${r2}download`,
-      `${r2}target="_blank"`,
-      `${r2}rel="noopener"`,
-      `${r1}>`,
-      `${r2}<img`,
-      `${r2}  class="immagine"`,
-      `${r2}  src="${src}"`,
-      `${r2}  alt="Foto ${s.testo} ${periodo} numero ${nome.replace(/\.jpe?g$/i, "")}"`,
-      `${r2}  loading="lazy"`,
-      `${r2}/>`,
-      `${r1}</a>`,
-    ].join("\n");
-  });
-  const nuovo = nomi.length
-    ? `\n${blocchi.join("\n")}\n${rientroDiv}`
-    : `\n${r1}<!-- Foto: aggiungile dal gestionale (Aggiungi foto). -->\n${rientroDiv}`;
-  return (
-    html.slice(0, gal.index) +
-    gal[1] +
-    nuovo +
-    "</div>" +
-    html.slice(gal.index + gal[0].length)
-  );
+// Le foto in galleria stanno in json/<Stagione>/Foto/<periodo>.json (elenco dei percorsi).
+const fileFoto = (s, periodo) => `json/${s.cartella}/Foto/${periodo}.json`;
+const percorsoFoto = (s, periodo, nome) =>
+  `/Img/${s.cartella}/${periodo}/${encodeURIComponent(nome)}`;
+const scriviGalleria = (piano, s, periodo, percorsi) => {
+  const file = fileFoto(s, periodo);
+  const testo = `${JSON.stringify(percorsi, null, 2)}\n`;
+  if (piano.esiste(file)) piano.modifica(file, testo);
+  else piano.crea(file, testo);
 };
 
 // Quali file mostrare in galleria. Le foto già nella cartella del periodo non vengono ricopiate;

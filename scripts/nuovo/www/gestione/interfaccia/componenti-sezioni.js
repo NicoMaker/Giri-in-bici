@@ -8,19 +8,15 @@ const NOMI_SEZIONI = {
   immagini: "Immagini",
   colori: "Colori e periodi",
 };
-// Gruppi e colori: gli stessi nel menu laterale e nella ricerca rapida.
+// Gruppi: gli stessi nel menu laterale e nella ricerca rapida. Il colore di ogni voce è quello
+// della sua pagina: data-tinta="sezione" lo prende dal tema (stili/componenti/tema-strada/base.css).
 const GRUPPI_MENU = [
-  { nome: "Giri", colore: "#0d9488", sezioni: ["inserimento", "archivio"] },
-  {
-    nome: "Catalogo",
-    colore: "#c79a2b",
-    sezioni: ["bandiere", "bici", "immagini", "colori"],
-  },
-  { nome: "Persone", colore: "#7c5bd0", sezioni: ["utenti"] },
+  { nome: "Giri", sezioni: ["inserimento", "archivio"] },
+  { nome: "Catalogo", sezioni: ["bandiere", "bici", "immagini", "colori"] },
+  { nome: "Persone", sezioni: ["utenti"] },
 ];
 const gruppoDi = (sezione) =>
   GRUPPI_MENU.find((g) => g.sezioni.includes(sezione)) || GRUPPI_MENU[0];
-const tinta = (sezione) => `--tinta: ${gruppoDi(sezione).colore}`;
 const SELETTORE_FIGLI =
   ".barra-sezione button, .scheda:not(.barra-sezione) h2, .sezione-colori h3";
 const testoPulito = (n) =>

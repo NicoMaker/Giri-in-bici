@@ -14,8 +14,13 @@ const applicaStagione = (piano, d) => {
     d.fotoDaCopiare || [],
     d.nFoto,
   );
-  nuovoHtml = costruisciGalleria(nuovoHtml, s, d.periodo, foto.nomi);
-  // la galleria è già stata portata al nuovo periodo: il vecchio non deve restare da nessuna parte
+  scriviGalleria(
+    piano,
+    s,
+    d.periodo,
+    foto.nomi.map((n) => percorsoFoto(s, d.periodo, n)),
+  );
+  // il vecchio periodo non deve restare da nessuna parte
   if (nuovoHtml.includes(d.ultimo))
     throw new Error(`Nel nuovo HTML è rimasto "${d.ultimo}".`);
   piano.crea(`${s.cartella}/${d.periodo}.html`, nuovoHtml);
