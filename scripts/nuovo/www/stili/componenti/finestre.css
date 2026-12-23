@@ -97,3 +97,48 @@ dialog::backdrop {
   gap: 6px;
   font-weight: 700;
 }
+.finestra-nome {
+  width: min(480px, calc(100vw - 24px));
+}
+.finestra-nome .dlg-testa h2 {
+  font-size: 1.3rem;
+}
+.fn-anteprima {
+  display: grid;
+  place-items: center;
+  height: 180px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  border: 1px solid var(--bordo);
+  border-radius: var(--r-m);
+  background: var(--carta-2);
+}
+.fn-anteprima img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.fn-dove {
+  display: block;
+  margin-bottom: 14px;
+  color: var(--testo-2);
+  font-size: 0.78rem;
+  overflow-wrap: anywhere;
+}
+.fn-campo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 18px;
+}
+.fn-campo input {
+  flex: 1;
+  min-width: 0;
+}
+.fn-estensione {
+  padding: 8px 12px;
+  border-radius: var(--r-s);
+  background: var(--carta-2);
+  color: var(--testo-2);
+  font-weight: 700;
+}

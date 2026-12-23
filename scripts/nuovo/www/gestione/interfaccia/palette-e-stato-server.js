@@ -2,9 +2,20 @@ const apriPalette = () => {
   document.querySelectorAll("dialog[open]").forEach((d) => d.close());
   $("#palette-q").value = "";
   attiva = 0;
+  paletteAperte.clear();
+  paletteChiusi.clear();
+  paletteAperte.add(sezioneAttuale);
   disegnaPalette();
+  // parte dalla sezione in cui ci si trova
+  const qui = vociPalette.findIndex(
+    (v) => v.s === "Sezione" && v.z === sezioneAttuale,
+  );
+  segnaAttiva(Math.max(0, qui));
   palette.showModal();
   $("#palette-q").focus();
+  $("#palette-lista")
+    .querySelector(".attiva")
+    ?.scrollIntoView({ block: "nearest" });
   // i giri si caricano alla prima apertura di una sezione: qui servono per la ricerca
   if (!giri.length) caricaTutto().then(disegnaPalette);
   if (!baDati) baCarica().then(disegnaPalette);
@@ -20,8 +31,24 @@ $("#palette-q").addEventListener("keydown", (e) => {
   if (e.key === "ArrowDown" || e.key === "ArrowUp") {
     e.preventDefault();
     const n = vociPalette.length || 1;
-    attiva = (attiva + (e.key === "ArrowDown" ? 1 : n - 1)) % n;
-    disegnaPalette();
+    segnaAttiva((attiva + (e.key === "ArrowDown" ? 1 : n - 1)) % n);
+    $("#palette-lista")
+      .querySelector(".attiva")
+      ?.scrollIntoView({ block: "nearest" });
+  } else if (
+    (e.key === "ArrowRight" || e.key === "ArrowLeft") &&
+    !e.target.value &&
+    vociPalette[attiva]
+  ) {
+    // a campo vuoto: → apre la sezione, ← la chiude
+    e.preventDefault();
+    const { z } = vociPalette[attiva];
+    const apri = e.key === "ArrowRight";
+    if (!apri) {
+      const riga = vociPalette.findIndex((v) => v.s === "Sezione" && v.z === z);
+      segnaAttiva(Math.max(0, riga));
+    }
+    alternaPalette(paletteAperte, z, apri);
   } else if (e.key === "Enter") {
     e.preventDefault();
     eseguiPalette(attiva);
@@ -65,34 +92,6 @@ document.addEventListener("keydown", (e) => {
     }
   }
 });
-
-// stato del server: puntino verde/rosso nella testata
-let serverRaggiungibile = true;
-let tentativiFalliti = 0;
-let timerServer;
-const controllaServer = async () => {
-  clearTimeout(timerServer);
-  let risponde = true;
-  try {
-    // qualunque risposta, anche un errore, vuol dire che il server è acceso
-    await fetch(`/icona.svg?ping=${Date.now()}`, { cache: "no-store" });
-  } catch {
-    risponde = false;
-  }
-  tentativiFalliti = risponde ? 0 : tentativiFalliti + 1;
-  // un solo tentativo a vuoto (es. server che si riavvia) non basta
-  const ok = tentativiFalliti < 3;
-  const pillola = $("#stato-server");
-  pillola.dataset.stato = ok ? "ok" : "off";
-  pillola.title = ok ? "Server connesso" : "Server non raggiungibile";
-  $("#stato-server-testo").textContent = ok ? "Online" : "Offline";
-  if (!ok && serverRaggiungibile)
-    avvisa("Il server deve essere avviato.", true);
-  if (ok && !serverRaggiungibile) avvisa("Server collegato.");
-  serverRaggiungibile = ok;
-  timerServer = setTimeout(controllaServer, risponde ? 10000 : 2000);
-};
-controllaServer();
 
 // al cambio sezione il focus passa al titolo (utile con tastiera e screen reader)
 let primaVolta = true;

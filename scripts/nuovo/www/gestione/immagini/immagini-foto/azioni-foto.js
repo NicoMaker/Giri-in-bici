@@ -21,16 +21,11 @@ const imSostituisciFoto = async (f, [file]) => {
 };
 const imEliminaFoto = async (f) => {
   const { stagione, periodo } = imScelta();
-  const si = await conferma(
-    "Eliminare la foto?",
-    `${f.file} viene tolta dalla galleria e cancellata dalla cartella.`,
+  const r = await api(
+    `/api/gestione/foto?stagione=${encodeURIComponent(stagione)}&periodo=${encodeURIComponent(periodo)}`,
   );
-  if (si)
-    await chiama(
-      "/api/gestione/foto/elimina",
-      { stagione, periodo, files: [f.file] },
-      imCaricaFoto,
-    );
+  if (!r.ok) return avvisa(r.errore, true);
+  await eliminaImmagineOvunque(`${r.cartella}/${f.file}`, imCaricaFoto);
 };
 // Foto già nella cartella del periodo: entrano in galleria senza copie.
 const imMettiInGalleria = async (presenti) => {

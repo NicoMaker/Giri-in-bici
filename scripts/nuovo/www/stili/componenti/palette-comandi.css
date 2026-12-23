@@ -25,27 +25,76 @@ dialog.palette {
   overflow: auto;
   list-style: none;
 }
-.palette-voce {
-  display: grid;
-  grid-template-columns: 32px 1fr auto;
+.palette-gruppo {
+  margin-top: 6px;
+  border-top: 1px solid var(--bordo);
+  color: color-mix(in srgb, var(--tinta, #556079) 68%, #000);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.palette-gruppo:first-child {
+  margin-top: 0;
+  border-top: 0;
+}
+.palette-gruppo button {
+  display: flex;
   align-items: center;
   gap: 10px;
-  padding: 9px 12px;
-  border-radius: var(--r-s);
+  width: 100%;
+  padding: 12px 12px 8px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  text-align: left;
   cursor: pointer;
 }
-.palette-voce.attiva,
-.palette-voce:hover {
-  background: color-mix(in srgb, var(--accento-2) 12%, var(--carta));
+.palette-gruppo button:disabled {
+  cursor: default;
+}
+.palette-gruppo i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--tinta);
+}
+.palette-gruppo button > span:not(.palette-freccia) {
+  flex: 1;
+}
+.palette-azioni {
+  padding: 12px 12px 8px;
+}
+.palette-voce {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 2px;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  cursor: pointer;
+}
+.palette-voce.qui {
+  background: color-mix(in srgb, var(--tinta) 9%, #fff);
+}
+.palette-voce.attiva {
+  border-color: color-mix(in srgb, var(--tinta) 55%, #fff);
+  background: color-mix(in srgb, var(--tinta) 14%, #fff);
 }
 .palette-icona {
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
-  background: var(--carta-2);
-  color: var(--accento);
+  width: 36px;
+  height: 36px;
+  border: 1px solid color-mix(in srgb, var(--tinta) 28%, #fff);
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--tinta) 9%, #fff);
+  color: color-mix(in srgb, var(--tinta) 80%, #000);
 }
 .palette-icona .ico {
   width: 18px;
@@ -57,9 +106,74 @@ dialog.palette {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.palette-voce.qui .palette-titolo {
+  color: color-mix(in srgb, var(--tinta) 68%, #000);
+}
+.palette-qui {
+  padding: 1px 7px;
+  border: 1px solid color-mix(in srgb, var(--tinta) 55%, #fff);
+  border-radius: 999px;
+  color: color-mix(in srgb, var(--tinta) 68%, #000);
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
 .palette-tipo {
   color: var(--testo-2);
   font-size: 0.78rem;
+  text-align: right;
+}
+.palette-apri {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--testo);
+  cursor: pointer;
+}
+.palette-freccia {
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+[aria-expanded="true"] > .palette-freccia {
+  transform: rotate(225deg);
+}
+.palette-sotto,
+.palette-figlio {
+  margin-left: 28px;
+  border-left: 2px solid color-mix(in srgb, var(--tinta) 55%, #fff);
+}
+.palette-sotto {
+  padding: 4px 16px;
+  color: var(--testo-2);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.palette-figlio {
+  padding: 8px 16px;
+  border-radius: 0 9px 9px 0;
+  color: var(--testo-2);
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+.palette-figlio::before {
+  content: "▸";
+  margin-right: 8px;
+  opacity: 0.6;
+}
+.palette-figlio.attiva {
+  background: color-mix(in srgb, var(--tinta) 12%, #fff);
+  color: color-mix(in srgb, var(--tinta) 68%, #000);
 }
 .palette-vuoto {
   padding: 24px;

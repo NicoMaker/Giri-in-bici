@@ -80,15 +80,32 @@ const imDisegnaBandiere = () => {
   );
 };
 const imRinominaBandiera = async (p) => {
-  const nome = window.prompt("Nuovo nome della bandiera (nazione)", p.nome);
-  if (!nome || nome.trim() === p.nome) return;
-  const url = new URL("/api/gestione/bandiere/modifica", window.location.href);
-  url.searchParams.set("codice", p.codice);
-  url.searchParams.set("nome", nome.trim());
-  const r = await fetch(url, { method: "POST" });
-  const esito = await r.json().catch(() => ({}));
-  if (!r.ok || !esito.ok)
-    return avvisa(esito.errore || "Non riesco a cambiare il nome.", true);
+  const esito = await chiediNome({
+    titolo: "Cambia nome alla bandiera",
+    attuale: p.nome,
+    immagine: p.mancante ? "" : p.src,
+    dove: `Img/Icons/Bandiere/${p.file}`,
+    salva: async (nome) => {
+      const url = new URL(
+        "/api/gestione/bandiere/modifica",
+        window.location.href,
+      );
+      url.searchParams.set("codice", p.codice);
+      url.searchParams.set("nome", nome);
+      try {
+        const r = await fetch(url, { method: "POST" });
+        const j = await r.json().catch(() => ({}));
+        if (r.ok && j.ok) return j;
+        return {
+          ok: false,
+          errore: j.errore || "Non riesco a cambiare il nome.",
+        };
+      } catch {
+        return { ok: false, errore: "Il server deve essere avviato." };
+      }
+    },
+  });
+  if (!esito) return;
   const catalogo = await api("/api/gestione/paesi");
   if (catalogo.ok) paesi = catalogo.paesi;
   window.dispatchEvent(new Event("bandiere:aggiornate"));

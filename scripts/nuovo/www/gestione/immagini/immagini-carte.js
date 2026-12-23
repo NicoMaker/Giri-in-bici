@@ -45,10 +45,7 @@ const imCarta = (f) =>
         {
           class: "btn danger",
           type: "button",
-          disabled: f.usi.length ? true : false,
-          title: f.usi.length
-            ? "È ancora usata nel sito: non si può eliminare"
-            : "Elimina l'immagine",
+          title: "Elimina l'immagine e i suoi collegamenti",
           onclick: () => imElimina(f),
         },
         ...conIcona("trash", "Elimina"),
@@ -88,11 +85,4 @@ const imSostituisci = async (f, [file]) => {
     occupato();
   }
 };
-const imElimina = async (f) => {
-  const si = await conferma(
-    "Eliminare l'immagine?",
-    `${f.rel} viene cancellata dalla cartella.`,
-  );
-  if (si)
-    await chiama("/api/gestione/immagini/elimina", { rel: f.rel }, imCarica);
-};
+const imElimina = (f) => eliminaImmagineOvunque(f.rel, imCarica);

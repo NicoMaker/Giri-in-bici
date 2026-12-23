@@ -41,32 +41,11 @@ const eliminaFotoPeriodo = ({ stagione, periodo, files }) => {
     throw new Error(
       `Foto non trovate in ${d.cartella}: ${mancanti.join(", ")}.`,
     );
-  let html = leggiPagina(d.pagina);
-  let tolte = 0;
-  for (const n of nomi) {
-    const href = `href="${d.base}/${n}"`;
-    const blocco = /[ \t]*<a\b[^>]*?class="shot"[\s\S]*?<\/a>[ \t]*\n?/g;
-    html = html.replace(blocco, (b) => {
-      if (!b.includes(href)) return b;
-      tolte += 1;
-      return "";
-    });
-  }
-  const copie = nomi.map((n) => {
-    const file = assoluto(`${d.cartella}/${n}`);
-    return { file, byte: fs.readFileSync(file) };
-  });
-  scriviTransazione(new Map([[d.pagina, html]]));
-  try {
-    copie.forEach((c) => fs.rmSync(c.file, { force: true }));
-  } catch (errore) {
-    copie.forEach((c) => fs.writeFileSync(c.file, c.byte));
-    throw errore;
-  }
+  for (const n of nomi) eliminaImmagineOvunque({ rel: `${d.cartella}/${n}` });
   return {
     ok: true,
     eliminati: nomi.length,
-    messaggio: `${nomi.length === 1 ? "Foto eliminata" : `${nomi.length} foto eliminate`} da ${d.s.testo} ${periodo}${tolte ? " e dalla galleria" : ""}.`,
+    messaggio: `${nomi.length === 1 ? "Foto eliminata" : `${nomi.length} foto eliminate`} da ${d.s.testo} ${periodo} e dai file che la collegavano.`,
   };
 };
 

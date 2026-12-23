@@ -72,6 +72,19 @@
       }),
       azione("Carica nuova immagine", () => campo.click()),
       azione("Scegli tra le presenti", () => usaPresenteAlPosto(rel, carica)),
+      el("button", {
+        type: "button",
+        class: "btn danger",
+        text: "Elimina",
+        onclick: () => {
+          // le bandiere del catalogo si eliminano con la loro regola
+          const bandiera = paesi.find(
+            (p) => `Icons/Bandiere/${p.file}` === i.file,
+          );
+          if (bandiera) return eliminaBandiera(bandiera);
+          eliminaImmagineOvunque(rel, carica);
+        },
+      }),
       campo,
     );
   };

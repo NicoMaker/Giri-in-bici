@@ -1,13 +1,4 @@
 // ---------- menu laterale a tendina (schermi larghi) ----------
-const GRUPPI_ALBERO = [
-  { nome: "", sezioni: ["inserimento", "archivio"] },
-  {
-    nome: "Catalogo",
-    colore: "#c79a2b",
-    sezioni: ["bandiere", "bici", "immagini", "colori"],
-  },
-  { nome: "Persone", colore: "#7c5bd0", sezioni: ["utenti"] },
-];
 const albero = el("nav", {
   class: "albero",
   "aria-label": "Menu del gestionale",
@@ -26,15 +17,10 @@ const voceAlbero = (s) => {
   const aperta = sezioniAperte.has(s);
   const attuale = s === sezioneAttuale;
   const icona = document.querySelector(`.tabs [data-vai="${s}"] svg`);
-  const figli = aperta
-    ? componentiSezione(
-        s,
-        ".barra-sezione button, .scheda:not(.barra-sezione) h2, .sezione-colori h3",
-      )
-    : [];
+  const figli = aperta ? componentiSezione(s, SELETTORE_FIGLI) : [];
   return el(
     "div",
-    { class: `albero-voce${attuale ? " attuale" : ""}` },
+    { class: `albero-voce${attuale ? " attuale" : ""}`, style: tinta(s) },
     el(
       "div",
       { class: "albero-riga" },
@@ -90,26 +76,22 @@ const voceAlbero = (s) => {
 };
 const disegnaAlbero = () =>
   albero.replaceChildren(
-    ...GRUPPI_ALBERO.flatMap((g) => {
+    ...GRUPPI_MENU.flatMap((g) => {
       const chiuso = gruppiChiusi.has(g.nome);
-      const testa = g.nome
-        ? el(
-            "button",
-            {
-              type: "button",
-              class: "albero-gruppo",
-              "aria-expanded": String(!chiuso),
-              onclick: () => alterna(gruppiChiusi, g.nome),
-            },
-            el("i", { "aria-hidden": "true" }),
-            el("span", { text: g.nome }),
-            freccia(),
-          )
-        : null;
-      testa?.style.setProperty("--punto", g.colore);
-      return [testa, ...(chiuso ? [] : g.sezioni.map(voceAlbero))].filter(
-        Boolean,
+      const testa = el(
+        "button",
+        {
+          type: "button",
+          class: "albero-gruppo",
+          style: `--tinta: ${g.colore}`,
+          "aria-expanded": String(!chiuso),
+          onclick: () => alterna(gruppiChiusi, g.nome),
+        },
+        el("i", { "aria-hidden": "true" }),
+        el("span", { text: g.nome }),
+        freccia(),
       );
+      return [testa, ...(chiuso ? [] : g.sezioni.map(voceAlbero))];
     }),
   );
 document.addEventListener("sezione", (e) => {

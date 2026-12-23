@@ -23,6 +23,7 @@ const rotteImmagini = async (req, res, url) => {
     "/api/gestione/immagini/usa": gestione.usaImmaginePresente,
     "/api/gestione/immagini/sostituisci": gestione.sostituisciImmagineSito,
     "/api/gestione/immagini/elimina": gestione.eliminaImmagineSito,
+    "/api/gestione/immagini/elimina-ovunque": gestione.eliminaImmagineOvunque,
   };
   const azione = AZIONI[p];
   if (!azione) return false;

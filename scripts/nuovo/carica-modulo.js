@@ -59,6 +59,7 @@ const SORGENTI = {
     "immagini/immagini-sito.js",
     "immagini/immagini-sito-modifica.js",
     "immagini/immagini-rinomina.js",
+    "immagini/immagini-eliminazione.js",
     "immagini/icone-anni.js",
     "immagini/icone-anni-eliminazione.js",
   ],
