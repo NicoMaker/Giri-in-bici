@@ -39,7 +39,7 @@ const sezione = (d) => {
   } else {
     righe.push(
       "1. **Nessuna stagione trovata**",
-      "   - Crea la prima stagione dal gestionale (`node scripts/server.js`).",
+      "   - Crea la prima stagione dal gestionale (`node JS/gestionale/server.js`).",
     );
   }
   righe.push("", "### Statistiche", "");

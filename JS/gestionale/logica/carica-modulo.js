@@ -5,16 +5,9 @@ const path = require("path");
 const vm = require("vm");
 const { createRequire } = require("module");
 
-// La logica di gestione sta qui accanto; i moduli "server/..." restano in scripts/nuovo.
+// La logica di gestione sta qui accanto; i moduli "server/..." stanno in JS/gestionale/server.
 const RADICE = __dirname;
-const RADICE_SERVER = path.join(
-  __dirname,
-  "..",
-  "..",
-  "..",
-  "scripts",
-  "nuovo",
-);
+const RADICE_SERVER = path.join(__dirname, "..");
 const cache = new Map();
 const SORGENTI = {
   "base/readme-automatico": ["raccolta-dati.js", "testo-readme.js"],

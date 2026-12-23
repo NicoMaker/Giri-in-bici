@@ -9,6 +9,7 @@ const IMM_ESCLUSE = new Set([
   "node_modules",
   "scripts",
   "logica",
+  "server",
   "comandi",
   "Img",
   "Img",
