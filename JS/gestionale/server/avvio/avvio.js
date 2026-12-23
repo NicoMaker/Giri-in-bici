@@ -47,9 +47,7 @@ const avvia = () => {
     console.log(
       `\n🚴 Interfaccia web${argomenti.includes("--prova") ? " (modalità prova)" : ""}`,
     );
-    console.log(
-      `📊 Gestionale avviato → http://localhost:${porta}`,
-    );
+    console.log(`📊 Gestionale avviato → http://localhost:${porta}`);
     console.log(
       "🌐 IP Pubblico: non esposto (interfaccia limitata alla rete locale)",
     );

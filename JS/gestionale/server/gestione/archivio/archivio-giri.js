@@ -10,10 +10,7 @@ const {
   PERCORSO_STORICO_JSON,
   PERCORSO_STAGIONI_JSON,
 } = require("../../logica/base/impostazioni");
-const {
-  validaColore,
-  coloreInHex,
-} = require("../../logica/base/utilita");
+const { validaColore, coloreInHex } = require("../../logica/base/utilita");
 const {
   verificaBandiere,
   nomeCartella,

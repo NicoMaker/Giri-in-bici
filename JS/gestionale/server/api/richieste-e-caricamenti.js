@@ -15,10 +15,7 @@ const {
   STAGIONI,
 } = require("../../logica/base/impostazioni");
 const { Piano } = require("../../logica/base/piano");
-const {
-  normalizzaLuogo,
-  costruisciPlace,
-} = require("../../logica/base/luogo");
+const { normalizzaLuogo, costruisciPlace } = require("../../logica/base/luogo");
 const {
   leggiJson,
   normalizzaData,
@@ -29,23 +26,13 @@ const {
   validaPeriodo,
 } = require("../../logica/base/utilita");
 const { applicaAnno } = require("../../logica/azioni/anno");
-const {
-  applicaFoto,
-} = require("../../logica/azioni/foto-stagione");
+const { applicaFoto } = require("../../logica/azioni/foto-stagione");
 const { applicaGiro } = require("../../logica/azioni/giro");
 const { applicaMese } = require("../../logica/azioni/mese");
-const {
-  applicaStagione,
-} = require("../../logica/azioni/stagione");
-const {
-  leggiData,
-} = require("../../logica/calcoli/giri-e-statistiche");
-const {
-  elencaFoto,
-} = require("../../logica/immagini/foto");
-const {
-  leggiElenco,
-} = require("../../logica/programma/elenco");
+const { applicaStagione } = require("../../logica/azioni/stagione");
+const { leggiData } = require("../../logica/calcoli/giri-e-statistiche");
+const { elencaFoto } = require("../../logica/immagini/foto");
+const { leggiElenco } = require("../../logica/programma/elenco");
 const { casi } = require("../../../../json/Gestionale/casi.json");
 
 const CARTELLA_CARICAMENTI = path.join(os.tmpdir(), "giri-in-bici-upload");

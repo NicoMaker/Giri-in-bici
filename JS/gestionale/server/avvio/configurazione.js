@@ -13,7 +13,16 @@ const gestione = require("../gestione");
 const statistiche = require("../statistiche");
 const risorse = require("../risorse");
 const monitor = require("../monitor");
-const WEB = path.join(__dirname, "..", "..", "..", "..", "scripts", "nuovo", "www");
+const WEB = path.join(
+  __dirname,
+  "..",
+  "..",
+  "..",
+  "..",
+  "scripts",
+  "nuovo",
+  "www",
+);
 const FILE_STATICI = {
   "/": ["index.html", "text/html; charset=utf-8"],
   "/index.html": ["index.html", "text/html; charset=utf-8"],

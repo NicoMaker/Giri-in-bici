@@ -1,5 +1,3 @@
 "use strict";
 
-module.exports = require("../../logica/carica-modulo")(
-  "server/api",
-);
+module.exports = require("../../logica/carica-modulo")("server/api");

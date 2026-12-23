@@ -1,4 +1,9 @@
 {
-  "watch": ["JS/gestionale/server.js", "JS/gestionale/server", "JS/gestionale/logica", "json/Gestionale"],
+  "watch": [
+    "JS/gestionale/server.js",
+    "JS/gestionale/server",
+    "JS/gestionale/logica",
+    "json/Gestionale"
+  ],
   "ext": "js,json"
 }
