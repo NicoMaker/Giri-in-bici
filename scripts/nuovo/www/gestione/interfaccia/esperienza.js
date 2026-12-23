@@ -51,7 +51,7 @@ const palette = el(
   el("input", {
     id: "palette-q",
     type: "search",
-    placeholder: "Cerca una sezione, un'azione o un giro…",
+    placeholder: "Cerca una sezione, un campo, un pulsante o un giro…",
     autocomplete: "off",
     "aria-label": "Cerca azioni e giri",
   }),
@@ -95,7 +95,26 @@ const disegnaPalette = () => {
               }),
           }))
       : [];
-  vociPalette = [...azioni, ...trovati];
+  // titoli, pulsanti e campi dentro le sezioni
+  const componenti =
+    q.length >= 2
+      ? Object.keys(NOMI_SEZIONI)
+          .flatMap((s) =>
+            componentiSezione(
+              s,
+              "h2, h3, button, .etichetta, input[type=search]",
+            ).map((c) => ({
+              t: c.t,
+              s: `In ${NOMI_SEZIONI[s]}`,
+              i: "search",
+              f: c.f,
+              testo: `${c.t} ${c.extra || ""}`,
+            })),
+          )
+          .filter((c) => norm(c.testo).includes(q))
+          .slice(0, 12)
+      : [];
+  vociPalette = [...azioni, ...componenti, ...trovati];
   attiva = Math.min(attiva, Math.max(0, vociPalette.length - 1));
   $("#palette-lista").replaceChildren(
     ...(vociPalette.length

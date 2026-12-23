@@ -1,0 +1,277 @@
+/* =====================================================================
+   Pannello di gestione: menu laterale, logo del sito, intestazioni compatte.
+   Si carica per ultimo: cambia solo l'aspetto, non il funzionamento.
+   ===================================================================== */
+.logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px var(--bordo);
+}
+.logo img {
+  object-fit: cover;
+}
+.marchio:hover .logo {
+  transform: scale(1.05);
+}
+
+/* intestazione di sezione: una scheda semplice con la riga colorata */
+.sezione-pagina > .barra-sezione {
+  min-height: 0;
+  padding: 20px 24px;
+  border: 1px solid var(--bordo);
+  border-left: 5px solid var(--accento);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--ombra-s);
+}
+.sezione-pagina > .barra-sezione::before,
+.sezione-pagina > .barra-sezione::after {
+  display: none;
+}
+.sezione-pagina > .barra-sezione h2 {
+  font-size: 1.8rem;
+}
+.scheda {
+  border-radius: 16px;
+}
+
+@media (min-width: 1100px) {
+  :root {
+    --menu-laterale: 248px;
+  }
+  :root,
+  body {
+    --altezza-testata: 0px;
+  }
+  body {
+    padding-left: var(--menu-laterale);
+  }
+  .testata {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: var(--menu-laterale);
+    min-height: 0;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 22px;
+    padding: 20px 14px;
+    overflow-y: auto;
+    border: 0;
+    border-right: 1px solid var(--bordo);
+  }
+  .testata::before {
+    background: #fff;
+    backdrop-filter: none;
+  }
+  .marchio {
+    padding: 0 4px;
+  }
+  .marchio h1 {
+    font-size: 1.35rem;
+  }
+  .tabs {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .tabs .btn {
+    justify-content: flex-start;
+    gap: 12px;
+    min-height: 44px;
+    padding: 9px 14px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+  }
+  .marchio {
+    order: 0;
+  }
+  .testata .tabs {
+    order: 1;
+  }
+  .testata .strumenti {
+    order: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    margin: auto 0 0;
+  }
+  .testata .palette-bottone,
+  .testata .badge-prova {
+    position: static;
+    transform: none;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 1100px) and (max-width: 1399px) {
+  .layout {
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+/* ---------- menu a tendina ---------- */
+.albero {
+  display: none;
+}
+.trovato {
+  outline: 3px solid var(--accento);
+  outline-offset: 3px;
+}
+[data-sezione] .scheda {
+  scroll-margin-top: calc(var(--altezza-testata) + 12px);
+}
+@media (min-width: 1100px) {
+  :root {
+    --menu-laterale: 280px;
+  }
+  .testata .tabs,
+  .layout > #menu,
+  .layout > .menu-box {
+    display: none;
+  }
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 960px;
+  }
+  .albero {
+    order: 1;
+    display: grid;
+    gap: 2px;
+    align-content: start;
+  }
+  .albero button {
+    border: 0;
+    background: transparent;
+    font: inherit;
+    color: var(--testo);
+    cursor: pointer;
+    text-align: left;
+  }
+  .albero-riga {
+    display: flex;
+    align-items: center;
+    border: 1px solid transparent;
+    border-radius: 14px;
+  }
+  .attuale > .albero-riga {
+    border-color: #8fc7e8;
+    background: #e3f2fb;
+  }
+  .albero .albero-vai {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 7px 8px;
+    font-weight: 600;
+  }
+  .attuale .albero .albero-vai,
+  .albero .attuale .albero-vai {
+    color: #0b6fa8;
+  }
+  .albero-icona {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--bordo);
+    border-radius: 11px;
+    background: #f7f9fc;
+  }
+  .albero-nome {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.92rem;
+  }
+  .albero-qui {
+    flex: none;
+    padding: 1px 7px;
+    border: 1px solid #8fc7e8;
+    border-radius: 999px;
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .albero .albero-apri {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 40px;
+  }
+  .albero-freccia {
+    width: 7px;
+    height: 7px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    transition: transform 0.2s;
+  }
+  [aria-expanded="true"] > .albero-freccia {
+    transform: rotate(225deg);
+  }
+  .albero-figli {
+    display: grid;
+    margin: 4px 0 8px 24px;
+    padding-left: 10px;
+    border-left: 2px solid var(--bordo);
+  }
+  .albero-titolo {
+    margin: 2px 0 2px 6px;
+    color: var(--testo-2);
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .albero .albero-figlio {
+    padding: 8px 6px;
+    border-radius: 8px;
+    color: var(--testo-2);
+    font-size: 0.86rem;
+  }
+  .albero .albero-figlio::before {
+    content: "▸";
+    margin-right: 8px;
+    opacity: 0.6;
+  }
+  .albero .albero-figlio:hover,
+  .albero .albero-figlio[aria-current="true"] {
+    background: #eef6fc;
+    color: #0b6fa8;
+  }
+  .albero .albero-gruppo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+    padding: 14px 10px 8px;
+    border-top: 1px solid var(--bordo);
+    color: var(--testo-2);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .albero-gruppo i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--punto);
+  }
+  .albero-gruppo span:not(.albero-freccia) {
+    flex: 1;
+  }
+}

@@ -33,7 +33,7 @@ const { applicaStagione } = require("../../azioni/stagione");
 const { leggiData } = require("../../calcoli/giri-e-statistiche");
 const { elencaFoto } = require("../../immagini/foto");
 const { leggiElenco } = require("../../programma/elenco");
-const { casi } = require("../../programma/casi.json");
+const { casi } = require("../../../../json/Gestionale/casi.json");
 
 const CARTELLA_CARICAMENTI = path.join(os.tmpdir(), "giri-in-bici-upload");
 const MAX_FOTO = 60 * 1024 * 1024; // 60 MB per file

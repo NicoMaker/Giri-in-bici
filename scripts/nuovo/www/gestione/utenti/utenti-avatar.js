@@ -122,10 +122,7 @@ const caricaAvatarScelto = async () => {
     caricaAvatarPresenti();
     return true;
   } catch {
-    avvisa(
-      "Il server deve essere avviato.",
-      true,
-    );
+    avvisa("Il server deve essere avviato.", true);
     return false;
   }
 };

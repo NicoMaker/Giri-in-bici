@@ -53,10 +53,7 @@ const salvaBandiera = async (e) => {
     await dopoModifica();
     azzeraBandiera();
   } catch {
-    avvisa(
-      "Il server deve essere avviato.",
-      true,
-    );
+    avvisa("Il server deve essere avviato.", true);
   } finally {
     bottone.disabled = false;
   }

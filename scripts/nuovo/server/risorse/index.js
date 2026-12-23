@@ -81,6 +81,8 @@ const PACCHETTI = {
       "immagini/immagini-tutte.js",
       "interfaccia/riepilogo.js",
       "interfaccia/esperienza.js",
+      "interfaccia/componenti-sezioni.js",
+      "interfaccia/menu-albero.js",
       "interfaccia/palette-e-stato-server.js",
       "colori-e-periodi/colori-e-periodi.js",
       "colori-e-periodi/gestione-periodi.js",
@@ -131,6 +133,7 @@ const PACCHETTI = {
       "componenti/tema-strada/base.css",
       "componenti/tema-strada/sezioni-e-immagini.css",
       "componenti/tema-strada/telefono.css",
+      "componenti/dashboard.css",
     ],
   },
 };

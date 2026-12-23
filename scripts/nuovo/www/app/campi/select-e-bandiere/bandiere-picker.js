@@ -14,7 +14,7 @@ const bandierePicker = (campoOFn, { compatto = false } = {}) => {
     autocomplete: "off",
     "aria-label": "Cerca una bandiera",
   });
-  const anteprima = el("div", { class: "anteprima-luogo", hidden: true });
+  const anteprima = el("div", { class: "anteprima-luogo" });
   const gestisci = el(
     "button",
     {
@@ -86,13 +86,14 @@ const bandierePicker = (campoOFn, { compatto = false } = {}) => {
     if (l.length) inserisci(l[0].codice);
   });
   const aggiorna = () => {
-    const testo = bersaglio(false)?.value || "";
-    const c_e = /\{[A-Z][A-Z0-9_]{1,63}\}/.test(testo);
+    const testo = (bersaglio(false)?.value || "").trim();
+    // sempre visibile, anche senza bandiere (e anche a campo ancora vuoto)
     anteprima.replaceChildren(
       el("span", { class: "aiuto", text: "Come si vedrà: " }),
-      ...luogoNodi(testo),
+      ...(testo
+        ? luogoNodi(testo)
+        : [el("span", { class: "aiuto", text: "scrivi per vederlo qui" })]),
     );
-    anteprima.hidden = !c_e;
   };
   let visto = false;
   const suAggiornate = () => {

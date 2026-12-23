@@ -34,7 +34,10 @@ const api = async (url, corpo) => {
             body: JSON.stringify(corpo),
           },
     );
-    const dati = await r.json();
+    const dati = await r.json().catch(() => ({
+      ok: false,
+      errore: `Richiesta non riuscita (${r.status}).`,
+    }));
     if (!r.ok || !dati.ok)
       return {
         ok: false,
