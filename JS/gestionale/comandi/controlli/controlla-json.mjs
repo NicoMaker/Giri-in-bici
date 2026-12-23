@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 // Verifica che tutti i file in json/ siano JSON validi.
-//   node scripts/strumenti/controlla-json.mjs
+//   node JS/gestionale/comandi/controlli/controlla-json.mjs
 import { readdirSync, readFileSync } from "node:fs";
 import { join, dirname, resolve, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const RADICE = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
+const RADICE = resolve(dirname(fileURLToPath(import.meta.url)), "../../../..");
 const elenca = (dir) =>
   readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
     e.isDirectory() ? elenca(join(dir, e.name)) : [join(dir, e.name)],

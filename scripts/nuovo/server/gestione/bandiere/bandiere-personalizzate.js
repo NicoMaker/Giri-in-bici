@@ -113,7 +113,11 @@ const salvaBandieraPersonalizzata = (nome, buffer) => {
 // Tutti i file di testo del sito (json e html) dove può comparire l'immagine di una bandiera.
 const fileConRiferimenti = (cartella = RADICE, trovati = []) => {
   for (const voce of fs.readdirSync(cartella, { withFileTypes: true })) {
-    if ([".git", "node_modules", "scripts", "Img", "Img"].includes(voce.name))
+    if (
+      [".git", "node_modules", "scripts", "logica", "Img", "Img"].includes(
+        voce.name,
+      )
+    )
       continue;
     const completo = path.join(cartella, voce.name);
     if (voce.isDirectory()) fileConRiferimenti(completo, trovati);

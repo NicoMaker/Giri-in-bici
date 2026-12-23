@@ -3,15 +3,15 @@ Questa guida descrive come aggiornare i file e creare nuove stagioni e anni per 
 
 ## 🗂 Dove stanno i file
 
-| Cartella          | Contenuto                                                         |
-| ----------------- | ----------------------------------------------------------------- |
-| `JS/`             | JavaScript del sito                                               |
-| `JS/gestionale/`  | JavaScript del gestionale: `app/`, `sezioni/`, `avvio/`           |
-| `css/`            | Fogli di stile del sito                                           |
-| `css/gestionale/` | Fogli di stile del gestionale                                     |
-| `scripts/`        | Server Node.js; `scripts/nuovo/www/` contiene solo pagina e icona |
-| `json/`           | Dati                                                              |
-| `Img/`            | Immagini                                                          |
+| Cartella          | Contenuto                                                          |
+| ----------------- | ------------------------------------------------------------------ |
+| `JS/`             | JavaScript del sito                                                |
+| `JS/gestionale/`  | JavaScript del gestionale: `app/`, `sezioni/`, `avvio/`, `logica/` |
+| `css/`            | Fogli di stile del sito                                            |
+| `css/gestionale/` | Fogli di stile del gestionale                                      |
+| `scripts/`        | Server Node.js; `scripts/nuovo/www/` contiene solo pagina e icona  |
+| `json/`           | Dati                                                               |
+| `Img/`            | Immagini                                                           |
 
 Il server unisce i file del gestionale in `/app.js`, `/gestione.js` e `/styles.css`. Un file nuovo va aggiunto, nell'ordine giusto, all'elenco in [`scripts/nuovo/server/risorse/index.js`](scripts/nuovo/server/risorse/index.js).
 
@@ -93,7 +93,7 @@ Se preferisci non usare il server, tutto si può fare modificando direttamente i
 ## 📂 Aggiornare i Dati JSON
 
 <!-- AUTO:DATI-JSON:INIZIO -->
-<!-- Sezione generata da scripts/aggiorna-readme.js: non modificarla a mano. -->
+<!-- Sezione generata da JS/gestionale/comandi/aggiorna-readme.js: non modificarla a mano. -->
 
 ### Stagione
 

@@ -58,17 +58,16 @@
   };
 
   const titolo = (i) => {
-    if (i.tipo === "anno") return `Giri in Bici | Statistiche ${i.anno}`;
-    if (i.tipo === "periodo")
-      return `Giri in Bici ${i.nome} ${i.periodo} | Percorsi e chilometri`;
-    return `Giri in Bici ${i.nome} | Percorsi e chilometri`;
+    if (i.tipo === "anno") return `Statistiche ${i.anno}`;
+    if (i.tipo === "periodo") return `${i.nome} ${i.periodo}`;
+    return i.nome;
   };
 
   const TESTI = {
     titolo: (i) =>
       i.tipo === "anno"
         ? `Statistiche ${i.anno}`
-        : `Giri in Bici ${i.nome} ${i.periodo || ""}`.trim(),
+        : `${i.nome} ${i.periodo || ""}`.trim(),
     mesi: (i) => `I mesi del ${i.anno}`,
     grafico: (i) => `Il ${i.anno} in grafico`,
     totali: (i) => `Totali del ${i.anno}`,

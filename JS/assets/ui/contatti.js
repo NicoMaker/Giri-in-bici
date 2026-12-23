@@ -12,6 +12,6 @@ const contactell = () => (window.location.href = "tel:+393337024320");
 
 const openWhatsAppChat = () => {
   const numero = "+393337024320",
-    messaggio = encodeURIComponent("*Info sul sito Giri in Bici*");
+    messaggio = encodeURIComponent("*Info sul sito*");
   window.location.href = `https://wa.me/${numero}?text=${messaggio}`;
 };

@@ -2,7 +2,7 @@
 // [data-fine-periodo] li riempiono anno-corrente.js e data-odierna.js.
 
 export const copyright = () => `<p>
-      &copy; 2020&ndash;<span data-anno></span> Giri in Bici &middot; Nico Maker
+      &copy; 2020&ndash;<span data-anno></span> Nico Maker
       <br />
       <span class="footer-dates">Dal 30 Maggio 2020 al <span data-fine-periodo></span></span>
     </p>`;

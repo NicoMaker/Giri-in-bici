@@ -26,7 +26,6 @@ export const NO_TRANSLATE_SELECTORS = [
   'a[href^="tel:"]',
   'a[href^="mailto:"]',
   'a[href^="sms:"]',
-  ".brand-text .riga-giri",
   ".footer-copy a",
   "code",
   "pre",

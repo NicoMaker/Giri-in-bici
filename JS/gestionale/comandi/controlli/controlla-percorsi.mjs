@@ -4,12 +4,12 @@
 // maiuscole comprese: su Windows/macOS un percorso sbagliato di
 // maiuscole funziona, su Linux (Netlify, GitHub Pages) dà 404.
 //
-//   node scripts/strumenti/controlla-percorsi.mjs
+//   node JS/gestionale/comandi/controlli/controlla-percorsi.mjs
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { join, dirname, resolve, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const RADICE = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
+const RADICE = resolve(dirname(fileURLToPath(import.meta.url)), "../../../..");
 const IGNORA = new Set([".git", "node_modules", "dist"]);
 
 const elenca = (dir) =>
@@ -58,8 +58,13 @@ const risolvi = (file, rif, daRadice = false) => {
 for (const file of elenca(RADICE)) {
   const ext = file.split(".").pop();
   if (!["html", "css", "js", "mjs"].includes(ext)) continue;
-  // I file del gestionale in scripts/ girano su Node o su un'altra radice.
-  const inScripts = relative(RADICE, file).startsWith("scripts" + sep);
+  // I file del gestionale in scripts/, JS/gestionale/comandi/ e logica/ girano su Node o su un'altra radice.
+  const rel = relative(RADICE, file);
+  const inScripts = [
+    "scripts",
+    join("JS", "gestionale", "comandi"),
+    join("JS", "gestionale", "logica"),
+  ].some((c) => rel.startsWith(c + sep));
   if (inScripts && ext === "html") continue; // il gestionale ha la sua radice
   let testo = readFileSync(file, "utf8");
   // I commenti citano percorsi d'esempio: non vanno controllati.

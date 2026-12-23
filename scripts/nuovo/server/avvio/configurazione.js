@@ -3,7 +3,11 @@ const fs = require("fs");
 const http = require("http");
 const os = require("os");
 const path = require("path");
-const { RADICE, argomenti, opzione } = require("../../base/impostazioni");
+const {
+  RADICE,
+  argomenti,
+  opzione,
+} = require("../../../../JS/gestionale/logica/base/impostazioni");
 const api = require("../api");
 const gestione = require("../gestione");
 const statistiche = require("../statistiche");

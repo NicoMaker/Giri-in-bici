@@ -1,3 +1,3 @@
 "use strict";
 
-require("../../carica-modulo")("server/avvio");
+require("../../../../JS/gestionale/logica/carica-modulo")("server/avvio");

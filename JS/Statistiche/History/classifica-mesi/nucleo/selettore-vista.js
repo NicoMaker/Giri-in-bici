@@ -73,7 +73,7 @@ window.ClassificaMesi = window.ClassificaMesi || {};
       );
       if (attivo) {
         const nome = attivo.textContent.trim();
-        document.title = `${nome} · Classifica | Giri in Bici`;
+        document.title = `Statistiche Classifica ${nome}`;
         const posizione = document.getElementById("posizione-vista");
         if (posizione) posizione.textContent = nome;
       }

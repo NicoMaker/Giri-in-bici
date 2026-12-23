@@ -18,7 +18,7 @@ const forceBoth = args.includes("--both");
 const openBoth =
   !soloSito && (forceBoth || (!forceSingle && target === "index"));
 
-const rootDir = path.resolve(__dirname, "..", "..");
+const rootDir = path.resolve(__dirname, "..", "..", "..", "..");
 
 // Porta del server dati (gestionale / API)
 const DATA_PORT = Number(process.env.PORT || 3000);

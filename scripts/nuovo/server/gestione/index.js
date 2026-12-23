@@ -1,3 +1,5 @@
 "use strict";
 
-module.exports = require("../../carica-modulo")("server/gestione");
+module.exports = require("../../../../JS/gestionale/logica/carica-modulo")(
+  "server/gestione",
+);

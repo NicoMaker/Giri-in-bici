@@ -11,7 +11,9 @@ const PROVA = argomenti.includes("--prova");
 const argRadice = argomenti.find((a) => a.startsWith("--radice="));
 
 const RADICE = path.resolve(
-  argRadice ? argRadice.split("=")[1] : path.join(__dirname, "..", "..", ".."),
+  argRadice
+    ? argRadice.split("=")[1]
+    : path.join(__dirname, "..", "..", "..", ".."),
 );
 
 // --nome=valore  ->  "valore" (oppure undefined se non c'è)

@@ -2,7 +2,7 @@ const avvia = () => {
   if (
     !fs.existsSync(path.join(RADICE, "json/Statistiche/History/Storico.json"))
   ) {
-    console.error(`\n❌ Non sembra la cartella di Giri in Bici: ${RADICE}`);
+    console.error(`\n❌ Non sembra la cartella del sito: ${RADICE}`);
     console.error(
       "   Manca json/Statistiche/History/Storico.json.\n" +
         "   Avvia il server dalla cartella principale del progetto (quella con le cartelle json e scripts):\n" +
@@ -15,7 +15,7 @@ const avvia = () => {
   api.spazzaCaricamenti();
   if (!argomenti.includes("--prova")) {
     try {
-      require("../../base/readme-automatico").aggiornaReadme();
+      require("../../../../JS/gestionale/logica/base/readme-automatico").aggiornaReadme();
     } catch (e) {
       console.error(`Readme non aggiornato: ${e.message}`);
     }
@@ -45,10 +45,10 @@ const avvia = () => {
   });
   server.on("listening", () => {
     console.log(
-      `\n🚴 Giri in Bici — interfaccia web${argomenti.includes("--prova") ? " (modalità prova)" : ""}`,
+      `\n🚴 Interfaccia web${argomenti.includes("--prova") ? " (modalità prova)" : ""}`,
     );
     console.log(
-      `📊 Gestionale Giri in Bici avviato → http://localhost:${porta}`,
+      `📊 Gestionale avviato → http://localhost:${porta}`,
     );
     console.log(
       "🌐 IP Pubblico: non esposto (interfaccia limitata alla rete locale)",

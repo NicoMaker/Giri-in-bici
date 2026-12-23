@@ -60,7 +60,7 @@ const sezione = (d) => {
 };
 
 const blocco = (d) =>
-  `${INIZIO}\n<!-- Sezione generata da scripts/aggiorna-readme.js: non modificarla a mano. -->\n\n${sezione(d)}\n\n${FINE}`;
+  `${INIZIO}\n<!-- Sezione generata da JS/gestionale/comandi/aggiorna-readme.js: non modificarla a mano. -->\n\n${sezione(d)}\n\n${FINE}`;
 
 // Il readme aggiornato (stringa). Se i segnaposto non ci sono ancora, li crea al posto
 // della vecchia sezione scritta a mano (da "### Stagione" al titolo successivo).

@@ -4,7 +4,15 @@
 // Tutti i nomi iniziano con "imm" perché il file fa parte dello stesso modulo di bici.js.
 const IMM_IMMAGINE = /\.(?:png|jpe?g|webp|gif)$/i;
 const IMM_TESTO = /\.(?:html|json|js|css)$/i;
-const IMM_ESCLUSE = new Set([".git", "node_modules", "scripts", "Img", "Img"]);
+const IMM_ESCLUSE = new Set([
+  ".git",
+  "node_modules",
+  "scripts",
+  "logica",
+  "comandi",
+  "Img",
+  "Img",
+]);
 
 // Tutti i file di testo del sito dove può comparire un'immagine (html, json, js, css).
 const immTesti = (cartella = RADICE, trovati = []) => {

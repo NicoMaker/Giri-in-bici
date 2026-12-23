@@ -1,4 +1,4 @@
-// Avvio di npm start / npm run dev: mette insieme le parti di scripts/avvio/.
+// Avvio di npm start / npm run dev: mette insieme le parti di JS/gestionale/comandi/avvio/.
 const {
   target,
   openBoth,

@@ -6,6 +6,7 @@ const fs = require("fs");
 const { MESI, PERCORSO_STORICO_JSON } = require("../base/impostazioni");
 const { leggiJson, ordinaPeriodi, validaPeriodo } = require("../base/utilita");
 const { cartellaImg } = require("../immagini/foto");
+const { conTitolo } = require("../base/titolo-pagina");
 const { creaIconaAnno } = require("../immagini/icona-anno");
 const { aggiungiAArray, aggiungiAOggetto } = require("../json/json-chirurgico");
 
@@ -13,7 +14,7 @@ const applicaAnno = (piano, d) => {
   // 1. HTML
   const modello = `Statistiche/Anni/${d.ultimo}.html`;
   const html = piano.leggi(modello);
-  // La pagina ricava tutto dal proprio nome: basta copiarla.
+  // La pagina ricava i dati dal proprio nome: si copia e si cambia solo il titolo.
 
   // Icona (favicon) dell'anno
   const img = cartellaImg();
@@ -54,7 +55,10 @@ const applicaAnno = (piano, d) => {
       `Icona del ${d.anno} creata in ${cartellaIcone}/${d.anno}.png. Puoi cambiarla dalla sezione Immagini › Icone degli anni.`,
     );
   }
-  piano.crea(`Statistiche/Anni/${d.anno}.html`, html);
+  piano.crea(
+    `Statistiche/Anni/${d.anno}.html`,
+    conTitolo(html, `Statistiche ${d.anno}`),
+  );
   if (d.esempio) piano.esempio = true;
 
   // 2. JSON dell'anno (la nota sui colori si copia dall'ultimo anno, così resta uguale)

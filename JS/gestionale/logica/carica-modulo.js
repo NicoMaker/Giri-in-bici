@@ -5,7 +5,16 @@ const path = require("path");
 const vm = require("vm");
 const { createRequire } = require("module");
 
+// La logica di gestione sta qui accanto; i moduli "server/..." restano in scripts/nuovo.
 const RADICE = __dirname;
+const RADICE_SERVER = path.join(
+  __dirname,
+  "..",
+  "..",
+  "..",
+  "scripts",
+  "nuovo",
+);
 const cache = new Map();
 const SORGENTI = {
   "base/readme-automatico": ["raccolta-dati.js", "testo-readme.js"],
@@ -83,9 +92,10 @@ const caricaModulo = (nome) => {
   const elenco = SORGENTI[nome];
   if (!elenco) throw new Error(`Modulo non riconosciuto: ${nome}.`);
 
-  const cartella = path.join(RADICE, nome);
+  const base = nome.startsWith("server/") ? RADICE_SERVER : RADICE;
+  const cartella = path.join(base, nome);
   // Il file "facciata" è <nome>.js accanto alla cartella oppure <nome>/index.js dentro di essa.
-  const accanto = path.join(RADICE, `${nome}.js`);
+  const accanto = path.join(base, `${nome}.js`);
   const file = fs.existsSync(accanto)
     ? accanto
     : path.join(cartella, "index.js");

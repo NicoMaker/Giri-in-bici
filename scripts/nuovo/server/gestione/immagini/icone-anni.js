@@ -6,7 +6,9 @@
 //  • farla creare in automatico (l'anno scritto sul colore dell'anno);
 //  • eliminarla (se è di un anno, quell'anno passa all'icona creata in automatico).
 // Usa gli strumenti di immagini-presenti.js e immagini-sito.js (stesso modulo).
-const { creaIconaAnno } = require("../../immagini/icona-anno");
+const {
+  creaIconaAnno,
+} = require("../../../../JS/gestionale/logica/immagini/icona-anno");
 
 const ICA_FILE = /\.(?:png|jpe?g|webp|gif)$/i;
 const icaCartella = () => `${cartellaImmagini()}/Statistiche/Anni`;

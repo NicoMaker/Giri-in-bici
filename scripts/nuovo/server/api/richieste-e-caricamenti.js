@@ -1,7 +1,7 @@
 "use strict";
 
 // API del server web: legge lo stato, riceve i file e costruisce il Piano per ogni caso.
-// Raccoglie i dati dal modulo web e li passa alle funzioni "applica" di scripts/nuovo/azioni.
+// Raccoglie i dati dal modulo web e li passa alle funzioni "applica" di JS/gestionale/logica/azioni.
 
 const fs = require("fs");
 const os = require("os");
@@ -13,9 +13,12 @@ const {
   PROVA,
   RADICE,
   STAGIONI,
-} = require("../../base/impostazioni");
-const { Piano } = require("../../base/piano");
-const { normalizzaLuogo, costruisciPlace } = require("../../base/luogo");
+} = require("../../../../JS/gestionale/logica/base/impostazioni");
+const { Piano } = require("../../../../JS/gestionale/logica/base/piano");
+const {
+  normalizzaLuogo,
+  costruisciPlace,
+} = require("../../../../JS/gestionale/logica/base/luogo");
 const {
   leggiJson,
   normalizzaData,
@@ -24,15 +27,25 @@ const {
   validaColore,
   coloreInHex,
   validaPeriodo,
-} = require("../../base/utilita");
-const { applicaAnno } = require("../../azioni/anno");
-const { applicaFoto } = require("../../azioni/foto-stagione");
-const { applicaGiro } = require("../../azioni/giro");
-const { applicaMese } = require("../../azioni/mese");
-const { applicaStagione } = require("../../azioni/stagione");
-const { leggiData } = require("../../calcoli/giri-e-statistiche");
-const { elencaFoto } = require("../../immagini/foto");
-const { leggiElenco } = require("../../programma/elenco");
+} = require("../../../../JS/gestionale/logica/base/utilita");
+const { applicaAnno } = require("../../../../JS/gestionale/logica/azioni/anno");
+const {
+  applicaFoto,
+} = require("../../../../JS/gestionale/logica/azioni/foto-stagione");
+const { applicaGiro } = require("../../../../JS/gestionale/logica/azioni/giro");
+const { applicaMese } = require("../../../../JS/gestionale/logica/azioni/mese");
+const {
+  applicaStagione,
+} = require("../../../../JS/gestionale/logica/azioni/stagione");
+const {
+  leggiData,
+} = require("../../../../JS/gestionale/logica/calcoli/giri-e-statistiche");
+const {
+  elencaFoto,
+} = require("../../../../JS/gestionale/logica/immagini/foto");
+const {
+  leggiElenco,
+} = require("../../../../JS/gestionale/logica/programma/elenco");
 const { casi } = require("../../../../json/Gestionale/casi.json");
 
 const CARTELLA_CARICAMENTI = path.join(os.tmpdir(), "giri-in-bici-upload");

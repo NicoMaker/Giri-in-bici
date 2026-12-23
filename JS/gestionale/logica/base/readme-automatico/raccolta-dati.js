@@ -5,9 +5,9 @@
 // dalla data di oggi e dai JSON del sito: nel readme.md non si tocca più niente a mano.
 //
 // Si attiva da sola (1) all'avvio del gestionale e (2) dopo ogni salvataggio.
-// A mano:  node scripts/aggiorna-readme.js            riscrive il readme se serve
-//          node scripts/aggiorna-readme.js --controlla  esce con errore se è da aggiornare
-//          node scripts/aggiorna-readme.js --stampa     mostra la sezione senza scrivere
+// A mano:  node JS/gestionale/comandi/aggiorna-readme.js            riscrive il readme se serve
+//          node JS/gestionale/comandi/aggiorna-readme.js --controlla  esce con errore se è da aggiornare
+//          node JS/gestionale/comandi/aggiorna-readme.js --stampa     mostra la sezione senza scrivere
 
 const fs = require("fs");
 const path = require("path");
