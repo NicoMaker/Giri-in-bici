@@ -9,12 +9,12 @@
     <meta name="author" content="Nico Maker" />
     <meta
       name="description"
-      content="Statistiche dei giri in bicicletta del 2022: chilometri mese per mese, percentuali e medie."
+      content="Statistiche annuali dei giri in bicicletta: chilometri mese per mese, percentuali e medie."
     />
-    <meta property="og:title" content="Giri in Bici | Statistiche 2022" />
+    <meta property="og:title" content="Giri in Bici | Statistiche" />
     <meta
       property="og:description"
-      content="Statistiche dei giri in bicicletta del 2022: chilometri mese per mese, percentuali e medie."
+      content="Statistiche annuali dei giri in bicicletta: chilometri mese per mese, percentuali e medie."
     />
     <meta property="og:type" content="website" />
     <meta
@@ -23,9 +23,8 @@
     />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <title>Giri in Bici | Statistiche 2022</title>
+    <title>Giri in Bici | Statistiche</title>
 
-    <link rel="icon" href="/Img/Statistiche/Anni/2022.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -149,12 +148,10 @@
   <body>
     <gib-barra stagioni></gib-barra>
 
-    <div id="json" link="json/Statistiche/anni/2022.json" hidden></div>
-
     <main class="wrap stack">
       <section class="hero">
         <p class="eyebrow">Anno</p>
-        <h1 class="Titolo">Statistiche 2022</h1>
+        <h1 class="Titolo" data-testo="titolo"></h1>
         <p class="hero-sub">
           Chilometri mese per mese e peso di ogni mese sul totale dell'anno.
         </p>
@@ -162,34 +159,29 @@
 
       <section class="section">
         <p class="eyebrow">Dettaglio</p>
-        <h2>I mesi del 2022</h2>
+        <h2 data-testo="mesi"></h2>
         <div class="table-wrap"><table id="mesi"></table></div>
       </section>
 
       <section class="section">
         <p class="eyebrow">Andamento</p>
-        <h2>Il 2022 in grafico</h2>
+        <h2 data-testo="grafico"></h2>
         <div class="grafico"><canvas id="line-chart"></canvas></div>
         <div class="grafico"><canvas id="bar-chart"></canvas></div>
       </section>
 
       <section class="section">
         <p class="eyebrow">Riepilogo</p>
-        <h2>Totali del 2022</h2>
+        <h2 data-testo="totali"></h2>
         <div id="totale"></div>
       </section>
 
       <section class="section">
         <p class="eyebrow">Classifica</p>
         <h2>Come si confronta con gli altri mesi</h2>
-        <p class="hero-sub">
-          Il podio dei mesi migliori di sempre, e i record mese per mese di ogni
-          singolo anno, a partire da 2022.
-        </p>
+        <p class="hero-sub" data-testo="confronto"></p>
         <gib-cta-classifica>
-          <a href="../History/ClassificaMesi.html?vista=record&amp;anno=2022">
-            Vedi la classifica del 2022
-          </a>
+          <a href="../History/ClassificaMesi.html" data-link="record" data-testo="vedi"></a>
         </gib-cta-classifica>
       </section>
     </main>

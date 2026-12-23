@@ -28,7 +28,6 @@
 
     <title>Giri in Bici Estate | Percorsi e chilometri</title>
 
-    <link rel="icon" href="/Img/Estate.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="css/Estate/Estate.css" />
@@ -139,12 +138,10 @@
   <body>
     <gib-barra stagioni></gib-barra>
 
-    <div id="json" link="json/Estate/generale.json" hidden></div>
-
     <main class="wrap stack">
       <section class="hero">
         <p class="eyebrow">Stagione</p>
-        <h1 class="Estate">Giri in Bici Estate</h1>
+        <h1 data-testo="titolo"></h1>
         <p class="hero-sub">
           Partenze all'alba, borracce piene e i chilometri pi&ugrave; lunghi
           della stagione.
@@ -169,7 +166,7 @@
         <div id="stampa"></div>
         <gib-cta-classifica>
           <a
-            href="Statistiche/History/ClassificaMesi.html?vista=periodi&stagione=Estate"
+            href="Statistiche/History/ClassificaMesi.html" data-link="periodi"
           >
             Vedi il confronto fra i periodi
           </a>
@@ -199,7 +196,7 @@
         <div class="cta-classifica-wrap" id="vedi-tutte-tappe">
           <a
             class="cta-classifica"
-            href="Statistiche/History/ClassificaMesi.html?vista=tappe&stagione=Estate"
+            href="Statistiche/History/ClassificaMesi.html" data-link="tappe"
           >
             Vedi tutte le tappe Estive
           </a>

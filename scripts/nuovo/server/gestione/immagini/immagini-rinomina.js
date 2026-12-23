@@ -12,6 +12,10 @@ const rinominaImmagine = (d) => {
       "Il nome di una bandiera non si può cambiare qui: usa la sezione Bandiere.",
     );
   const vecchio = path.posix.parse(rel);
+  if (vecchio.dir === "Img/Statistiche/Anni" && /^\d{4}$/.test(vecchio.name))
+    throw new Error(
+      "Il nome di questa icona è l'anno e serve alla pagina: non si può cambiare.",
+    );
   let base = String(d.nome || "").trim();
   if (base.toLowerCase().endsWith(vecchio.ext.toLowerCase()))
     base = base.slice(0, -vecchio.ext.length);

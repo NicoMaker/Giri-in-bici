@@ -104,7 +104,7 @@ moduli.anno = () => {
       galleria.el,
       el("small", {
         class: "aiuto",
-        text: "Clicca un'icona per usarla senza copiarla; clicca ancora per toglierla. Se c'è già un file con il nome dell'anno lo scelgo io.",
+        text: "Clicca un'icona per usarla (viene copiata col nome dell'anno); clicca ancora per toglierla. Se c'è già un file con il nome dell'anno lo scelgo io.",
       }),
     ),
     el("div", { class: "pieno" }, icona.el),

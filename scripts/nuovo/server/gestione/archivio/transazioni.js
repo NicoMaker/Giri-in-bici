@@ -12,6 +12,16 @@ const stagioneConfig = (map, chiave) => {
     throw new Error(`Configurazione statistiche non trovata per ${s.testo}.`);
   return { s, file, generale, statistiche, voce };
 };
+// Le pagine di una cartella sono tutte uguali: se ne copia una vera già esistente.
+const paginaModello = (cartella, chiavi) => {
+  for (const chiave of [...chiavi].reverse()) {
+    const file = assoluto(`${cartella}/${chiave}.html`);
+    if (!fs.existsSync(file)) continue;
+    const html = fs.readFileSync(file, "utf8");
+    if (!html.includes('http-equiv="refresh"')) return html;
+  }
+  throw new Error(`Nessuna pagina modello trovata in ${cartella}.`);
+};
 const garantisciPeriodo = (map, chiave, periodo) => {
   const { s, file, generale, statistiche, voce } = stagioneConfig(map, chiave);
   const periodFile = nomeFileGiri(chiave, periodo);
@@ -25,7 +35,7 @@ const garantisciPeriodo = (map, chiave, periodo) => {
     if (!fs.existsSync(assoluto(pagina)))
       map.set(
         pagina,
-        `<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=../${s.cartella}.html">\n`,
+        paginaModello(s.cartella, Object.keys(generale.subPeriods)),
       );
   }
 };
@@ -42,7 +52,19 @@ const aggiornaStatistica = (map, anno, mese, deltaKm, deltaGiri) => {
     const colori = ["#2dd4bf", "#60a5fa", "#f59e0b", "#a78bfa"];
     storico.coloriAnni = storico.coloriAnni || [];
     storico.coloriAnni.push(colori[(anno - 1) % colori.length]);
+    const pagina = `Statistiche/Anni/${anno}.html`;
+    if (!fs.existsSync(assoluto(pagina)))
+      map.set(
+        pagina,
+        paginaModello("Statistiche/Anni", Object.keys(storico.anni)),
+      );
     map.set(PERCORSO_STORICO_JSON, formattaJson(storico));
+    // icona del nuovo anno: <anno>.png creata in automatico, se non ce n'è già una
+    if (!icaCorrente(anno))
+      map.set(
+        `${icaCartella()}/${anno}.png`,
+        creaIconaAnno(String(anno), storico.coloriAnni.at(-1)),
+      );
   }
   const meseNome = MESI[mese];
   const nuovoKm = (Number(dati.data[meseNome]) || 0) + deltaKm;

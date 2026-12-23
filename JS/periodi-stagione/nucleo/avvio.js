@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     return;
   }
 
-  const jsonUrl = document.getElementById("json").getAttribute("link");
+  const jsonUrl = window.Pagina.json;
 
   try {
     const seasonData = await fetchJSON(jsonUrl);

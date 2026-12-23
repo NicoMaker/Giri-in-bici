@@ -52,10 +52,9 @@ mEstrai.haDati = (dati) =>
   );
 
 // Il file JSON "grezzo" da cui la pagina legge (es. json/Estate/Periodi/2026.json),
-// quando la pagina lo dichiara con <div id="json" link="...">
+// ricavato dalla posizione della pagina (comune/percorso-pagina.js)
 mEstrai.leggiOriginale = async () => {
-  const marcatore = document.getElementById("json");
-  const percorso = marcatore && marcatore.getAttribute("link");
+  const percorso = window.Pagina && window.Pagina.json;
   if (!percorso || !window.Json) return null;
   const dati = await window.Json.leggiOppureNull(percorso);
   return dati == null ? null : { file: percorso, dati };

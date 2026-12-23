@@ -9,15 +9,15 @@
     <meta name="author" content="Nico Maker" />
     <meta
       name="description"
-      content="Elenco completo dei giri in bicicletta di Autunno - Inverno 2024-2025: data, luogo e distanza di ogni uscita."
+      content="Elenco completo dei giri in bicicletta del periodo: data, luogo e distanza di ogni uscita."
     />
     <meta
       property="og:title"
-      content="Giri in Bici Autunno - Inverno 2024-2025 | Percorsi e chilometri"
+      content="Giri in Bici | Percorsi e chilometri"
     />
     <meta
       property="og:description"
-      content="Elenco completo dei giri in bicicletta di Autunno - Inverno 2024-2025: data, luogo e distanza di ogni uscita."
+      content="Elenco completo dei giri in bicicletta del periodo: data, luogo e distanza di ogni uscita."
     />
     <meta property="og:type" content="website" />
     <meta
@@ -26,11 +26,8 @@
     />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <title>
-      Giri in Bici Autunno - Inverno 2024-2025 | Percorsi e chilometri
-    </title>
+    <title>Giri in Bici | Percorsi e chilometri</title>
 
-    <link rel="icon" href="/Img/Autunno_Inverno.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="../css/Autunno_Inverno/Autunno_Inverno.css" />
@@ -117,18 +114,10 @@
   <body>
     <gib-barra stagioni></gib-barra>
 
-    <div
-      id="json"
-      link="json/Autunno_Inverno/Periodi/2024-2025.json"
-      hidden
-    ></div>
-
     <main class="wrap stack">
       <section class="hero">
         <p class="eyebrow">Periodo</p>
-        <h1 class="Autunno-Inverno">
-          Giri in Bici Autunno - Inverno 2024-2025
-        </h1>
+        <h1 data-testo="titolo"></h1>
         <p class="hero-sub">
           Tutte le uscite registrate in questo periodo, in ordine cronologico.
         </p>
@@ -156,7 +145,7 @@
         </div>
       </section>
 
-      <section class="section" data-galleria="Autunno_Inverno/2024-2025">
+      <section class="section" data-galleria>
         <p class="eyebrow">Album</p>
         <h2>Le foto del periodo</h2>
       </section>
@@ -177,7 +166,7 @@
         <div class="cta-classifica-wrap" id="vedi-tutte-tappe-periodo">
           <a
             class="cta-classifica"
-            href="../Statistiche/History/ClassificaMesi.html?vista=tappe&stagione=Autunno%20-%20Inverno&anno=2024-2025"
+            href="../Statistiche/History/ClassificaMesi.html" data-link="tappe"
           >
             Vedi tutte le tappe nella classifica
           </a>
@@ -193,7 +182,7 @@
         </p>
         <gib-cta-classifica>
           <a
-            href="../Statistiche/History/ClassificaMesi.html?vista=periodi&stagione=Autunno%20%C2%B7%20Inverno"
+            href="../Statistiche/History/ClassificaMesi.html" data-link="periodi"
           >
             Vedi la classifica dei mesi e delle stagioni
           </a>

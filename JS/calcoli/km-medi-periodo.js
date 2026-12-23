@@ -84,7 +84,7 @@ document.addEventListener("DOMContentLoaded", () => {
     calculateAndDisplayStats(data, totalkm);
   };
 
-  const jsonUrl = document.getElementById("json").getAttribute("link");
+  const jsonUrl = window.Pagina.json;
   fetchJSON(jsonUrl)
     .then((data) => {
       if (data && Array.isArray(data)) updateTableAndStats(data, jsonUrl);

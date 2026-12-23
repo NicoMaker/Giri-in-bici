@@ -2,10 +2,11 @@
 
 const fs = require("fs");
 const path = require("path");
-const WEB = path.join(__dirname, "..", "..", "www");
+// I sorgenti del gestionale stanno in JS/gestionale e css/gestionale.
+const RADICE = path.join(__dirname, "..", "..", "..", "..");
 const PACCHETTI = {
   "app.js": {
-    cartella: "app",
+    cartella: "JS/gestionale/app",
     file: [
       "base/avvio-e-servizi.js",
       "base/controlli-menu.js",
@@ -37,7 +38,7 @@ const PACCHETTI = {
     ],
   },
   "gestione.js": {
-    cartella: "gestione",
+    cartella: "JS/gestionale/sezioni",
     // Il server isola questi file (stato condiviso) con un involucro.
     involucro: [
       '"use strict";\n// Sezioni Archivio giri, Utenti, Bandiere, Colori e periodi. Usa $, el, api, paesi e i componenti di app.js.\n(() => {\n',
@@ -97,7 +98,7 @@ const PACCHETTI = {
     ],
   },
   "styles.css": {
-    cartella: "stili",
+    cartella: "css/gestionale",
     file: [
       "base/token.css",
       "base/base.css",
@@ -145,7 +146,7 @@ const PACCHETTI = {
 const leggiBundle = (nome) => {
   const pacchetto = PACCHETTI[nome];
   if (!pacchetto) throw new Error("Risorsa modulare non riconosciuta.");
-  const cartella = path.join(WEB, pacchetto.cartella);
+  const cartella = path.join(RADICE, pacchetto.cartella);
   const sorgenti = pacchetto.file.map((file) => path.join(cartella, file));
   const mancante = sorgenti.find((sorgente) => !fs.existsSync(sorgente));
   if (mancante) throw new Error(`Sorgente mancante per ${nome}: ${mancante}.`);

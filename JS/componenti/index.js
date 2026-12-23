@@ -24,6 +24,7 @@
 //     scorrimento-visibile/ aiuti che mostrano dove ci sono altri dati
 //     ricerca-tabelle/ il campo "Cerca" sopra ogni tabella di dati (stagioni e statistiche)
 
+import "./comune/percorso-pagina.js"; // anno, periodo e JSON dal nome del file (PRIMO)
 import "./ancore/ancore.js"; // ancore alle sezioni di ogni pagina
 import "./ricerca-tabelle/ricerca-tabelle.js"; // campo "Cerca" sopra ogni tabella di dati
 import "./frecce-tabelle/frecce-tabelle.js"; // frecce su/giù/sinistra/destra dentro ogni tabella

@@ -9,7 +9,7 @@ const NOMI_SEZIONI = {
   colori: "Colori e periodi",
 };
 // Gruppi: gli stessi nel menu laterale e nella ricerca rapida. Il colore di ogni voce è quello
-// della sua pagina: data-tinta="sezione" lo prende dal tema (stili/componenti/tema-strada/base.css).
+// della sua pagina: data-tinta="sezione" lo prende dal tema (css/gestionale/componenti/tema-strada/base.css).
 const GRUPPI_MENU = [
   { nome: "Giri", sezioni: ["inserimento", "archivio"] },
   { nome: "Catalogo", sezioni: ["bandiere", "bici", "immagini", "colori"] },

@@ -1,6 +1,6 @@
 // ---------- Immagini › Icone (favicon) degli anni ----------
 // Per ogni anno: vedere l'icona, sceglierne un'altra tra quelle già in Img/Statistiche/Anni
-// (senza copiarla), caricarne una nuova, farla creare con l'anno scritto sul colore, eliminarla.
+// (copiata col nome dell'anno), caricarne una nuova, farla creare con l'anno scritto sul colore, eliminarla.
 // Funzioni e variabili iniziano con "ia" per non scontrarsi con le altre sezioni.
 let iaDati = null;
 let iaAperto = null; // anno con la galleria "scegli tra le presenti" aperta
@@ -92,7 +92,7 @@ const iaScheda = (a) => {
         "div",
         { class: "ia-info" },
         el("strong", { text: a.anno }),
-        el("code", { text: a.file || "nessuna icona collegata" }),
+        el("code", { text: a.file || "nessuna icona" }),
         el("span", {
           class: "ia-colore",
           style: `background:${a.colore}`,
@@ -120,12 +120,6 @@ const iaScheda = (a) => {
       imBottoneFile("Carica", "upload", IA_ACCETTA, false, (f) =>
         iaCaricaFile(a.anno, f),
       ),
-      a.file && a.esiste
-        ? baBottone("edit", "Modifica nome", async () => {
-            const rel = `${iaDati.cartella}/${a.file}`;
-            if (await rinominaImmaginePresente(rel)) iaFatto();
-          })
-        : null,
       baBottone("plus", "Crea con l'anno", () => iaImposta({ anno: a.anno })),
       a.file && a.esiste
         ? baBottone(

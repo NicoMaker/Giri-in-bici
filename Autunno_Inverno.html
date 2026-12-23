@@ -28,7 +28,6 @@
 
     <title>Giri in Bici Autunno - Inverno | Percorsi e chilometri</title>
 
-    <link rel="icon" href="/Img/Autunno_Inverno.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="css/Autunno_Inverno/Autunno_Inverno.css" />
@@ -139,12 +138,10 @@
   <body>
     <gib-barra stagioni></gib-barra>
 
-    <div id="json" link="json/Autunno_Inverno/generale.json" hidden></div>
-
     <main class="wrap stack">
       <section class="hero">
         <p class="eyebrow">Stagione</p>
-        <h1 class="Autunno-Inverno">Giri in Bici Autunno - Inverno</h1>
+        <h1 data-testo="titolo"></h1>
         <p class="hero-sub">
           Nebbia, foglie e freddo: i mesi in cui ogni uscita vale doppio.
           <br />
@@ -168,7 +165,7 @@
         <div id="stampa"></div>
         <gib-cta-classifica>
           <a
-            href="Statistiche/History/ClassificaMesi.html?vista=periodi&stagione=Autunno%20%C2%B7%20Inverno"
+            href="Statistiche/History/ClassificaMesi.html" data-link="periodi"
           >
             Vedi il confronto fra i periodi
           </a>
@@ -198,7 +195,7 @@
         <div class="cta-classifica-wrap" id="vedi-tutte-tappe">
           <a
             class="cta-classifica"
-            href="Statistiche/History/ClassificaMesi.html?vista=tappe&stagione=Autunno%20-%20Inverno"
+            href="Statistiche/History/ClassificaMesi.html" data-link="tappe"
           >
             Vedi tutte le tappe Autunnali / Invernali
           </a>

@@ -77,6 +77,9 @@ const sostituisciImmagineSito = (d) => {
 
 const eliminaImmagineSito = (d) => {
   const rel = immVerifica((d || {}).rel);
+  // le icone degli anni non sono citate nei file: hanno la loro regola
+  if (path.posix.dirname(rel) === "Img/Statistiche/Anni")
+    return eliminaIconaAnno({ file: path.posix.basename(rel) });
   const usi = immUsi(rel, immLeggiTesti());
   if (usi.length)
     throw new Error(

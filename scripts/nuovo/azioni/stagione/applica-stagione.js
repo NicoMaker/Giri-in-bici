@@ -2,11 +2,7 @@ const applicaStagione = (piano, d) => {
   const s = STAGIONI[d.chiave];
   const modello = `${s.cartella}/${d.ultimo}.html`;
   const html = piano.leggi(modello);
-  if (!html.includes(d.ultimo))
-    throw new Error(`Nel modello ${modello} non compare "${d.ultimo}".`);
-
-  // 1. HTML: copia dell'ultimo periodo con il nuovo periodo, galleria svuotata
-  let nuovoHtml = html.split(d.ultimo).join(d.periodo);
+  // 1. HTML: copia dell'ultimo periodo (la pagina ricava il periodo dal proprio nome)
   const img = cartellaImg();
   const cartellaFoto = `${img}/${s.cartella}/${d.periodo}`;
   const foto = pianificaFoto(
@@ -20,10 +16,7 @@ const applicaStagione = (piano, d) => {
     d.periodo,
     foto.nomi.map((n) => percorsoFoto(s, d.periodo, n)),
   );
-  // il vecchio periodo non deve restare da nessuna parte
-  if (nuovoHtml.includes(d.ultimo))
-    throw new Error(`Nel nuovo HTML è rimasto "${d.ultimo}".`);
-  piano.crea(`${s.cartella}/${d.periodo}.html`, nuovoHtml);
+  piano.crea(`${s.cartella}/${d.periodo}.html`, html);
 
   // 2. JSON del periodo: il primo giro se l'hai scritto, altrimenti vuoto (nessun giro d'esempio)
   piano.crea(

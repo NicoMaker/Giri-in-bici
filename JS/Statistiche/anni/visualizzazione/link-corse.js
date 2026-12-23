@@ -8,25 +8,14 @@
 //
 //   Statistiche/History/ClassificaMesi.html?vista=tappe&modo=anni&anni=<anno>
 //
-// L'anno si ricava da solo dal file JSON della pagina (il div
-// #json con link="json/Statistiche/anni/<anno>.json"), quindi
-// quando si crea un nuovo anno copiando una pagina esistente il
-// link giusto compare in automatico: non c'e' niente da scrivere.
+// L'anno si ricava dal nome del file (componenti/comune/percorso-pagina.js).
 //
 // Dipende da: niente (usa solo il DOM). Va incluso con "defer".
 // ============================================================
 
 (() => {
   "use strict";
-  const annoDellaPagina = () => {
-    const json = document.getElementById("json");
-    const sorgente =
-      (json && json.getAttribute("link")) || window.location.pathname;
-    const trovato = String(sorgente).match(
-      /(\d{4})(?:\.json|\.html)?(?:[?#].*)?$/,
-    );
-    return trovato ? trovato[1] : null;
-  };
+  const annoDellaPagina = () => window.Pagina && window.Pagina.anno;
 
   const crea = () => {
     const main = document.querySelector("main");

@@ -76,7 +76,9 @@ mScansione.leggiPagina = async (pagina) => {
   try {
     const r = await fetch(pagina.url);
     if (!r.ok) return null;
-    return new DOMParser().parseFromString(await r.text(), "text/html");
+    const doc = new DOMParser().parseFromString(await r.text(), "text/html");
+    window.PercorsoPagina.compila(doc, pagina.url);
+    return doc;
   } catch (e) {
     return null;
   }

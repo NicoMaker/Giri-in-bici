@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     return;
   }
 
-  const jsonUrl = document.getElementById("json").getAttribute("link");
+  const jsonUrl = window.Pagina.json;
 
   try {
     const [jsonData, configMesi] = await Promise.all([

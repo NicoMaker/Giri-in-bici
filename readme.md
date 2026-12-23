@@ -1,6 +1,20 @@
 📋 Aggiornamenti e Manutenzione
 Questa guida descrive come aggiornare i file e creare nuove stagioni e anni per mantenere il sito sempre aggiornato.
 
+## 🗂 Dove stanno i file
+
+| Cartella          | Contenuto                                                            |
+| ----------------- | -------------------------------------------------------------------- |
+| `JS/`             | JavaScript del sito                                                  |
+| `JS/gestionale/`  | JavaScript del gestionale: `app/`, `sezioni/`, `avvio/`              |
+| `css/`            | Fogli di stile del sito                                              |
+| `css/gestionale/` | Fogli di stile del gestionale                                        |
+| `scripts/`        | Server Node.js; `scripts/nuovo/www/` contiene solo pagina e icona    |
+| `json/`           | Dati                                                                 |
+| `Img/`            | Immagini                                                             |
+
+Il server unisce i file del gestionale in `/app.js`, `/gestione.js` e `/styles.css`. Un file nuovo va aggiunto, nell'ordine giusto, all'elenco in [`scripts/nuovo/server/risorse/index.js`](scripts/nuovo/server/risorse/index.js).
+
 ## 🖥️ Gestionale con server (il modo più comodo)
 
 Un piccolo server locale permette di gestire tutto da una pagina web, senza modificare i file a mano: i dati si scrivono da soli nei JSON e nelle cartelle giuste.
@@ -8,7 +22,7 @@ Un piccolo server locale permette di gestire tutto da una pagina web, senza modi
 ### Avvio
 
 1. Installa [Node.js](https://nodejs.org/) (versione 20 o più recente).
-2. Dalla cartella principale del progetto (quella con `json` e `scripts`) esegui:
+2. Dalla cartella principale del progetto (quella con `package.json`) esegui:
 
    ```bash
    npm i
@@ -95,98 +109,33 @@ Se preferisci non usare il server, tutto si può fare modificando direttamente i
 
 <!-- AUTO:DATI-JSON:FINE -->
 
-## 🗓 Inizio di una Nuova Stagione
+## 🧠 Le pagine si compilano da sole
 
-### Creazione della Nuova Stagione
+Nelle pagine delle stagioni e degli anni non si scrivono anno, periodo, stagione, percorso del JSON né icona: lo script [`JS/componenti/comune/percorso-pagina.js`](JS/componenti/comune/percorso-pagina.js) li ricava dalla cartella e dal nome del file.
 
-### Passaggi da Seguire
+| Pagina                           | Dati letti                                  | Icona                                |
+| -------------------------------- | ------------------------------------------- | ------------------------------------ |
+| `Estate.html`                    | `json/Estate/generale.json`                 | `Img/Estate.jpg`                     |
+| `Estate/2025.html`               | `json/Estate/Periodi/2025.json`             | `Img/Estate.jpg`                     |
+| `Autunno_Inverno/2025-2026.html` | `json/Autunno_Inverno/Periodi/2025-2026.json` | `Img/Autunno_Inverno.jpg`            |
+| `Statistiche/Anni/2025.html`     | `json/Statistiche/anni/2025.json`           | `Img/Statistiche/Anni/2025.jpg` (o `.png`) |
 
-1. **Struttura HTML**
+Primavera funziona come Estate. Nell'HTML, un elemento con `data-testo="..."` viene riempito dallo script, e un link con `data-link="..."` riceve stagione e anno. Il nome del file è quindi obbligatorio: anno (`2027`) oppure biennio per Autunno - Inverno (`2027-2028`).
 
-   Crea il file HTML per la stagione nelle cartelle di riferimento, seguendo il percorso indicato, e inserendo l'anno della stagione:
+## 🗓 Nuova stagione (a mano)
 
-- **Primavera** 🌸: [`Primavera/`](Primavera/)
-- **Estate** 🌞: [`Estate/`](Estate/)
-- **Autunno Inverno** 🍁❄️: [`Autunno_Inverno/`](Autunno_Inverno/)
+1. **Pagina**: copia un'altra pagina della stessa cartella (`Primavera/`, `Estate/` o `Autunno_Inverno/`) e rinominala con il nuovo periodo. Non va modificato nulla al suo interno.
+2. **Giri**: crea `json/<Stagione>/Periodi/<periodo>.json` (un elenco, anche vuoto: `[]`).
+3. **Foto**: crea `json/<Stagione>/Foto/<periodo>.json` con l'elenco delle foto.
+4. **generale.json**: in `json/<Stagione>/generale.json` aggiungi il periodo a `subPeriods` e il suo colore a `colors`.
+5. **stagioni.json**: in [`json/Statistiche/anni/stagioni/stagioni.json`](json/Statistiche/anni/stagioni/stagioni.json) aggiungi lo stesso percorso nei `subPeriods` della stagione.
 
-2. **File JSON per la Nuova Stagione**
+## 📅 Nuovo anno (a mano)
 
-   Crea un file JSON per la nuova stagione all'interno della cartella di riferimento con il nome dell'anno:
-
-- **Primavera** 🌸: [`json/Primavera/Periodi/`](json/Primavera/Periodi/)
-- **Estate** 🌞: [`json/Estate/Periodi/`](json/Estate/Periodi/)
-- **Autunno Inverno** 🍁❄️: [`json/Autunno_Inverno/Periodi/`](json/Autunno_Inverno/Periodi/)
-
-3. **File JSON per le Foto della Nuova Stagione**
-
-   Crea il file JSON dedicato alle foto della stagione con il nome dell'anno nel percorso `json/<Stagione>/Foto/<anno>.json`:
-
-- **Primavera** 🌸: [`json/Primavera/Foto/`](json/Primavera/Foto/)
-- **Estate** 🌞: [`json/Estate/Foto/`](json/Estate/Foto/)
-- **Autunno Inverno** 🍁❄️: [`json/Autunno_Inverno/Foto/`](json/Autunno_Inverno/Foto/)
-
-4. **Aggiornamento del File Principale della Stagione 🌸🌞🍁❄️**
-
-   Aggiorna il file principale del nuovo periodo nella stagione in cui hai creato la nuova sottostagione, specificando il percorso del file con il nome e il colore del nuovo periodo come fatto per gli altri. Il percorso da inserire nel campo `subPeriods` deve puntare al file JSON reale sotto `json/`:
-
-- **Primavera** 🌸: [`json/Primavera/generale.json`](json/Primavera/generale.json)
-- **Estate** 🌞: [`json/Estate/generale.json`](json/Estate/generale.json)
-- **Autunno Inverno** 🍁❄️: [`json/Autunno_Inverno/generale.json`](json/Autunno_Inverno/generale.json)
-
-5. **Sistemazione file Stagioni.json**
-
-- **Stagione Generale** 🌸🌞🍁❄️: [`json/Statistiche/anni/stagioni/stagioni.json`](json/Statistiche/anni/stagioni/stagioni.json)
-  Aggiungi il percorso del nuovo anno nella stagione interessata all'interno dei vari sottoperiodi, usando il percorso reale `json/<Stagione>/Periodi/<anno>.json`.
-
-### Creazione della Nuova Stagione
-
-### Passaggi da Seguire
-
-1. **Struttura HTML**
-
-   Crea il file HTML per la stagione nelle cartelle di riferimento, seguendo il percorso indicato, e inserendo l'anno della stagione:
-   - **Primavera** 🌸: [`Primavera/`](Primavera/)
-   - **Estate** 🌞: [`Estate/`](Estate/)
-   - **Autunno Inverno** 🍁❄️: [`Autunno_Inverno/`](Autunno_Inverno/)
-
-2. **File JSON per la Nuova Stagione**
-
-   Crea un file JSON per la nuova stagione all'interno della cartella di riferimento con il nome dell'anno:
-   - **Primavera** 🌸: [`json/Primavera/Periodi/`](json/Primavera/Periodi/)
-   - **Estate** 🌞: [`json/Estate/Periodi/`](json/Estate/Periodi/)
-   - **Autunno Inverno** 🍁❄️: [`json/Autunno_Inverno/Periodi/`](json/Autunno_Inverno/Periodi/)
-
-3. **Aggiornamento del File Principale della Stagione 🌸🌞🍁❄️**
-
-   Aggiorna il file principale del nuovo periodo nella stagione in cui hai creato la nuova sottostagione, specificando il percorso del file con il nome e il colore del nuovo periodo come fatto per gli altri. Il percorso da inserire nel campo `subPeriods` deve puntare al file JSON reale sotto `json/`:
-   - **Primavera** 🌸: [`json/Primavera/generale.json`](json/Primavera/generale.json)
-   - **Estate** 🌞: [`json/Estate/generale.json`](json/Estate/generale.json)
-   - **Autunno Inverno** 🍁❄️: [`json/Autunno_Inverno/generale.json`](json/Autunno_Inverno/generale.json)
-
-4. **Sistemazione file Stagioni.json**
-   - **Stagione Generale** 🌸🌞🍁❄️: [`json/Statistiche/anni/stagioni/stagioni.json`](json/Statistiche/anni/stagioni/stagioni.json)
-     Aggiungi il percorso del nuovo anno nella stagione interessata all'interno dei vari sottoperiodi, usando il percorso reale `json/<Stagione>/Periodi/<anno>.json`.
-
----
-
-## 📅 Creazione di un Nuovo Anno
-
-### Passaggi da Seguire
-
-1. **Creare la Struttura HTML**
-   - Crea un nuovo file HTML per il nuovo anno nella cartella: [`Statistiche/Anni/`](Statistiche/Anni/) con il nome del nuovo anno.
-
-2. **Creare il File JSON**
-   - Crea un nuovo file JSON per l'anno nella cartella: [`json/Statistiche/anni/`](json/Statistiche/anni/) con il nome del nuovo anno.
-
-3. **Aggiornare le Immagini**
-   - Aggiungi l'icona (favicon) dell'anno in [`Img/Statistiche/Anni/`](Img/Statistiche/Anni/) con il nome del nuovo anno (`<anno>.jpg`), e verifica che il link `rel="icon"` della pagina punti a quel file. Con lo script guidato lo fa in automatico.
-
-4. **Aggiornare il File di Storia Generale**
-   - Tutte le pagine di Statistiche (Statistiche, Statistiche Totali, Statistiche Mensili, Storico Mensile) leggono ora un unico file: [`json/Statistiche/History/Storico.json`](json/Statistiche/History/Storico.json).
-   - Aggiungi il nuovo anno in `anni` con il percorso (`json/Statistiche/anni/<anno>.json`).
-   - Aggiungi il colore del nuovo anno in fondo a `coloriAnni` (usato dalle pagine Statistiche e Storico Mensile).
-   - `coloriMesi` è la tavolozza usata solo per il grafico mensile a barre e di norma non va toccata quando si aggiunge un anno.
+1. **Pagina**: copia un'altra pagina di `Statistiche/Anni/` e rinominala con il nuovo anno, senza modificarla.
+2. **Dati**: crea `json/Statistiche/anni/<anno>.json`.
+3. **Icona**: metti `<anno>.jpg` (o `.png`) in `Img/Statistiche/Anni/`.
+4. **Storico**: in [`json/Statistiche/History/Storico.json`](json/Statistiche/History/Storico.json) aggiungi l'anno in `anni` e il suo colore in fondo a `coloriAnni`. `coloriMesi` di norma non si tocca.
 
 ---
 
@@ -227,16 +176,16 @@ Per eliminarla fai il contrario: togli la voce dal JSON, cancella l'immagine e r
 
 ## 🖼 Icone (favicon) degli anni
 
-Ogni anno ha la sua icona in `Img/Statistiche/Anni`, collegata con `<link rel="icon">` nella pagina `Statistiche/Anni/<anno>.html`.
+L'icona di un anno è il file con il suo nome in `Img/Statistiche/Anni` (`2025.jpg` o `.png`). Non va collegata in nessun file.
 
-Dal server (`node scripts/server.js`):
+Dal gestionale:
 
-- **Nuovo anno**: sotto il colore compaiono le icone già presenti nella cartella. Se ne scegli una la uso così com'è, senza copiarla (se c'è già un file col nome dell'anno lo scelgo io). Se non c'è nulla, carichi la tua oppure la creo io con l'anno scritto sul colore.
-- **Immagini › Icone (favicon) degli anni**: per ogni anno puoi scegliere un'altra icona tra le presenti, caricarne una nuova, farla creare in automatico o eliminarla (se era in uso la pagina passa all'icona automatica).
+- **Nuovo anno**: puoi scegliere un'icona presente (viene copiata col nome dell'anno), caricarne una o lasciare che venga creata con l'anno scritto sul colore.
+- **Immagini › Icone (favicon) degli anni**: per ogni anno puoi cambiarla, caricarla, crearla o eliminarla (in quel caso passa all'icona automatica).
 
 ## 📊 Anno scritto nei grafici
 
-Il plugin `js/chart/plugin-etichette-anno.js` scrive l'anno dentro fette, barre e punti, non solo come colore. Nei grafici a barre dei mesi il nome del mese è scritto dentro la barra e i km sopra, dove c'è spazio. Nel grafico dello storico totale l'anno compare dove inizia (anche con i filtri attivi).
+Il plugin `JS/chart/etichette-anno/plugin-etichette-anno.js` scrive l'anno dentro fette, barre e punti, non solo come colore. Nei grafici a barre dei mesi il nome del mese è scritto dentro la barra e i km sopra, dove c'è spazio. Nel grafico dello storico totale l'anno compare dove inizia (anche con i filtri attivi).
 
 ## 🔐 Credenziali
 
