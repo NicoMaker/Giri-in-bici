@@ -13,12 +13,12 @@ const {
   PROVA,
   RADICE,
   STAGIONI,
-} = require("../../../../JS/gestionale/logica/base/impostazioni");
-const { Piano } = require("../../../../JS/gestionale/logica/base/piano");
+} = require("../../logica/base/impostazioni");
+const { Piano } = require("../../logica/base/piano");
 const {
   normalizzaLuogo,
   costruisciPlace,
-} = require("../../../../JS/gestionale/logica/base/luogo");
+} = require("../../logica/base/luogo");
 const {
   leggiJson,
   normalizzaData,
@@ -27,25 +27,25 @@ const {
   validaColore,
   coloreInHex,
   validaPeriodo,
-} = require("../../../../JS/gestionale/logica/base/utilita");
-const { applicaAnno } = require("../../../../JS/gestionale/logica/azioni/anno");
+} = require("../../logica/base/utilita");
+const { applicaAnno } = require("../../logica/azioni/anno");
 const {
   applicaFoto,
-} = require("../../../../JS/gestionale/logica/azioni/foto-stagione");
-const { applicaGiro } = require("../../../../JS/gestionale/logica/azioni/giro");
-const { applicaMese } = require("../../../../JS/gestionale/logica/azioni/mese");
+} = require("../../logica/azioni/foto-stagione");
+const { applicaGiro } = require("../../logica/azioni/giro");
+const { applicaMese } = require("../../logica/azioni/mese");
 const {
   applicaStagione,
-} = require("../../../../JS/gestionale/logica/azioni/stagione");
+} = require("../../logica/azioni/stagione");
 const {
   leggiData,
-} = require("../../../../JS/gestionale/logica/calcoli/giri-e-statistiche");
+} = require("../../logica/calcoli/giri-e-statistiche");
 const {
   elencaFoto,
-} = require("../../../../JS/gestionale/logica/immagini/foto");
+} = require("../../logica/immagini/foto");
 const {
   leggiElenco,
-} = require("../../../../JS/gestionale/logica/programma/elenco");
+} = require("../../logica/programma/elenco");
 const { casi } = require("../../../../json/Gestionale/casi.json");
 
 const CARTELLA_CARICAMENTI = path.join(os.tmpdir(), "giri-in-bici-upload");

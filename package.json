@@ -13,7 +13,7 @@
   "license": "ISC",
   "author": "Nico Maker",
   "type": "commonjs",
-  "main": "scripts/server.js",
+  "main": "JS/gestionale/server.js",
   "scripts": {
     "start": "node JS/gestionale/comandi/launch-index.js start gestionale",
     "test": "npm run start",

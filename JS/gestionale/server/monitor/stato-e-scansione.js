@@ -8,7 +8,7 @@ const fs = require("fs");
 const path = require("path");
 const {
   RADICE,
-} = require("../../../../JS/gestionale/logica/base/impostazioni");
+} = require("../../logica/base/impostazioni");
 
 const CARTELLE = ["Img", "json"];
 const ATTESA_MS = 250; // raggruppa più modifiche ravvicinate in un solo avviso

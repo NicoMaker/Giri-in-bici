@@ -8,7 +8,7 @@
 // Usa gli strumenti di immagini-presenti.js e immagini-sito.js (stesso modulo).
 const {
   creaIconaAnno,
-} = require("../../../../JS/gestionale/logica/immagini/icona-anno");
+} = require("../../logica/immagini/icona-anno");
 
 const ICA_FILE = /\.(?:png|jpe?g|webp|gif)$/i;
 const icaCartella = () => `${cartellaImmagini()}/Statistiche/Anni`;

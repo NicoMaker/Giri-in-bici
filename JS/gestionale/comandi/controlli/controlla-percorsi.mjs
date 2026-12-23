@@ -62,6 +62,7 @@ for (const file of elenca(RADICE)) {
   const rel = relative(RADICE, file);
   const inScripts = [
     "scripts",
+    join("JS", "gestionale", "server"),
     join("JS", "gestionale", "comandi"),
     join("JS", "gestionale", "logica"),
   ].some((c) => rel.startsWith(c + sep));

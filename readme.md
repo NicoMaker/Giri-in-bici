@@ -9,11 +9,11 @@ Questa guida descrive come aggiornare i file e creare nuove stagioni e anni per 
 | `JS/gestionale/`  | JavaScript del gestionale: `app/`, `sezioni/`, `avvio/`, `logica/` |
 | `css/`            | Fogli di stile del sito                                            |
 | `css/gestionale/` | Fogli di stile del gestionale                                      |
-| `scripts/`        | Server Node.js; `scripts/nuovo/www/` contiene solo pagina e icona  |
+| `scripts/`        | Solo pagina e icona del gestionale, in `scripts/nuovo/www/`        |
 | `json/`           | Dati                                                               |
 | `Img/`            | Immagini                                                           |
 
-Il server unisce i file del gestionale in `/app.js`, `/gestione.js` e `/styles.css`. Un file nuovo va aggiunto, nell'ordine giusto, all'elenco in [`scripts/nuovo/server/risorse/index.js`](scripts/nuovo/server/risorse/index.js).
+Il server unisce i file del gestionale in `/app.js`, `/gestione.js` e `/styles.css`. Un file nuovo va aggiunto, nell'ordine giusto, all'elenco in [`JS/gestionale/server/risorse/index.js`](JS/gestionale/server/risorse/index.js).
 
 ## 🖥️ Gestionale con server (il modo più comodo)
 

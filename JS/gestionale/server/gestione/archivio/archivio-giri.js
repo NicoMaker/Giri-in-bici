@@ -9,11 +9,11 @@ const {
   MESI,
   PERCORSO_STORICO_JSON,
   PERCORSO_STAGIONI_JSON,
-} = require("../../../../JS/gestionale/logica/base/impostazioni");
+} = require("../../logica/base/impostazioni");
 const {
   validaColore,
   coloreInHex,
-} = require("../../../../JS/gestionale/logica/base/utilita");
+} = require("../../logica/base/utilita");
 const {
   verificaBandiere,
   nomeCartella,
@@ -29,7 +29,7 @@ const {
   elencoPaesi: leggiElencoPaesi,
   leggiBandierePersonalizzate,
   sincronizzaBandiere,
-} = require("../../../../JS/gestionale/logica/base/luogo");
+} = require("../../logica/base/luogo");
 
 const { parseData } = require("./date");
 

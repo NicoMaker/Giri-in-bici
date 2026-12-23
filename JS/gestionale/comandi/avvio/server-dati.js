@@ -5,8 +5,8 @@ const { mode, rootDir, DATA_PORT } = require("./configurazione");
 const avviaServerDati = () => {
   const serverCmd =
     mode === "dev"
-      ? ["npx", ["nodemon", "scripts/server.js"]]
-      : ["node", ["scripts/server.js"]];
+      ? ["npx", ["nodemon", "JS/gestionale/server.js"]]
+      : ["node", ["JS/gestionale/server.js"]];
 
   const dataServer = spawn(serverCmd[0], serverCmd[1], {
     cwd: rootDir,

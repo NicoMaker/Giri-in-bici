@@ -7,13 +7,13 @@ const {
   RADICE,
   argomenti,
   opzione,
-} = require("../../../../JS/gestionale/logica/base/impostazioni");
+} = require("../../logica/base/impostazioni");
 const api = require("../api");
 const gestione = require("../gestione");
 const statistiche = require("../statistiche");
 const risorse = require("../risorse");
 const monitor = require("../monitor");
-const WEB = path.join(__dirname, "..", "..", "www");
+const WEB = path.join(__dirname, "..", "..", "..", "..", "scripts", "nuovo", "www");
 const FILE_STATICI = {
   "/": ["index.html", "text/html; charset=utf-8"],
   "/index.html": ["index.html", "text/html; charset=utf-8"],

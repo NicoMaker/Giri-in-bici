@@ -8,7 +8,7 @@ const IMM_ESCLUSE = new Set([
   ".git",
   "node_modules",
   "scripts",
-  "logica",
+  "logica", "server",
   "comandi",
   "Img",
   "Img",
