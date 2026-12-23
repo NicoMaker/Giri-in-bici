@@ -1,0 +1,148 @@
+/* ---------- rifinitura moderna: intestazioni, schede immagine, barre di azioni ---------- */
+
+/* intestazioni di sezione più leggere (senza banda laterale) */
+.msg-box.sezione-pagina,
+.sezione-pagina > :first-child {
+  border-left-width: 1px;
+}
+
+/* file input nativo */
+input[type="file"]::file-selector-button {
+  margin-right: 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+/* filtri in riga */
+.filtri-fissi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+/* tutte le barre di azioni sulle immagini: griglia compatta, uguale ovunque */
+.ba-miniatura-azioni.ba-miniatura-modifica,
+.azioni.azioni-immagine,
+.carta-bandiera__azioni,
+.im-carta-azioni,
+.ia-scheda .azioni {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 6px;
+  width: 100%;
+}
+.ba-miniatura-azioni.ba-miniatura-modifica {
+  grid-template-columns: 1fr;
+}
+:is(
+    .ba-miniatura-modifica,
+    .azioni-immagine,
+    .carta-bandiera__azioni,
+    .im-carta-azioni,
+    .ia-scheda .azioni,
+    .utente-scheda .azioni,
+    .tutte-griglia
+  )
+  .btn {
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 6px 10px;
+  border-radius: var(--r-s);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+:is(.carta-bandiera__azioni, .im-carta-azioni) .im-file,
+:is(.carta-bandiera__azioni, .im-carta-azioni) .im-file .btn {
+  width: 100%;
+}
+
+/* griglie di schede */
+.im-griglia {
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+}
+#b-lista {
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+}
+.utente-scheda .azioni {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: 420px;
+}
+
+/* "Tutte le immagini" come schede vere */
+.tutte-griglia {
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+  gap: 14px;
+  max-height: 70vh;
+  padding: 2px;
+}
+.tutte-griglia > div {
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--bordo);
+  border-radius: var(--r-l);
+  background: var(--carta);
+  box-shadow: var(--ombra-s);
+  transition:
+    box-shadow 0.2s,
+    border-color 0.2s;
+}
+.tutte-griglia > div:hover {
+  border-color: color-mix(in srgb, var(--accento-2) 40%, var(--bordo));
+  box-shadow: var(--ombra);
+}
+.tutte-griglia a {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 6px;
+  text-decoration: none;
+}
+.tutte-griglia img {
+  object-fit: cover;
+  border-radius: var(--r-m);
+}
+.tutte-griglia > div > .btn:last-of-type {
+  grid-column: 1 / -1;
+}
+
+/* finestra di scelta: miniature più grandi */
+.dlg-presenti {
+  width: min(880px, 94vw);
+  max-width: 94vw;
+}
+.dlg-presenti .galleria-img {
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+}
+
+@media (max-width: 640px) {
+  .utente-scheda .azioni {
+    max-width: none;
+    justify-content: stretch;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tutte-griglia > div {
+    transition: none;
+  }
+}
+/* testi lunghi: vanno a capo invece di uscire dalla scheda */
+:is(.tutte-griglia, .im-carta-azioni) .btn {
+  min-width: 0;
+  white-space: normal;
+  line-height: 1.2;
+}
+.tutte-griglia > div {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-width: 0;
+}
+.tutte-griglia a {
+  min-width: 0;
+}
+.ba-card .azioni:not(.azioni-immagine) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  width: 100%;
+}

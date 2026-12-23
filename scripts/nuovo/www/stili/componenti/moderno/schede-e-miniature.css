@@ -1,0 +1,49 @@
+.utente-scheda .azioni {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  min-width: min(320px, 100%);
+}
+.sezione-pagina .tutte-griglia > div .btn,
+.sezione-pagina .im-carta-azioni .btn {
+  white-space: normal;
+}
+/* schede bici e categorie: il contenuto non allarga la scheda */
+.ba-card,
+.ba-card-corpo,
+.ba-cat,
+.ba-miniature,
+.ba-miniatura {
+  min-width: 0;
+}
+.ba-card-corpo,
+.ba-cat {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ba-card .azioni.azioni-immagine,
+.ba-card .azioni:not(.azioni-immagine) {
+  grid-template-columns: repeat(auto-fit, minmax(min(110px, 100%), 1fr));
+}
+.ba-card .azioni .btn {
+  min-width: 0;
+  white-space: normal;
+}
+/* schede bici: un pulsante immagine per riga, leggibile */
+.ba-card .azioni.azioni-immagine {
+  grid-template-columns: 1fr;
+}
+/* foto dei periodi: pulsanti in colonna dentro la miniatura */
+.ba-miniatura {
+  grid-template-columns: minmax(0, 1fr);
+}
+#im-foto-lista .ba-miniatura-azioni {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+#im-foto-lista :is(.btn, .im-file) {
+  width: 100%;
+  min-width: 0;
+  font-size: 0.8rem;
+  white-space: normal;
+}

@@ -1,0 +1,92 @@
+.ms-lista label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.ms-lista label:hover,
+.rs-op:hover,
+.rs-op:focus-visible {
+  background: var(--carta-2);
+}
+.rs-op {
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.rs-op[aria-selected="true"] {
+  background: color-mix(in srgb, var(--accento) 16%, var(--carta));
+  font-weight: 700;
+}
+.rs-vuoto {
+  margin: 6px;
+  color: var(--testo-2);
+}
+.ordina {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ordina .btn {
+  flex: 1 1 auto;
+  justify-content: center;
+  border-radius: 999px;
+  min-height: 38px;
+  padding: 7px 14px;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+.ordina .btn[aria-pressed="true"],
+.sort-controls .btn[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--sfumatura);
+  color: var(--accento-testo);
+}
+.range {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: center;
+}
+.range label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 700;
+}
+.range input {
+  width: 100px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 999px;
+}
+.reset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+.reset .btn {
+  min-height: 38px;
+  border-radius: 999px;
+}
+.filtri {
+  display: grid;
+  grid-template-columns: minmax(200px, 2fr) repeat(2, minmax(130px, 1fr)) auto;
+  gap: 10px;
+  align-items: end;
+  margin: 16px 0;
+}
+.sort-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}

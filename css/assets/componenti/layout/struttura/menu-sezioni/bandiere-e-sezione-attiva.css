@@ -1,0 +1,22 @@
+.menu-flag {
+  flex: 0 0 auto;
+  width: 11px;
+  height: 13px;
+  background: currentColor;
+  opacity: 0.55;
+  clip-path: polygon(0 0, 100% 25%, 0 50%, 0 100%, 0 100%, 0 50%);
+}
+.menu li a.menu-sezione.sezione-attiva {
+  color: var(--a1);
+  font-weight: 700;
+  background: var(--a-soft);
+}
+.menu li a.menu-sezione.sezione-attiva .menu-flag {
+  opacity: 1;
+}
+
+/* L'etichetta "Sei qui" non va mai a capo */
+.menu li a[aria-current="page"]::after {
+  flex-shrink: 0;
+  white-space: nowrap;
+}

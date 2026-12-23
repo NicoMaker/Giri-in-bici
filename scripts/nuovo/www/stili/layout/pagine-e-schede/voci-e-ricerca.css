@@ -1,0 +1,83 @@
+.voce small {
+  display: block;
+  color: var(--testo-2);
+  font-size: 0.78rem;
+  line-height: 1.3;
+}
+.ricerca-menu {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  border: 1px solid var(--bordo);
+  border-radius: var(--r-m);
+  background: var(--carta);
+  box-shadow: var(--ombra-s);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.ricerca-menu:focus-within {
+  border-color: var(--accento-2);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accento-2) 16%, transparent);
+}
+.ricerca-menu svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--testo-2);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.ricerca-menu input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 0;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+}
+.ricerca-menu kbd {
+  padding: 2px 8px;
+  border: 1px solid var(--bordo);
+  border-radius: 8px;
+  background: var(--carta-2);
+  color: var(--testo-2);
+  font:
+    600 0.75rem ui-monospace,
+    monospace;
+}
+.ricerca-menu:focus-within kbd {
+  display: none;
+}
+.menu-vuoto {
+  padding: 14px;
+  border: 1px dashed var(--bordo);
+  border-radius: var(--r-m);
+  color: var(--testo-2);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* titoli delle schede: icona in tessera colorata, ben staccata dal testo */
+.scheda > h2[data-ico],
+.scheda > .scheda-testa h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+}
+.scheda > h2[data-ico] .ico {
+  width: 1.9em;
+  height: 1.9em;
+  padding: 0.42em;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--accento) 14%, var(--carta-2));
+  color: var(--accento);
+}
+.scheda > h2[data-ico] + .sotto {
+  margin-top: -2px;
+}

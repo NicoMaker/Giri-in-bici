@@ -1,0 +1,13 @@
+/* pulsanti "modifica" sotto le miniature d'intestazione */
+.ba-miniatura-modifica {
+  flex-wrap: wrap;
+}
+.ba-miniatura-modifica .btn {
+  flex: 1 1 100%;
+}
+.ba-miniatura-modifica .btn {
+  gap: 6px;
+  padding-inline: 8px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}

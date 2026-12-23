@@ -2,7 +2,6 @@
 
 const fs = require("fs");
 const path = require("path");
-
 const WEB = path.join(__dirname, "..", "..", "www");
 const PACCHETTI = {
   "app.js": {
@@ -14,12 +13,18 @@ const PACCHETTI = {
       "base/campo-colore.js",
       "base/supporto-dom.js",
       "base/icone-ui.js",
+      "base/avvisi-a-tempo.js",
       "campi/date-e-selezioni.js",
       "campi/select-ricercabili.js",
-      "campi/select-e-bandiere.js",
+      "campi/select-e-bandiere/select-e-luogo.js",
+      "campi/select-e-bandiere/bandiere-picker.js",
       "campi/editor-link-e-upload.js",
-      "campi/galleria-immagini.js",
-      "campi/scegli-presenti.js",
+      "campi/galleria-immagini/rinomina-file.js",
+      "campi/galleria-immagini/voce.js",
+      "campi/galleria-immagini/galleria.js",
+      "campi/scegli-presenti/finestra-scelta.js",
+      "campi/scegli-presenti/usa-e-carica-file.js",
+      "campi/visore-immagini.js",
       "moduli/moduli-stagione-e-mese.js",
       "moduli/modulo-mese.js",
       "moduli/moduli-giro-e-foto.js",
@@ -32,7 +37,7 @@ const PACCHETTI = {
   },
   "gestione.js": {
     cartella: "gestione",
-    // I file contengono solo istruzioni: l'involucro che le isola (stato condiviso) lo aggiunge il server.
+    // Il server isola questi file (stato condiviso) con un involucro.
     involucro: [
       '"use strict";\n// Sezioni Archivio giri, Utenti, Bandiere, Colori e periodi. Usa $, el, api, paesi e i componenti di app.js.\n(() => {\n',
       "\n})();\n",
@@ -44,17 +49,21 @@ const PACCHETTI = {
       "archivio/ordinamento-archivio.js",
       "archivio/disegno-giri.js",
       "utenti/utenti.js",
-      "utenti/utenti-elenco.js",
+      "utenti/utenti-elenco/elenco.js",
+      "utenti/utenti-elenco/avatar-presente-e-nuovo.js",
       "utenti/utenti-avatar.js",
       "utenti/utenti-eventi.js",
       "bandiere/bandiere.js",
       "bandiere/bandiere-elenco.js",
       "bandiere/bandiere-salvataggio.js",
-      "bandiere/bandiere-nazioni.js",
+      "bandiere/bandiere-nazioni/tastiera.js",
+      "bandiere/bandiere-nazioni/ricerca-nazione.js",
+      "bandiere/bandiere-nazioni/codice-e-immagini.js",
       "bici/bici.js",
       "bici/bici-schermata-iniziale.js",
       "bici/bici-categorie.js",
-      "bici/bici-intestazioni.js",
+      "bici/bici-intestazioni/elenco.js",
+      "bici/bici-intestazioni/azioni-immagini.js",
       "bici/bici-caricamento.js",
       "bici/bici-anteprima.js",
       "bici/bici-finestra.js",
@@ -64,8 +73,10 @@ const PACCHETTI = {
       "immagini/immagini-categorie.js",
       "immagini/immagini-carte.js",
       "immagini/immagini-bandiere.js",
-      "immagini/immagini-foto.js",
-      "immagini/icone-anni.js",
+      "immagini/immagini-foto/elenco-periodo.js",
+      "immagini/immagini-foto/azioni-foto.js",
+      "immagini/icone-anni/azioni.js",
+      "immagini/icone-anni/disegno.js",
       "immagini/immagini-aggiornamento.js",
       "immagini/immagini-tutte.js",
       "interfaccia/riepilogo.js",
@@ -83,25 +94,46 @@ const PACCHETTI = {
     file: [
       "base/token.css",
       "base/base.css",
-      "layout/testata-e-navigazione.css",
-      "layout/pagine-e-schede.css",
+      "layout/testata-e-navigazione/testata.css",
+      "layout/testata-e-navigazione/schede-e-strumenti.css",
+      "layout/pagine-e-schede/schede.css",
+      "layout/pagine-e-schede/azioni-e-riepilogo.css",
+      "layout/pagine-e-schede/voci-e-ricerca.css",
       "componenti/pulsanti.css",
-      "componenti/campi.css",
-      "componenti/liste.css",
-      "componenti/filtri-e-ricerca.css",
+      "componenti/campi/moduli-base.css",
+      "componenti/campi/colori-e-avatar.css",
+      "componenti/campi/etichette-e-link.css",
+      "componenti/campi/zone-caricamento.css",
+      "componenti/campi/galleria-e-file.css",
+      "componenti/campi/nazioni.css",
+      "componenti/liste/elenchi.css",
+      "componenti/liste/utenti-e-bandiere.css",
+      "componenti/liste/periodi-e-stagioni.css",
+      "componenti/liste/stati-vuoti.css",
+      "componenti/filtri-e-ricerca/ricerca-e-filtri.css",
+      "componenti/filtri-e-ricerca/scelta-e-ordinamento.css",
       "componenti/finestre.css",
       "componenti/palette-comandi.css",
       "componenti/avvisi.css",
+      "componenti/visore.css",
       "pagine/inserimento-guidato.css",
-      "pagine/bici.css",
-      "pagine/immagini.css",
-      "componenti/moderno.css",
-      "responsive/responsive.css",
-      "componenti/tema-strada.css",
+      "pagine/bici/griglia.css",
+      "pagine/bici/pulsanti-miniature.css",
+      "pagine/immagini/zone.css",
+      "pagine/immagini/carte-e-miniature.css",
+      "pagine/immagini/azioni-e-griglia.css",
+      "componenti/moderno/aspetto-generale.css",
+      "componenti/moderno/schede-e-miniature.css",
+      "responsive/responsive/schermi-medi.css",
+      "responsive/responsive/telefono-e-tocco.css",
+      "responsive/responsive/tocco-e-animazioni.css",
+      "responsive/responsive/barre-fisse.css",
+      "componenti/tema-strada/base.css",
+      "componenti/tema-strada/sezioni-e-immagini.css",
+      "componenti/tema-strada/telefono.css",
     ],
   },
 };
-
 const leggiBundle = (nome) => {
   const pacchetto = PACCHETTI[nome];
   if (!pacchetto) throw new Error("Risorsa modulare non riconosciuta.");
@@ -115,5 +147,4 @@ const leggiBundle = (nome) => {
   const [testa, piede] = pacchetto.involucro || ["", ""];
   return `${testa}${corpo}${piede}`;
 };
-
 module.exports = { leggiBundle };

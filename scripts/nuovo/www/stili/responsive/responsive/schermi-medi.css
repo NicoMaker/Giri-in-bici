@@ -1,0 +1,59 @@
+/* ---------- 13 · responsive ---------- */
+@media (max-width: 1320px) {
+  .solo-desktop,
+  .palette-bottone kbd {
+    display: none;
+  }
+}
+@media (max-width: 1100px) {
+  .tabs .btn {
+    padding-inline: 12px;
+  }
+  .palette-bottone kbd {
+    display: none;
+  }
+}
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding-top: 16px;
+  }
+  .menu-box {
+    position: static;
+    max-height: none;
+  }
+  .menu {
+    flex-direction: row;
+    gap: 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0 1px 8px;
+    scroll-snap-type: x proximity;
+  }
+  .menu .gruppo-menu {
+    display: none;
+  }
+  .voce {
+    flex: 0 0 auto;
+    width: auto;
+    grid-template-columns: 38px auto;
+    padding: 8px 14px 8px 8px;
+    border-color: var(--bordo);
+    background: var(--carta);
+    scroll-snap-align: start;
+  }
+  .voce:hover {
+    transform: none;
+  }
+  .voce small {
+    display: none;
+  }
+  .voce-ico {
+    width: 38px;
+    height: 38px;
+  }
+  .ricerca-menu kbd {
+    display: none;
+  }
+}

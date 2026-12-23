@@ -1,0 +1,141 @@
+.utente-avatar--icona .ico {
+  width: 50%;
+  height: 50%;
+}
+.utente-avatar--grande {
+  width: 88px;
+  height: 88px;
+}
+.utente-scheda {
+  transition:
+    transform 0.25s var(--molla),
+    box-shadow 0.25s var(--molla),
+    border-color 0.25s;
+}
+.utente-scheda:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ombra);
+  border-color: color-mix(in srgb, var(--accento) 35%, var(--bordo));
+}
+@media (prefers-reduced-motion: reduce) {
+  .utente-scheda,
+  .utente-avatar--img {
+    transition: none;
+  }
+  .utente-scheda:hover,
+  .utente-scheda:hover .utente-avatar--img {
+    transform: none;
+  }
+}
+
+.griglia-bandiere {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+.carta-bandiera {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid var(--bordo);
+  border-radius: var(--r-l);
+  background: var(--carta);
+  box-shadow: var(--ombra);
+  transition:
+    transform 0.18s var(--molla),
+    border-color 0.18s,
+    box-shadow 0.18s;
+}
+.carta-bandiera:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--accento) 55%, var(--bordo));
+}
+.carta-bandiera.selezionata {
+  border-color: var(--accento);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--accento) 22%, transparent),
+    var(--ombra);
+}
+.carta-bandiera--rotta {
+  border-style: dashed;
+  border-color: var(--avviso);
+}
+.carta-bandiera__immagine {
+  display: grid;
+  place-items: center;
+  height: 120px;
+  border-radius: var(--r-s);
+  background: repeating-conic-gradient(
+      var(--carta-2) 0% 25%,
+      transparent 0% 50%
+    )
+    50% / 16px 16px;
+}
+.carta-bandiera__immagine img {
+  max-width: 100%;
+  max-height: 104px;
+  border-radius: 6px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25));
+}
+.carta-bandiera__vuota {
+  display: grid;
+  place-items: center;
+  color: var(--avviso);
+}
+.carta-bandiera__vuota .ico {
+  width: 2.2rem;
+  height: 2.2rem;
+}
+.carta-bandiera__info {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+.carta-bandiera__titolo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.carta-bandiera__iso {
+  padding: 2px 8px;
+  border: 1px solid color-mix(in srgb, var(--accento) 45%, var(--bordo));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accento) 12%, transparent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.carta-bandiera__info strong {
+  font-size: 1.05rem;
+}
+.carta-bandiera__azioni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.carta-bandiera__azioni .btn {
+  flex: 1 1 110px;
+}
+.carta-bandiera__spunta {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  border: 1px solid var(--bordo);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--carta) 88%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+.periodo-gruppo {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--bordo);
+}
+.periodo-gruppo h3 {
+  margin-bottom: 10px;
+}

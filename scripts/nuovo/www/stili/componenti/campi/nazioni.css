@@ -1,0 +1,97 @@
+.nazioni[hidden] {
+  display: none;
+}
+.nazioni > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  cursor: pointer;
+}
+.nazioni > span:hover,
+.nazioni > span[aria-selected="true"] {
+  background: var(--carta-2);
+}
+.nazioni > span[aria-disabled="true"] {
+  color: var(--testo-2);
+  cursor: default;
+}
+#b-iso {
+  text-transform: uppercase;
+}
+.galleria-bandiere {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+.galleria-bandiere img {
+  width: 40px;
+  height: 28px;
+  object-fit: contain;
+}
+.galleria-bandiere [aria-pressed="true"] {
+  outline: 3px solid var(--accento);
+}
+.avviso-nazione {
+  padding: 8px 12px;
+  border-radius: var(--r-s);
+  background: var(--avviso-sfondo);
+  color: var(--avviso);
+}
+.avviso-nazione[hidden] {
+  display: none;
+}
+.gi-rinomina {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  cursor: pointer;
+}
+.gi-rinomina:focus-visible {
+  outline: 3px solid var(--anello);
+}
+.tutte-griglia > div {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+}
+
+.gi-carica {
+  position: absolute;
+  left: 36px;
+  top: 4px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  cursor: pointer;
+}
+.gi-carica .ico {
+  width: 15px;
+  height: 15px;
+}
+.gi-voce {
+  min-width: 100px;
+}
+.gi-carica:focus-visible {
+  outline: 3px solid var(--anello);
+}
+.azioni-immagine,
+.utente-scheda .azioni,
+.carta-bandiera__azioni,
+.im-carta-azioni {
+  flex-wrap: wrap;
+}

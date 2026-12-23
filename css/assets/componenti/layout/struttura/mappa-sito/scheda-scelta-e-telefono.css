@@ -1,0 +1,145 @@
+.mappa-conta,
+.mappa-qui {
+  display: inline-block;
+  margin: 0.35rem 0.3rem 0 0;
+  padding: 0.1rem 0.55rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: var(--r-full);
+}
+.mappa-conta {
+  color: var(--ink-2);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+.mappa-qui {
+  color: #fff;
+  background: var(--a1);
+}
+.mappa-qui--es {
+  margin: 0;
+}
+.mappa-sezioni {
+  margin: 0.45rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.mappa-sezioni a {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.18rem 0.35rem;
+  font-size: 0.8rem;
+  line-height: 1.25;
+  color: var(--ink-2);
+  border-radius: 8px;
+}
+.mappa-sezioni a:hover,
+.mappa-sezioni a:focus-visible {
+  color: var(--a1);
+  background: var(--a-soft);
+}
+.mappa-scheda.is-qui {
+  outline: 2px solid var(--a1);
+  box-shadow:
+    0 0 0 6px var(--a-soft),
+    var(--sh-2);
+}
+.mappa-scheda.is-scelta {
+  box-shadow: var(--sh-3);
+  transform: translateY(-2px);
+}
+.mappa-scheda.is-collegata {
+  outline: 2px dashed var(--a1);
+  outline-offset: 2px;
+}
+
+/* Scheda di un link esterno nella mappa (es. "Scopri la nostra regione") */
+.mappa-riga--esterni {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.mappa-scheda--esterna header {
+  align-items: center;
+}
+.mappa-esterna-img {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 30px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.mappa-esterna-freccia {
+  color: var(--c);
+}
+
+/* Telefono: il modale occupa tutto lo schermo */
+@media (max-width: 700px) {
+  .mappa-modale {
+    width: 100vw;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+  .mappa-legenda {
+    max-height: 30%;
+  }
+}
+
+/* Pagine figlie divise per categoria (History, Anni, Stagioni, ...) */
+.mappa-figli {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 14px;
+}
+.mappa-categoria h4 {
+  margin: 0 0 0.45rem;
+  padding-left: 0.5rem;
+  font-family: var(--font-head);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  border-left: 3px solid var(--c, var(--line-strong));
+}
+.mappa-categoria-schede {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.mappa-sezioni-titolo {
+  margin: 0.45rem 0 0.1rem;
+  padding-left: 0.35rem;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* Bottone ⇄ accanto a ogni sezione di una scheda */
+.mappa-sez {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+.mappa-sez > a {
+  flex: 1;
+  min-width: 0;
+}
+.mappa-sez-coll {
+  flex: 0 0 24px;
+  height: 24px;
+  padding: 0;
+  font-size: 0.8rem;
+  line-height: 1;
+  color: var(--ink-3);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  cursor: pointer;
+}

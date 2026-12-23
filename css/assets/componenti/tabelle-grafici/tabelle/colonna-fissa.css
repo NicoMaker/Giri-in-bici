@@ -1,0 +1,23 @@
+/* La prima colonna (mese o data) resta ferma quando si scorre di lato.
+   Lo storico mensile la gestisce già nel suo file. */
+.table-wrap thead th:first-child,
+.table-wrap table:not(:has(thead)) tr:first-child > th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+}
+
+.table-wrap tbody tr > td:first-child:not([colspan]),
+.table-wrap tbody tr > th[scope="row"]:first-child,
+.table-wrap tfoot tr > :first-child:not([colspan]) {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background-color: var(--surface);
+  box-shadow: 2px 0 0 var(--line);
+}
+
+.table-wrap tbody tr:nth-child(even) > td:first-child:not([colspan]),
+.table-wrap tbody tr:nth-child(even) > th[scope="row"]:first-child {
+  background-color: var(--surface-2);
+}

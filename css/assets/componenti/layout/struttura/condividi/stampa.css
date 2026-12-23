@@ -1,0 +1,6 @@
+/* Stampa: né menu né avvisi */
+@media print {
+  .condividi-avviso {
+    display: none;
+  }
+}

@@ -1,0 +1,21 @@
+@media (max-width: 820px) {
+  /* la ricerca va a destra: al centro copriva il nome */
+  .testata .palette-bottone,
+  .testata .badge-prova {
+    left: auto;
+    right: 12px;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(
+    .ba-card,
+    .im-carta,
+    .carta-bandiera,
+    .ba-miniatura,
+    .tutte-griglia > div
+  ) {
+    transition: none;
+    transform: none;
+  }
+}

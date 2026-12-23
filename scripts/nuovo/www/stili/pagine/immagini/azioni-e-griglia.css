@@ -1,0 +1,51 @@
+.ba-miniatura-azioni .btn .ico {
+  width: 18px;
+  height: 18px;
+}
+.im-carta-azioni .btn,
+.ia-scheda .btn {
+  min-height: 38px;
+  border-radius: 999px;
+}
+.ia-scheda {
+  border-radius: var(--r-l);
+  background: var(--carta-2);
+}
+.ba-miniatura-foto .ba-img-mancante {
+  display: grid;
+  place-items: center;
+}
+.ba-miniatura-foto .ba-img-mancante .ico {
+  width: 30px;
+  height: 30px;
+  opacity: 0.5;
+}
+.ba-home-campi .azioni {
+  align-items: stretch;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.ba-home-campi .azioni .btn {
+  border-radius: var(--r-l);
+}
+
+.tutte-griglia {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+  max-height: 520px;
+  overflow-y: auto;
+}
+.tutte-griglia a {
+  color: inherit;
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+.tutte-griglia img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: var(--carta-2);
+  border-radius: var(--r-s);
+}

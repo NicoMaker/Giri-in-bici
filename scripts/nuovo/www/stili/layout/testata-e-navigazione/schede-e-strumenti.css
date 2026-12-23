@@ -1,0 +1,44 @@
+.tabs .ico-tab {
+  width: 19px;
+  height: 19px;
+  flex: none;
+}
+.strumenti {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+}
+.strumenti .btn {
+  min-height: 42px;
+  border-radius: 999px;
+}
+.palette-bottone {
+  color: var(--testo-2);
+}
+.palette-bottone kbd {
+  padding: 1px 7px;
+  border: 1px solid var(--bordo);
+  border-bottom-width: 2px;
+  border-radius: 7px;
+  background: var(--carta-2);
+  font:
+    700 0.68rem ui-monospace,
+    Menlo,
+    monospace;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.badge-prova {
+  background: var(--avviso-sfondo);
+  color: var(--avviso);
+  border: 1px solid color-mix(in srgb, var(--avviso) 35%, transparent);
+}

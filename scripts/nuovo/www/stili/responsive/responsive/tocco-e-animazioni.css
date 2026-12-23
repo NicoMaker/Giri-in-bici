@@ -1,0 +1,51 @@
+@keyframes foglio {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+@media (max-width: 480px) {
+  .riepilogo {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .riep-carta {
+    padding: 14px;
+  }
+  .scheda {
+    padding: 16px;
+    border-radius: 18px;
+  }
+  .azioni .btn,
+  .dlg-testa + form .azioni .btn {
+    flex: 1 1 100%;
+  }
+  .ordina {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (pointer: coarse) {
+  .btn,
+  input,
+  select {
+    min-height: 48px;
+  }
+  .spunta {
+    min-width: 36px;
+    min-height: 36px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

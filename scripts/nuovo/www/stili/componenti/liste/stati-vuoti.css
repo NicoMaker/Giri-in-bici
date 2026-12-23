@@ -1,0 +1,35 @@
+.empty-state {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 36px 16px;
+  border: 2px dashed var(--bordo);
+  border-radius: var(--r-m);
+  color: var(--testo-2);
+  text-align: center;
+}
+.empty-state:not(:has(> .ico-grande))::before {
+  content: "";
+  width: 64px;
+  height: 64px;
+  opacity: 0.55;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%239aa5bf' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='16' cy='42' r='11'/%3E%3Ccircle cx='48' cy='42' r='11'/%3E%3Cpath d='M16 42l11-18h14l7 18M27 24l6 18H16M41 24l-3-6h7'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+.scheletro {
+  height: 84px;
+  border-radius: var(--r-m);
+  background: linear-gradient(
+      100deg,
+      var(--carta-2) 30%,
+      color-mix(in srgb, var(--carta) 70%, var(--carta-2)) 50%,
+      var(--carta-2) 70%
+    )
+    0 0 / 220% 100%;
+  animation: luccica 1.3s linear infinite;
+}
+@keyframes luccica {
+  to {
+    background-position: -220% 0;
+  }
+}

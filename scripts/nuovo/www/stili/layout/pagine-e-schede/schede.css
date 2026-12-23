@@ -1,0 +1,146 @@
+/* ---------- 4 · pagine e schede ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 28px;
+  max-width: var(--larghezza);
+  margin: 0 auto;
+  padding: 24px var(--margine) 64px;
+  align-items: start;
+}
+.sezione-pagina,
+.gestione-inline {
+  display: grid;
+  gap: 20px;
+  max-width: var(--larghezza);
+  margin: 24px auto 0;
+  padding: 0 var(--margine) 64px;
+}
+[data-sezione]:not([hidden]) {
+  animation: entra 0.35s var(--molla) both;
+}
+@keyframes entra {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.contenuto {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+.scheda {
+  min-width: 0;
+  padding: clamp(18px, 2.4vw, 30px);
+  border: 1px solid color-mix(in srgb, var(--bordo) 80%, transparent);
+  border-radius: var(--r-l);
+  background: var(--carta);
+  box-shadow: var(--ombra);
+}
+.scheda h2 {
+  margin-bottom: 4px;
+}
+.scheda .sotto {
+  margin-bottom: 20px;
+}
+.barra-sezione {
+  /* resta sempre visibile sotto la testata: dice in che sezione sei e tiene a portata i pulsanti principali */
+  position: sticky;
+  top: calc(var(--altezza-testata) - 1px);
+  z-index: 20;
+  padding-block: 14px;
+  box-shadow: var(--ombra);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  overflow: hidden;
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--accento) 10%, var(--carta)),
+    color-mix(in srgb, var(--accento-2) 10%, var(--carta))
+  );
+}
+.barra-sezione::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--sfumatura);
+}
+.barra-sezione h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 1.4rem;
+}
+.barra-sezione h2 .ico {
+  width: 1.5em;
+  height: 1.5em;
+  padding: 0.3em;
+  border-radius: 12px;
+  background: var(--sfumatura);
+  color: var(--accento-testo);
+  vertical-align: middle;
+}
+.barra-sezione .sotto {
+  margin: 2px 0 0;
+  max-width: 62ch;
+}
+.barra-sezione > div:first-child {
+  min-width: 0;
+}
+/* Filtri fissi: ricerca, conteggio e barra di selezione restano sotto la barra del titolo mentre scorri la lista. */
+.filtri-fissi {
+  position: sticky;
+  top: calc(var(--altezza-testata) + var(--altezza-barra, 0px) - 1px);
+  z-index: 15;
+  margin: 0 0 14px;
+  padding: 10px 0 2px;
+  background: var(--carta);
+  /* l'ombra piena chiude lo spazio sopra, così la lista non si vede passare nella fessura */
+  box-shadow: 0 -10px 0 0 var(--carta);
+}
+.filtri-fissi::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -10px;
+  height: 10px;
+  background: linear-gradient(var(--carta), transparent);
+  pointer-events: none;
+}
+.filtri-fissi-riga {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.filtri-fissi-riga .ricerca {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+.conteggio-fisso {
+  flex: 0 1 auto;
+  margin: 0 !important;
+  white-space: nowrap;
+}
+.filtri-fissi .barra-selezione {
+  position: static;
+  margin: 10px 0 0;
+  box-shadow: none;
+}
+.filtri-fissi:has(
+  #g-barra-box:empty,
+  #u-barra-box:empty,
+  #b-barra-box:empty,
+  #p-barra-box:empty
+) {
+  padding-bottom: 0;
+}
