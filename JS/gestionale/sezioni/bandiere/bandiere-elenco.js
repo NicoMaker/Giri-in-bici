@@ -71,7 +71,7 @@ const disegnaBandiere = () => {
                 },
                 ...conIcona("edit", "Modifica"),
               ),
-              baBottone("image", "Scegli presente", () => imScambiaBandiera(p)),
+              baBottone("image", "Scegli presente", () => modificaBandiera(p)),
               baBottone("upload", "Carica nuova", async () => {
                 const scelto = await chiediFile(
                   "image/png,image/jpeg,image/webp",

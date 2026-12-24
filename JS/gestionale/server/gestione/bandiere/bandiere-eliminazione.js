@@ -12,22 +12,17 @@ const eliminaBandieraPersonalizzata = (codice) => {
     throw new Error(
       `La bandiera ${bandiera.nome} è usata in ${usi} ${usi === 1 ? "giro" : "giri"}: toglila prima dai giri (bandiera nel luogo), poi eliminala.`,
     );
-  const file = percorsoBandiera(bandiera.file);
-  const byte = fs.existsSync(file) ? fs.readFileSync(file) : null;
+  const restanti = archivio.filter((b) => b.codice !== codice);
+  const copie = copieDaCancellare([bandiera], restanti);
   scriviTransazione(
     new Map([
       [
         FILE_BANDIERE_PERSONALIZZATE,
-        formattaJson(senzaCodice(archivio.filter((b) => b.codice !== codice))),
+        formattaJson(senzaCodice(restanti)),
       ],
     ]),
   );
-  try {
-    fs.rmSync(file, { force: true });
-  } catch (errore) {
-    if (byte) fs.writeFileSync(file, byte);
-    throw errore;
-  }
+  cancellaCopie(copie);
   return { ok: true, messaggio: `Bandiera "${bandiera.nome}" eliminata.` };
 };
 // Elimina più bandiere insieme. Quelle ancora usate nei giri restano al loro posto e vengono elencate.
@@ -52,12 +47,10 @@ const eliminaBandiere = ({ codici }) => {
       `Non elimino nulla: ${bloccate.map((b) => b.nome).join(", ")} ${bloccate.length === 1 ? "è usata" : "sono usate"} nei giri. ${bloccate.length === 1 ? "Toglila" : "Toglile"} prima dai giri.`,
     );
   const codiciVia = new Set(daEliminare.map((b) => b.codice));
-  const copie = daEliminare.map((b) => ({
-    file: percorsoBandiera(b.file),
-    byte: fs.existsSync(percorsoBandiera(b.file))
-      ? fs.readFileSync(percorsoBandiera(b.file))
-      : null,
-  }));
+  const copie = copieDaCancellare(
+    daEliminare,
+    archivio.filter((b) => !codiciVia.has(b.codice)),
+  );
   scriviTransazione(
     new Map([
       [
@@ -68,12 +61,7 @@ const eliminaBandiere = ({ codici }) => {
       ],
     ]),
   );
-  try {
-    copie.forEach((c) => fs.rmSync(c.file, { force: true }));
-  } catch (errore) {
-    copie.forEach((c) => c.byte && fs.writeFileSync(c.file, c.byte));
-    throw errore;
-  }
+  cancellaCopie(copie);
   const base =
     daEliminare.length === 1
       ? "Bandiera eliminata"
@@ -86,6 +74,28 @@ const eliminaBandiere = ({ codici }) => {
       ? `${base}. Non eliminate perché usate nei giri: ${bloccate.map((b) => b.nome).join(", ")}.`
       : `${base}.`,
   };
+};
+// Si cancellano solo i file che nessuna nazione rimasta usa (compresa l'eventuale immagine propria scartata).
+const copieDaCancellare = (via, restanti) => {
+  const usati = new Set(restanti.map((b) => b.file.toLowerCase()));
+  return elencaImmaginiCartella(CARTELLA_BANDIERE)
+    .filter(
+      (f) =>
+        !usati.has(f.toLowerCase()) &&
+        via.some((b) => b.file === f || fileProprio(f, b.nome)),
+    )
+    .map((f) => ({
+      file: percorsoBandiera(f),
+      byte: fs.readFileSync(percorsoBandiera(f)),
+    }));
+};
+const cancellaCopie = (copie) => {
+  try {
+    copie.forEach((c) => fs.rmSync(c.file, { force: true }));
+  } catch (errore) {
+    copie.forEach((c) => fs.writeFileSync(c.file, c.byte));
+    throw errore;
+  }
 };
 const elencoPaesi = () => {
   sincronizzaBandiere();
@@ -101,7 +111,7 @@ module.exports = {
   sincronizzaBandiere,
   salvaBandieraPersonalizzata,
   modificaBandieraPersonalizzata,
-  scambiaImmaginiBandiere,
+  fileBandiere,
   eliminaBandieraPersonalizzata,
   eliminaBandiere,
   codiceBandiera,

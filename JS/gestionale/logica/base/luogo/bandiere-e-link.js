@@ -45,6 +45,10 @@ const sincronizzaBandiere = () => {
   for (const file of files) {
     if (usati.has(file.toLowerCase())) continue;
     const base = path.parse(file).name;
+    // Immagine messa da parte da una nazione che ora ne usa un'altra: non diventa una nuova bandiera.
+    const proprio = base.replace(/_\d+$/, "").toLowerCase();
+    if (catalogo.some((b) => nomeCartella(b.nome).toLowerCase() === proprio))
+      continue;
     let codice = codiceDaNome(base);
     for (let n = 2; codici.has(codice); n++) codice = `${codice}_${n}`;
     codici.add(codice);

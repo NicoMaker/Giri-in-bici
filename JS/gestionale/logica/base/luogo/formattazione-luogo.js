@@ -115,7 +115,11 @@ const leggiPlace = (place) => {
   const testo = String(place || "").replace(
     /<img\b[^>]*src=["']\/?Img\/Icons\/([^"']+?)\.(?:png|jpe?g|webp|svg)["'][^>]*>/gi,
     (m, nome) => {
-      const c = codiceDaFile(decodeURIComponent(nome));
+      // Prima l'alt (il nome della nazione): due nazioni possono avere la stessa immagine.
+      const alt = unesc((m.match(/\balt="([^"]*)"/i) || [])[1] || "");
+      const c =
+        leggiBandierePersonalizzate().find((b) => b.nome === alt)?.codice ||
+        codiceDaFile(decodeURIComponent(nome));
       return c ? `{${c}}` : "";
     },
   );

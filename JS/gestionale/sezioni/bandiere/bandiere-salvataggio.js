@@ -7,7 +7,7 @@ const eliminaBandiera = async (p) => {
     );
   const ok = await conferma(
     "Eliminare la bandiera?",
-    `${p.nome} verrà rimossa dal catalogo e il file Img/Icons/Bandiere/${p.file} cancellato.`,
+    `${p.nome} verrà rimossa dal catalogo e il file Img/Icons/Bandiere/${p.file} cancellato (solo se nessun’altra nazione lo usa).`,
     "Elimina bandiera",
   );
   if (ok)
@@ -22,8 +22,8 @@ const salvaBandiera = async (e) => {
   const codice = $("#b-codice").value;
   const nome = $("#b-nome").value.trim();
   if (!nome) return avvisa("Scrivi il nome della bandiera.", true);
-  if (!codice && !bandieraFile)
-    return avvisa("Scegli o trascina prima un'immagine.", true);
+  if (!codice && !bandieraFile && !bandieraScelta)
+    return avvisa("Scegli un'immagine dalla cartella o caricane una.", true);
   const bottone = $("#b-salva");
   bottone.disabled = true;
   try {
@@ -33,6 +33,7 @@ const salvaBandiera = async (e) => {
     );
     url.searchParams.set("nome", nome);
     if (codice) url.searchParams.set("codice", codice);
+    if (bandieraScelta) url.searchParams.set("immagine", bandieraScelta);
     const risposta = await fetch(url, {
       method: "POST",
       headers: {

@@ -61,36 +61,42 @@ const fileConStessoNome = (base, tranne) => {
 const bandieraDaCodice = (codice) =>
   leggiElencoPaesi().find((p) => p.codice === codice);
 
-// Crea la bandiera: Img/Icons/Bandiere/<Nome>.<ext> + voce nel catalogo.
-const salvaBandieraPersonalizzata = (nome, buffer) => {
+// Crea la bandiera: nuova immagine caricata, oppure una già presente (anche di un'altra nazione).
+const salvaBandieraPersonalizzata = (nome, buffer, scelto) => {
   const { etichetta, base } = validaNomeBandiera(nome);
-  const estensione = estensioneImmagineBandiera(buffer);
   // Codice usato nei giri: ricavato dal nome con json/Bandiere/Codici-ISO.json.
   const codice = codiceBandiera(etichetta);
-  const file = `${base}.${estensione}`;
   sincronizzaBandiere(); // così vedo anche le immagini messe a mano
-  const archivio = leggiBandierePersonalizzate();
-  // Immagine già presente nella cartella (stessi byte): non creo un doppione, indico quella che c'è.
-  const identica = trovaImmagineIdentica(CARTELLA_BANDIERE, buffer);
-  const esistente = identica && archivio.find((b) => b.file === identica);
-  if (esistente)
-    return {
-      ok: true,
-      riusata: true,
-      bandiera: bandieraDaCodice(esistente.codice),
-      messaggio: `Questa immagine è già presente come "${esistente.nome}" (${CARTELLA_BANDIERE}/${identica}): non ho creato nulla, la trovi già tra le bandiere.`,
-    };
-  if (
-    archivio.some((b) => b.codice === codice) ||
-    nomeGiaUsato(archivio, base) ||
-    fileConStessoNome(base)
-  )
+  let archivio = leggiBandierePersonalizzate();
+  if (archivio.some((b) => b.codice === codice))
     throw new Error(
       "Esiste già una bandiera con questo nome. Scegline un altro.",
     );
-  fs.mkdirSync(assoluto(CARTELLA_BANDIERE), { recursive: true });
+  let file;
+  let scritto = null;
+  if (scelto) file = fileInCartella(scelto);
+  else {
+    const estensione = estensioneImmagineBandiera(buffer);
+    // Stessi byte di un file presente: lo condivido invece di copiarlo.
+    file = trovaImmagineIdentica(CARTELLA_BANDIERE, buffer);
+    if (!file) {
+      file = fileLibero(base, estensione);
+      fs.mkdirSync(assoluto(CARTELLA_BANDIERE), { recursive: true });
+      scritto = percorsoBandiera(file);
+    }
+  }
+  // Una voce provvisoria (file messo a mano, non è una nazione, mai usata) lascia il posto alla nazione.
+  const nazioni = new Set(elencoNazioni().map((n) => n.codice));
+  const giri = elencoGiri();
+  archivio = archivio.filter(
+    (b) =>
+      b.file !== file ||
+      nazioni.has(b.codice) ||
+      !fileProprio(b.file, b.nome) ||
+      giri.some((g) => String(g.luogo || "").includes(`{${b.codice}}`)),
+  );
   try {
-    fs.writeFileSync(percorsoBandiera(file), buffer, { flag: "wx" });
+    if (scritto) fs.writeFileSync(scritto, buffer, { flag: "wx" });
     scriviTransazione(
       new Map([
         [
@@ -100,13 +106,13 @@ const salvaBandieraPersonalizzata = (nome, buffer) => {
       ]),
     );
   } catch (errore) {
-    fs.rmSync(percorsoBandiera(file), { force: true });
+    if (scritto) fs.rmSync(scritto, { force: true });
     throw errore;
   }
   return {
     ok: true,
     bandiera: bandieraDaCodice(codice),
-    messaggio: `Bandiera "${etichetta}" salvata in ${CARTELLA_BANDIERE}/${file}.`,
+    messaggio: `Bandiera "${etichetta}" salvata: usa ${CARTELLA_BANDIERE}/${file}.`,
   };
 };
 

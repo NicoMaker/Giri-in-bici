@@ -9,6 +9,7 @@ const rotteBandiereEEliminazioni = async (req, res, url) => {
       gestione.salvaBandieraPersonalizzata(
         url.searchParams.get("nome"),
         immagine,
+        url.searchParams.get("immagine"),
       ),
     );
   }
@@ -24,20 +25,10 @@ const rotteBandiereEEliminazioni = async (req, res, url) => {
         url.searchParams.get("codice"),
         url.searchParams.get("nome"),
         immagine,
+        url.searchParams.get("immagine"),
       ),
     );
   }
-  if (
-    req.method === "POST" &&
-    url.pathname === "/api/gestione/bandiere/scambia"
-  )
-    return risposto(
-      res,
-      200,
-      gestione.scambiaImmaginiBandiere(
-        await leggiJsonRichiesta(req, 64 * 1024),
-      ),
-    );
   if (
     req.method === "POST" &&
     url.pathname === "/api/gestione/bandiere/elimina"

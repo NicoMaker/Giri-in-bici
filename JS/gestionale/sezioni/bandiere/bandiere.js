@@ -1,6 +1,7 @@
 // ---------- bandiere: creare, sostituire ed eliminare le immagini (Img/Icons/Bandiere/<Nome>.<ext>) ----------
 const MAX_BANDIERA_MB = 50;
 let bandieraFile = null;
+let bandieraScelta = null; // immagine della cartella selezionata nella galleria
 let bandieraUrlLocale = null;
 const nomeCartellaBandiera = (nome) =>
   String(nome || "")
@@ -53,7 +54,9 @@ const percorsoBandiera = () => {
     estensione =
       tipo === "image/jpeg" ? "jpg" : tipo === "image/webp" ? "webp" : "png";
   }
-  $("#b-percorso").textContent = cartella
+  $("#b-percorso").textContent = bandieraScelta
+    ? `Userà l'immagine Img/Icons/Bandiere/${bandieraScelta}`
+    : cartella
     ? `Verrà salvata in Img/Icons/Bandiere/${cartella}.${estensione}`
     : "Il file prende il nome che scrivi qui.";
 };
@@ -67,6 +70,10 @@ const scegliFileBandiera = (file) => {
     return;
   }
   bandieraFile = file || null;
+  if (bandieraFile) {
+    bandieraScelta = null;
+    segnaBandieraScelta();
+  }
   if (bandieraUrlLocale) URL.revokeObjectURL(bandieraUrlLocale);
   bandieraUrlLocale = null;
   const anteprima = $("#b-anteprima");
@@ -81,7 +88,15 @@ const scegliFileBandiera = (file) => {
   }
   percorsoBandiera();
 };
+// Evidenzia nella galleria l'immagine selezionata.
+const segnaBandieraScelta = () =>
+  $("#b-galleria")
+    .querySelectorAll("button")
+    .forEach((v) =>
+      v.setAttribute("aria-pressed", String(v.dataset.file === bandieraScelta)),
+    );
 const azzeraBandiera = () => {
+  bandieraScelta = null;
   $("#b-codice").value = "";
   $("#b-nome").value = "";
   $("#b-file").value = "";
@@ -102,6 +117,7 @@ const modificaBandiera = (p) => {
   $("#b-drop-testo").textContent =
     "Trascina una nuova immagine per sostituirla (facoltativo)";
   $("#b-salva-testo").textContent = "Salva modifiche";
+  bandieraScelta = p.mancante ? null : p.file;
   percorsoBandiera();
   apriDlg("dlg-bandiera", `Modifica ${p.nome}`, "t-bandiera");
 };

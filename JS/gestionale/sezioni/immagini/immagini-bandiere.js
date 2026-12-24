@@ -54,7 +54,7 @@ const imCartaBandiera = (p) => {
     el(
       "div",
       { class: "im-carta-azioni" },
-      baBottone("image", "Scegli presente", () => imScambiaBandiera(p)),
+      baBottone("image", "Scegli presente", () => modificaBandiera(p)),
       imBottoneFile(
         "Carica nuova",
         "upload",
@@ -110,28 +110,4 @@ const imRinominaBandiera = async (p) => {
   if (catalogo.ok) paesi = catalogo.paesi;
   window.dispatchEvent(new Event("bandiere:aggiornate"));
   avvisa(esito.messaggio);
-};
-const imScambiaBandiera = async (p) => {
-  const [scelta] = await scegliImmaginiPresenti({
-    soloPercorsi: true,
-    soloQui: true,
-    cartella: "Icons/Bandiere/",
-    filtro: (f) => f !== `Icons/Bandiere/${p.file}`,
-  });
-  if (!scelta) return;
-  const si = await conferma(
-    "Scambiare le immagini?",
-    `${p.nome} prende ${scelta.split("/").pop()} e l'altra nazione prende l'immagine di ${p.nome}.`,
-    "Scambia",
-  );
-  if (!si) return;
-  const r = await api("/api/gestione/bandiere/scambia", {
-    codice: p.codice,
-    file: scelta.split("/").pop(),
-  });
-  if (!r.ok) return avvisa(r.errore, true);
-  const catalogo = await api("/api/gestione/paesi");
-  if (catalogo.ok) paesi = catalogo.paesi;
-  window.dispatchEvent(new Event("bandiere:aggiornate"));
-  avvisa(r.messaggio);
 };
