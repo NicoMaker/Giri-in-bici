@@ -4,7 +4,7 @@
 // ha una freccia che apre l'elenco; le sezioni portano alla pagina#ancora.
 
 import { escapeHtml as e } from "../comune/escape-html.js";
-import { GRUPPI } from "../sito/gruppi.js";
+import { GRUPPI, colorePagina } from "../sito/gruppi.js";
 import { chiave } from "../sito/percorsi.js";
 import { linkSezione } from "../sito/slug.js";
 import { VISTE_CLASSIFICA } from "../classifica/viste-classifica.js";
@@ -72,7 +72,7 @@ function htmlPagina(p, ctx) {
   const sotto = interno
     ? `<ul class="menu-sotto"${dentro ? "" : " hidden"}>${interno}</ul>`
     : "";
-  return `<li class="menu-pagina" data-nome="${e(p.titolo)}"><div class="menu-riga"><a href="${e(p.url)}"${classifica}${attr}>${icona(p)}<span>${e(p.titolo)}</span></a>${freccia}</div>${sotto}</li>`;
+  return `<li class="menu-pagina" style="--c:${colorePagina(p.url, p.gruppo)}" data-nome="${e(p.titolo)}"><div class="menu-riga"><a href="${e(p.url)}"${classifica}${attr}>${icona(p)}<span>${e(p.titolo)}</span></a>${freccia}</div>${sotto}</li>`;
 }
 
 const htmlEsterno = (x) =>
@@ -108,6 +108,6 @@ export const htmlMenu = (indice, ctx) => {
             (f) => chiave(f.url) === ctx.corrente,
           ),
       );
-    return `<details class="menu-gruppo" data-gruppo="${g.id}"${aperto ? " open" : ""}><summary><span class="menu-gruppo-pallino" style="background:${g.colore}"></span>${e(g.titolo)}</summary><ul>${pagine.map((p) => htmlPagina(p, piano)).join("")}${esterni.map(htmlEsterno).join("")}</ul></details>`;
+    return `<details class="menu-gruppo" data-gruppo="${g.id}" style="--c:${g.colore}"${aperto ? " open" : ""}><summary><span class="menu-gruppo-pallino" style="background:${g.colore}"></span>${e(g.titolo)}</summary><ul>${pagine.map((p) => htmlPagina(p, piano)).join("")}${esterni.map(htmlEsterno).join("")}</ul></details>`;
   }).join("");
 };

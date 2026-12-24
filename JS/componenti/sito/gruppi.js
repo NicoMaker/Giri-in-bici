@@ -12,6 +12,27 @@ export const GRUPPI = [
   { id: "altro", titolo: "Informazioni e link", colore: "#7b5bd6" },
 ];
 
+// Colore di una pagina: quello della sua sezione. Le pagine delle stagioni usano il colore
+// scelto nel gestionale (--s-<stagione>, impostato da colori-stagioni.js).
+const COLORI_STAGIONI = {
+  primavera: "#0ca678",
+  estate: "#f76707",
+  autunno_inverno: "#1971c2",
+};
+const varStagione = (s) => `var(--s-${s}, ${COLORI_STAGIONI[s]})`;
+export const colorePagina = (url, gruppo) => {
+  const stagione = String(url || "")
+    .toLowerCase()
+    .match(/(?:^|\/)(primavera|estate|autunno_inverno)(?:\/|\.html)/)?.[1];
+  if (stagione) return varStagione(stagione);
+  return (GRUPPI.find((g) => g.id === gruppo) || GRUPPI.at(-1)).colore;
+};
+export const LEGENDA_STAGIONI = [
+  ["primavera", "Primavera"],
+  ["estate", "Estate"],
+  ["autunno_inverno", "Autunno - Inverno"],
+].map(([id, titolo]) => ({ titolo, colore: varStagione(id) }));
+
 const anno = (k) => parseInt(k, 10);
 
 // categoria: come si chiama il sotto-gruppo in cui stanno le pagine figlie

@@ -1,14 +1,14 @@
 // legenda.js — La legenda della mappa, con "Sei in ..." sempre aggiornato.
 
 import { escapeHtml as e } from "../comune/escape-html.js";
-import { GRUPPI } from "../sito/gruppi.js";
+import { GRUPPI, LEGENDA_STAGIONI } from "../sito/gruppi.js";
 import { chiave } from "../sito/percorsi.js";
 
 export const htmlLegenda = () => `
   <div class="mappa-dove" aria-live="polite"><span class="mappa-dove-et">Sei in</span> <strong data-dove>…</strong><span data-dove-sezione></span></div>
   <details class="mappa-leg" open><summary>Legenda</summary>
   <ul class="mappa-chiave">
-    ${GRUPPI.map((g) => `<li><span class="mappa-pallino" style="background:${e(g.colore)}"></span>${e(g.titolo)}</li>`).join("")}
+    ${[...GRUPPI, ...LEGENDA_STAGIONI].map((g) => `<li><span class="mappa-pallino" style="background:${e(g.colore)}"></span>${e(g.titolo)}</li>`).join("")}
     <li><span class="mappa-qui mappa-qui--es">Sei qui</span>la pagina in cui ti trovi</li>
     <li><span class="mappa-linea"></span>fa parte di (struttura)</li>
     <li><span class="mappa-linea mappa-linea--link"></span>link nel contenuto</li>

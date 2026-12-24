@@ -1,6 +1,7 @@
 // schede.js — Le "schede" della mappa: una per pagina, con tutte le sue sezioni cliccabili.
 
 import { escapeHtml as e } from "../comune/escape-html.js";
+import { colorePagina } from "../sito/gruppi.js";
 import { chiave } from "../sito/percorsi.js";
 import { linkSezione } from "../sito/slug.js";
 import { VISTE_CLASSIFICA } from "../classifica/viste-classifica.js";
@@ -49,7 +50,7 @@ export const htmlScheda = (p, { corrente, colori, piccola }) => {
   const pin = qui
     ? '<span class="mappa-qui" title="Sei qui">Sei qui</span>'
     : "";
-  return `<article class="mappa-scheda${piccola ? " mappa-scheda--piccola" : ""}${qui ? " is-qui" : ""}" data-k="${e(k)}" style="--c:${colori[p.gruppo] || colori.altro}">
+  return `<article class="mappa-scheda${piccola ? " mappa-scheda--piccola" : ""}${qui ? " is-qui" : ""}" data-k="${e(k)}" style="--c:${colorePagina(p.url, p.gruppo)}">
     <header>
       <a class="mappa-titolo" href="${e(p.url)}"${qui ? ' aria-current="page"' : ""}>${e(p.titolo || p.url)}</a>
       <button type="button" class="mappa-coll" aria-pressed="false" aria-label="Mostra i collegamenti di ${e(p.titolo)}" title="Mostra i collegamenti">⇄</button>

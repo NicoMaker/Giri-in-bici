@@ -1,0 +1,30 @@
+/* Colori per sezione nel menu e nella mappa: --c arriva da sito/gruppi.js */
+.menu .menu-gruppo > summary {
+  color: var(--c);
+}
+.menu .menu-pagina > .menu-riga .ico-tile {
+  color: var(--c);
+  background: color-mix(in srgb, var(--c) 14%, var(--surface));
+  border-color: color-mix(in srgb, var(--c) 40%, transparent);
+}
+.menu .menu-pagina a[aria-current="page"] {
+  color: var(--c);
+  background: color-mix(in srgb, var(--c) 12%, transparent);
+  border-color: color-mix(in srgb, var(--c) 45%, transparent);
+}
+.menu .menu-pagina a[aria-current="page"]::after {
+  color: var(--c);
+  border-color: color-mix(in srgb, var(--c) 40%, transparent);
+}
+.menu .menu-flag,
+.mappa-sez .menu-flag {
+  background: var(--c);
+  opacity: 1;
+}
+.menu li a.menu-sezione.sezione-attiva {
+  color: var(--c);
+  background: color-mix(in srgb, var(--c) 12%, transparent);
+}
+.mappa-scheda > header {
+  border-bottom: 2px solid color-mix(in srgb, var(--c) 45%, transparent);
+}

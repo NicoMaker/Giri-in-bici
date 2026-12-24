@@ -58,9 +58,7 @@
     );
     segnaBandieraScelta();
     // Porto in vista quella selezionata.
-    $("#b-galleria [aria-pressed='true']")?.scrollIntoView({
-      block: "nearest",
-    });
+    $("#b-galleria [aria-pressed='true']")?.scrollIntoView({ block: "nearest" });
   };
   new MutationObserver(() => {
     if (!$("#dlg-bandiera").open) return;
