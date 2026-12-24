@@ -16,10 +16,7 @@ const eliminaBandieraPersonalizzata = (codice) => {
   const copie = copieDaCancellare([bandiera], restanti);
   scriviTransazione(
     new Map([
-      [
-        FILE_BANDIERE_PERSONALIZZATE,
-        formattaJson(senzaCodice(restanti)),
-      ],
+      [FILE_BANDIERE_PERSONALIZZATE, formattaJson(senzaCodice(restanti))],
     ]),
   );
   cancellaCopie(copie);

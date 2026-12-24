@@ -57,8 +57,8 @@ const percorsoBandiera = () => {
   $("#b-percorso").textContent = bandieraScelta
     ? `Userà l'immagine Img/Icons/Bandiere/${bandieraScelta}`
     : cartella
-    ? `Verrà salvata in Img/Icons/Bandiere/${cartella}.${estensione}`
-    : "Il file prende il nome che scrivi qui.";
+      ? `Verrà salvata in Img/Icons/Bandiere/${cartella}.${estensione}`
+      : "Il file prende il nome che scrivi qui.";
 };
 const scegliFileBandiera = (file) => {
   if (file && !/^image\/(png|jpeg|webp)$/.test(file.type)) {
