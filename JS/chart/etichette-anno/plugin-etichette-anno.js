@@ -35,7 +35,7 @@
 // Per spegnere la media:        options.plugins.mediaGrafico.display = false
 //
 // Dipendenze: Chart.js (caricato prima di questo file)
-//             js/core/formattazione-numeri.js (formatNumber)
+//             JS/core/formattazione-numeri.js (formatNumber)
 // ============================================================
 // (diviso nei file: plugin-etichette-anno.js, torta.js, posizioni.js, media.js, plugin-media.js, plugin.js)
 

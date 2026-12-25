@@ -91,7 +91,7 @@ const aggiornaAnno = (
   const file = `json/Statistiche/anni/${anno}.json`;
   if (!piano.esiste(file)) {
     throw new Error(
-      `Non esiste ancora l'anno ${anno} (${file}). Crealo prima con: node scripts/nuovo.js → "Un nuovo ANNO di Statistiche".`,
+      `Non esiste ancora l'anno ${anno} (${file}). Crealo prima con: nel gestionale, Inserimento → "Un nuovo ANNO di Statistiche".`,
     );
   }
   let testo = piano.leggi(file);

@@ -42,3 +42,43 @@
   color: var(--avviso);
   border: 1px solid color-mix(in srgb, var(--avviso) 35%, transparent);
 }
+
+/* Colore di ogni sezione in base a cosa fa */
+.tabs .btn[data-vai="inserimento"] {
+  --c: #2b8a3e;
+}
+.tabs .btn[data-vai="archivio"] {
+  --c: #1864ab;
+}
+.tabs .btn[data-vai="utenti"] {
+  --c: #c2255c;
+}
+.tabs .btn[data-vai="bandiere"] {
+  --c: #c92a2a;
+}
+.tabs .btn[data-vai="bici"] {
+  --c: #d9480f;
+}
+.tabs .btn[data-vai="immagini"] {
+  --c: #6741d9;
+}
+.tabs .btn[data-vai="colori"] {
+  --c: #0b7285;
+}
+.tabs .btn[data-vai] {
+  border: 2px solid var(--c);
+}
+.tabs .btn[data-vai] .ico-tab {
+  color: var(--c);
+}
+.tabs .btn[data-vai]:hover {
+  background: color-mix(in srgb, var(--c) 16%, transparent);
+}
+.tabs .btn[data-vai][aria-current="true"] {
+  background: var(--c);
+  border-color: var(--c);
+  color: #fff;
+}
+.tabs .btn[data-vai][aria-current="true"] .ico-tab {
+  color: #fff;
+}

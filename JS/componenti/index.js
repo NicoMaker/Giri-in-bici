@@ -1,6 +1,6 @@
 // index.js — Punto d'ingresso dei componenti condivisi del sito.
 //
-//   <script type="module" src="/js/componenti/index.js"></script>
+//   <script type="module" src="/JS/componenti/index.js"></script>
 //
 // Metterlo come PRIMO script dell'<head>: i moduli partono in ordine insieme
 // agli script "defer", così la barra e il menu esistono prima di

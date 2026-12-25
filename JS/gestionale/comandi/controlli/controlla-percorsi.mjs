@@ -58,10 +58,10 @@ const risolvi = (file, rif, daRadice = false) => {
 for (const file of elenca(RADICE)) {
   const ext = file.split(".").pop();
   if (!["html", "css", "js", "mjs"].includes(ext)) continue;
-  // I file del gestionale in scripts/, JS/gestionale/comandi/ e logica/ girano su Node o su un'altra radice.
+  // I file del gestionale in gestionale/, JS/gestionale/comandi/ e logica/ girano su Node o su un'altra radice.
   const rel = relative(RADICE, file);
   const inScripts = [
-    "scripts",
+    "gestionale",
     join("JS", "gestionale", "server"),
     join("JS", "gestionale", "comandi"),
     join("JS", "gestionale", "logica"),

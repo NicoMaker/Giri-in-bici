@@ -5,7 +5,7 @@ const avvia = () => {
     console.error(`\n❌ Non sembra la cartella del sito: ${RADICE}`);
     console.error(
       "   Manca json/Statistiche/History/Storico.json.\n" +
-        "   Avvia il server dalla cartella principale del progetto (quella con le cartelle json e scripts):\n" +
+        "   Avvia il server dalla cartella principale del progetto (quella con le cartelle json e gestionale):\n" +
         "       node JS/gestionale/server.js\n" +
         "   oppure indica la cartella a mano:\n" +
         "       node JS/gestionale/server.js --radice=/percorso/Giri-in-bici\n",

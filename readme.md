@@ -9,7 +9,7 @@ Questa guida descrive come aggiornare i file e creare nuove stagioni e anni per 
 | `JS/gestionale/`  | JavaScript del gestionale: `app/`, `sezioni/`, `avvio/`, `logica/` |
 | `css/`            | Fogli di stile del sito                                            |
 | `css/gestionale/` | Fogli di stile del gestionale                                      |
-| `scripts/`        | Solo pagina e icona del gestionale, in `scripts/nuovo/www/`        |
+| `gestionale/`     | Solo la pagina del gestionale (`index.html`)                       |
 | `json/`           | Dati                                                               |
 | `Img/`            | Immagini                                                           |
 

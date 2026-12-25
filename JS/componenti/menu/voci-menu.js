@@ -1,7 +1,7 @@
 // voci-menu.js — Legge le voci del menu a tendina da json/Menu.json.
 //
 // Aggiungere o togliere una pagina dal menu si fa in json/Menu.json, in un posto solo.
-// Ogni voce ha: name, link, icona (nome dell'icona in js/assets/icone.js)
+// Ogni voce ha: name, link, icona (nome dell'icona in JS/assets/icone.js)
 // e/o icon (immagine di riserva).
 // sezione: principale | stagioni | statistiche | altro (in quale gruppo del menu).
 // padre: (facoltativo) la pagina sotto cui annidarla, es. "Statistiche.html".

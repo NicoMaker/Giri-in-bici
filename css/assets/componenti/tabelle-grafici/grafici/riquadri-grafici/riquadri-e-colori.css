@@ -108,7 +108,7 @@ canvas {
 /* Grafico con tutte le etichette dei mesi sempre visibili (Statistiche
    Totali): invece di far sparire le etichette per mancanza di spazio,
    il riquadro scorre in orizzontale. La larghezza del canvas la decide
-   js/Statistiche/History/statistiche-totali.js in base al numero di
+   JS/Statistiche/History/statistiche-totali.js in base al numero di
    mesi (variabile --larghezza-mesi). */
 .grafico-nota {
   margin-bottom: 0.9rem;

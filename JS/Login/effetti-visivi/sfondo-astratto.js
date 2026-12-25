@@ -1,6 +1,6 @@
 // ============================================================
 // sfondo.js — Gradienti del marchio che si alternano da soli
-// Richiamato da js/Login/scriptLogin.js
+// Richiamato da JS/Login/scriptLogin.js
 // ============================================================
 
 const initBackgroundAnimation = () => {

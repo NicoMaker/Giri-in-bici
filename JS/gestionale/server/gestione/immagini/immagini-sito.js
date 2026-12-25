@@ -7,7 +7,6 @@ const IMM_TESTO = /\.(?:html|json|js|css)$/i;
 const IMM_ESCLUSE = new Set([
   ".git",
   "node_modules",
-  "scripts",
   "logica",
   "server",
   "comandi",
@@ -20,6 +19,7 @@ const immTesti = (cartella = RADICE, trovati = []) => {
   for (const voce of fs.readdirSync(cartella, { withFileTypes: true })) {
     if (IMM_ESCLUSE.has(voce.name)) continue;
     const completo = path.join(cartella, voce.name);
+    if (completo === path.join(RADICE, "gestionale")) continue;
     if (voce.isDirectory()) immTesti(completo, trovati);
     else if (IMM_TESTO.test(voce.name))
       trovati.push(path.relative(RADICE, completo).split(path.sep).join("/"));

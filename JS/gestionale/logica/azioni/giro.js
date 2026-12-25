@@ -26,7 +26,7 @@ const applicaGiro = async (piano, d) => {
   const fileGiri = `json/${s.cartella}/Periodi/${periodo}.json`;
   if (!piano.esiste(fileGiri)) {
     throw new Error(
-      `Non esiste ancora il periodo ${s.testo} ${periodo} (${fileGiri}). Crealo prima con: node scripts/nuovo.js → "Una nuova STAGIONE".`,
+      `Non esiste ancora il periodo ${s.testo} ${periodo} (${fileGiri}). Crealo prima con: nel gestionale, Inserimento → "Una nuova STAGIONE".`,
     );
   }
   const nomeData = `${String(data.giorno).padStart(2, "0")} ${MESI[data.mese]}`;

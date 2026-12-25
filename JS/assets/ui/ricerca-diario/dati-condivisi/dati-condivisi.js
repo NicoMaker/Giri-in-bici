@@ -23,8 +23,8 @@
 // perche' "Autunno - Inverno" da solo non dice a quale inverno
 // si riferisce (il file ne copre due).
 //
-// Dipende da: Json (js/core/lettura-json.js), formatNumber
-// (js/core/formattazione-numeri.js).
+// Dipende da: Json (JS/core/lettura-json.js), formatNumber
+// (JS/core/formattazione-numeri.js).
 // Va incluso PRIMA di cerca-per-data.js e cerca-per-posto.js.
 // ============================================================
 // (diviso nei file: dati-condivisi.js, etichette.js, uscite.js, ordinamento.js, risultati.js)

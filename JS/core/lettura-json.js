@@ -9,11 +9,11 @@
 // sito. Per farla funzionare da qualsiasi pagina, a qualunque
 // profondita', sia online che aprendo i file in locale, questo file
 // calcola da solo dove si trova la radice del sito partendo dalla
-// propria posizione (vive sempre in "js/core/lettura-json.js"). Cosi' i percorsi
+// propria posizione (vive sempre in "JS/core/lettura-json.js"). Cosi' i percorsi
 // che gli si passano si scrivono sempre allo stesso modo, a partire
 // dalla radice: "json/Bici/bici.json", non "../../Js/bici.json".
 //
-// Ora vive in "js/core/lettura-json.js" (prima era "js/json.js"):
+// Ora vive in "JS/core/lettura-json.js" (prima era "js/json.js"):
 // il calcolo della radice del sito qui sotto tiene conto del nuovo
 // percorso.
 //
@@ -43,7 +43,7 @@ window.Json = window.Json || {};
   // in cima e non dentro le funzioni async piu' sotto.
   const percorsoScript = document.currentScript && document.currentScript.src;
   const RADICE_SITO = percorsoScript
-    ? percorsoScript.replace(/js\/core\/lettura-json\.js(?:[?#].*)?$/, "")
+    ? percorsoScript.replace(/JS\/core\/lettura-json\.js(?:[?#].*)?$/, "")
     : "";
 
   const risolvi = (percorso) => {

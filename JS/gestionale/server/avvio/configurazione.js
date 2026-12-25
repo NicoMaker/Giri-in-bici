@@ -19,9 +19,7 @@ const WEB = path.join(
   "..",
   "..",
   "..",
-  "scripts",
-  "nuovo",
-  "www",
+  "gestionale",
 );
 const FILE_STATICI = {
   "/": ["index.html", "text/html; charset=utf-8"],

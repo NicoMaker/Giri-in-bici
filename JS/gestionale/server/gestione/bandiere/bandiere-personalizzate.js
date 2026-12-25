@@ -123,7 +123,6 @@ const fileConRiferimenti = (cartella = RADICE, trovati = []) => {
       [
         ".git",
         "node_modules",
-        "scripts",
         "logica",
         "server",
         "Img",
@@ -132,6 +131,7 @@ const fileConRiferimenti = (cartella = RADICE, trovati = []) => {
     )
       continue;
     const completo = path.join(cartella, voce.name);
+    if (completo === path.join(RADICE, "gestionale")) continue;
     if (voce.isDirectory()) fileConRiferimenti(completo, trovati);
     else if (/\.(?:json|html)$/i.test(voce.name))
       trovati.push(path.relative(RADICE, completo).split(path.sep).join("/"));

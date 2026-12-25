@@ -12,8 +12,8 @@
 // ripeteva la stessa mappa anno->percorso già presente in
 // Generale.json e StoricoMensile.json.
 //
-// Dipendenze: js/utils.js, js/chart/chart-configs.js,
-//             js/chart/chart-renderer.js
+// Dipendenze: js/utils.js, JS/chart/chart-configs.js,
+//             JS/chart/chart-renderer.js
 // ============================================================
 // (diviso nei file: controller.js, filtri-grafico.js, avvio.js)
 

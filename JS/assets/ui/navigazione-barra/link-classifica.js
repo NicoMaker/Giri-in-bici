@@ -18,7 +18,7 @@
 //                                              (si aggiorna da sola a ogni
 //                                              cambio, vedi stato-url.js)
 //
-// Dipende da: js/componenti/index.js (è lui a creare le voci del menu).
+// Dipende da: JS/componenti/index.js (è lui a creare le voci del menu).
 // ============================================================
 
 (() => {

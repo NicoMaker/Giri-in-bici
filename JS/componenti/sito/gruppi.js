@@ -20,11 +20,23 @@ const COLORI_STAGIONI = {
   autunno_inverno: "#1971c2",
 };
 const varStagione = (s) => `var(--s-${s}, ${COLORI_STAGIONI[s]})`;
+// Colore in base a cosa fa la pagina (conta la prima regola che corrisponde).
+const COLORI_FUNZIONE = [
+  [/giri\.html/i, "#1c7ed6"], // home
+  [/cercadata/i, "#0c8599"], // ricerca
+  [/classifica/i, "#e8890c"], // classifiche
+  [/statistiche/i, "#7048e8"], // numeri e grafici
+  [/bici/i, "#e03131"], // le bici
+  [/about/i, "#d6336c"], // persone e contatti
+  [/qr_code/i, "#5c7080"], // condivisione
+];
 export const colorePagina = (url, gruppo) => {
   const stagione = String(url || "")
     .toLowerCase()
     .match(/(?:^|\/)(primavera|estate|autunno_inverno)(?:\/|\.html)/)?.[1];
   if (stagione) return varStagione(stagione);
+  const funzione = COLORI_FUNZIONE.find(([re]) => re.test(String(url || "")));
+  if (funzione) return funzione[1];
   return (GRUPPI.find((g) => g.id === gruppo) || GRUPPI.at(-1)).colore;
 };
 export const LEGENDA_STAGIONI = [

@@ -1,6 +1,6 @@
 // ============================================================
 // accesso.js — Controllo di nome utente e password
-// Richiamato da js/Login/scriptLogin.js
+// Richiamato da JS/Login/scriptLogin.js
 // ============================================================
 
 const initLoginSystem = () => {

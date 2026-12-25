@@ -5,8 +5,9 @@ const fileUsatoDaAltri = (archivio, file, codice) =>
   );
 // L'immagine "di casa" di una nazione: Austria.png (o Austria_2.png) per Austria.
 const fileProprio = (file, nome) =>
-  baseFile(file).replace(/_\d+$/, "").toLowerCase() ===
-  nomeCartella(nome).toLowerCase();
+  baseFile(file)
+    .replace(/_\d+$/, "")
+    .toLowerCase() === nomeCartella(nome).toLowerCase();
 // Un nome file non ancora occupato: Austria.png, Austria_2.png, ...
 const fileLibero = (base, estensione) => {
   let nome = base;
@@ -19,9 +20,7 @@ const fileInCartella = (file) => {
     (n) => n === file && /\.(?:png|jpe?g|webp)$/i.test(n),
   );
   if (!trovato)
-    throw new Error(
-      "L'immagine scelta non è più nella cartella delle bandiere.",
-    );
+    throw new Error("L'immagine scelta non è più nella cartella delle bandiere.");
   return trovato;
 };
 // Tutte le immagini della cartella, con le nazioni che le usano.
@@ -65,8 +64,7 @@ const modificaBandieraPersonalizzata = (codice, nuovoNome, buffer, scelto) => {
   if (Buffer.isBuffer(buffer) && buffer.length > 0) {
     const estensione = estensioneImmagineBandiera(buffer);
     const identica = trovaImmagineIdentica(CARTELLA_BANDIERE, buffer);
-    if (identica)
-      scelto = identica; // già presente: la riuso senza copiarla
+    if (identica) scelto = identica; // già presente: la riuso senza copiarla
     else {
       const stesso = `${base}.${estensione}`;
       nuovoFile =
@@ -133,10 +131,7 @@ const modificaBandieraPersonalizzata = (codice, nuovoNome, buffer, scelto) => {
       "gi",
     );
     // Riferimenti senza alt: si spostano solo se il file non è di nessun altro.
-    const reUrl = new RegExp(
-      `${percorsoVecchio}(?![\\w.]|\\\\?["']\\s+alt=)`,
-      "gi",
-    );
+    const reUrl = new RegExp(`${percorsoVecchio}(?![\\w.]|\\\\?["']\\s+alt=)`, "gi");
     const nuovoUrl = urlBandiera(nuovoFile);
     let riferimenti = 0;
     for (const rel of fileConRiferimenti()) {

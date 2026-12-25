@@ -1,6 +1,6 @@
 // ============================================================
 // notifiche.js — Messaggio che compare in cima alla pagina
-// Richiamato da js/Login/scriptLogin.js
+// Richiamato da JS/Login/scriptLogin.js
 // ============================================================
 
 const showNotification = (message, type) => {
