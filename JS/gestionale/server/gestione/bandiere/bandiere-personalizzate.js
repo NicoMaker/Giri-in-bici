@@ -120,14 +120,9 @@ const salvaBandieraPersonalizzata = (nome, buffer, scelto) => {
 const fileConRiferimenti = (cartella = RADICE, trovati = []) => {
   for (const voce of fs.readdirSync(cartella, { withFileTypes: true })) {
     if (
-      [
-        ".git",
-        "node_modules",
-        "logica",
-        "server",
-        "Img",
-        "Img",
-      ].includes(voce.name)
+      [".git", "node_modules", "logica", "server", "Img", "Img"].includes(
+        voce.name,
+      )
     )
       continue;
     const completo = path.join(cartella, voce.name);
