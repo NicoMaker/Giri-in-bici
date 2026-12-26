@@ -19,6 +19,7 @@ const SORGENTI = {
   ],
   "base/impostazioni": [
     "opzioni-avvio.js",
+    "colori-css-inizio.js",
     "colori-css.js",
     "palette-colori.js",
   ],
@@ -42,12 +43,14 @@ const SORGENTI = {
   "server/gestione": [
     "archivio/archivio-giri.js",
     "archivio/transazioni.js",
+    "archivio/salva-giro.js",
     "periodi/periodi-e-colori.js",
     "periodi/stagioni-e-colori.js",
     "utenti/backup-e-utenti.js",
     "utenti/utenti-e-avatar.js",
     "utenti/utenti-eliminazione.js",
     "bandiere/bandiere-personalizzate.js",
+    "bandiere/bandiere-file.js",
     "bandiere/bandiere-modifica.js",
     "bandiere/bandiere-eliminazione.js",
     "immagini/immagini-presenti.js",

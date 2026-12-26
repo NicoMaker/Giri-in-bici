@@ -1,0 +1,35 @@
+"use strict";
+
+// Sorgenti uniti, in quest'ordine, per servire app.js.
+module.exports = {
+  cartella: "JS/gestionale/app",
+  file: [
+    "base/avvio-e-servizi.js",
+    "base/controlli-menu.js",
+    "base/tavolozza-colori.js",
+    "base/campo-colore.js",
+    "base/supporto-dom.js",
+    "base/icone-ui.js",
+    "base/avvisi-a-tempo.js",
+    "campi/date-e-selezioni.js",
+    "campi/select-ricercabili.js",
+    "campi/select-e-bandiere/select-e-luogo.js",
+    "campi/select-e-bandiere/bandiere-picker.js",
+    "campi/editor-link-e-upload.js",
+    "campi/galleria-immagini/finestra-nome.js",
+    "campi/galleria-immagini/rinomina-file.js",
+    "campi/galleria-immagini/voce.js",
+    "campi/galleria-immagini/galleria.js",
+    "campi/scegli-presenti/finestra-scelta.js",
+    "campi/scegli-presenti/usa-e-carica-file.js",
+    "campi/visore-immagini.js",
+    "moduli/moduli-stagione-e-mese.js",
+    "moduli/modulo-mese.js",
+    "moduli/moduli-giro-e-foto.js",
+    "moduli/sezione-primo-giro.js",
+    "moduli/moduli-anno-e-stagione.js",
+    "moduli/modulo-anno.js",
+    "conferma/anteprima-e-conferma.js",
+    "moduli/interazioni-moduli.js",
+  ],
+};
