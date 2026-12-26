@@ -1,0 +1,148 @@
+@media (min-width: 1100px) {
+  :root {
+    --menu-laterale: 280px;
+  }
+  .testata .tabs,
+  .layout > #menu,
+  .layout > .menu-box {
+    display: none;
+  }
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 960px;
+  }
+  .albero {
+    order: 1;
+    display: grid;
+    gap: 2px;
+    align-content: start;
+  }
+  .albero button {
+    border: 0;
+    background: transparent;
+    font: inherit;
+    color: var(--testo);
+    cursor: pointer;
+    text-align: left;
+  }
+  .albero-riga {
+    display: flex;
+    align-items: center;
+    border: 1px solid transparent;
+    border-radius: 14px;
+  }
+  .attuale > .albero-riga {
+    border-color: color-mix(in srgb, var(--tinta) 55%, #fff);
+    background: color-mix(in srgb, var(--tinta) 13%, #fff);
+  }
+  .albero .albero-vai {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 7px 8px;
+    font-weight: 600;
+  }
+  .attuale .albero .albero-vai,
+  .albero .attuale .albero-vai {
+    color: color-mix(in srgb, var(--tinta) 68%, #000);
+  }
+  .albero-icona {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border: 1px solid color-mix(in srgb, var(--tinta) 28%, #fff);
+    border-radius: 11px;
+    background: color-mix(in srgb, var(--tinta) 9%, #fff);
+    color: color-mix(in srgb, var(--tinta) 80%, #000);
+  }
+  .albero-nome {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.92rem;
+  }
+  .albero-qui {
+    flex: none;
+    padding: 1px 7px;
+    border: 1px solid color-mix(in srgb, var(--tinta) 55%, #fff);
+    border-radius: 999px;
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .albero .albero-apri {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 40px;
+  }
+  .albero-freccia {
+    width: 7px;
+    height: 7px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    transition: transform 0.2s;
+  }
+  [aria-expanded="true"] > .albero-freccia {
+    transform: rotate(225deg);
+  }
+  .albero-figli {
+    display: grid;
+    margin: 4px 0 8px 24px;
+    padding-left: 10px;
+    border-left: 2px solid color-mix(in srgb, var(--tinta) 55%, #fff);
+  }
+  .albero-titolo {
+    margin: 2px 0 2px 6px;
+    color: var(--testo-2);
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .albero .albero-figlio {
+    padding: 8px 6px;
+    border-radius: 8px;
+    color: var(--testo-2);
+    font-size: 0.86rem;
+  }
+  .albero .albero-figlio::before {
+    content: "▸";
+    margin-right: 8px;
+    opacity: 0.6;
+  }
+  .albero .albero-figlio:hover,
+  .albero .albero-figlio[aria-current="true"] {
+    background: color-mix(in srgb, var(--tinta) 10%, #fff);
+    color: color-mix(in srgb, var(--tinta) 68%, #000);
+  }
+  .albero .albero-gruppo {
+    --tinta: #5a6784;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+    padding: 14px 10px 8px;
+    border-top: 1px solid var(--bordo);
+    color: color-mix(in srgb, var(--tinta) 68%, #000);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .albero-gruppo i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--tinta);
+  }
+  .albero-gruppo span:not(.albero-freccia) {
+    flex: 1;
+  }
+}
