@@ -31,6 +31,7 @@ import "./frecce-tabelle/installazione.js"; // frecce su/giù/sinistra/destra de
 import "./scorrimento-visibile/indicatori.js"; // fa capire che ci sono altri dati da scorrere
 import "./galleria/immagini-mancanti.js"; // niente riquadri rotti se un'immagine manca
 import "./galleria/riempimento.js"; // foto dei periodi, lette da json/<Stagione>/Foto/<periodo>.json
+import "./avvio/avviso.js"; // in locale: "sito avviato" con la porta attiva
 import "./colori-stagioni.js"; // colore delle stagioni scelto dal gestionale
 import { registra } from "./comune/registra.js";
 import { GibBarra } from "./barra/assemblaggio.js";

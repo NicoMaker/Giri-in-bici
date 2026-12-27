@@ -13,6 +13,7 @@ const { avviaServerDati } = require("./avvio/server/dati");
 const { creaServerWeb } = require("./avvio/server/web");
 const { waitForDataPortAndOpen } = require("./avvio/attesa-server");
 const { openUrls } = require("./avvio/browser");
+const { mostraAvviso } = require("./avvio/avviso");
 const { gestisciChiusura } = require("./avvio/chiusura");
 
 const dataServer = soloSito ? null : avviaServerDati();
@@ -31,7 +32,18 @@ if (target === "gestionale") {
   // Avvia il server statico per l'app web sulla porta 5500
   webServer = creaServerWeb(rootDir, INDEX_PAGE);
 
+  webServer.on("error", (e) => {
+    console.error(
+      e.code === "EADDRINUSE"
+        ? `\n❌ Porta ${WEB_PORT} già occupata: il sito è forse già avviato.\n`
+        : `\n❌ Impossibile avviare il sito: ${e.message}\n`,
+    );
+    dataServer?.kill("SIGINT");
+    process.exit(1);
+  });
+
   webServer.listen(WEB_PORT, () => {
+    mostraAvviso("Sito", WEB_PORT);
     if (!soloSito) console.log(`Server dati su ${DATA_URL}`);
     console.log(`App web su ${WEB_URL}`);
     const urls = openBoth ? [DATA_URL, WEB_URL] : WEB_URL;

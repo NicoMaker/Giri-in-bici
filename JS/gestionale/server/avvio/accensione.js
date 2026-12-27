@@ -60,6 +60,7 @@ const avvia = () => {
       "Da telefono collegato alla stessa rete Wi-Fi, apri l'indirizzo IP Locale.",
     );
     console.log("Per fermare il server: Ctrl+C\n");
+    require("../../comandi/avvio/avviso").mostraAvviso("Gestionale", porta);
   });
   server.listen(porta, "0.0.0.0");
 };
