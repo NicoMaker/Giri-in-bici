@@ -3,7 +3,7 @@
 // (vedi il riallineamento in nucleo/selettore-vista.js).
 
 import { escapeHtml } from "../comune/escape-html.js";
-import { VISTE_CLASSIFICA } from "./viste-classifica.js";
+import { VISTE_CLASSIFICA } from "./viste.js";
 
 export const menuVistaMobile = (etichetta) => {
   const opzioni = VISTE_CLASSIFICA.map(

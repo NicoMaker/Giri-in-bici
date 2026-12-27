@@ -7,7 +7,7 @@ import { escapeHtml as e } from "../comune/escape-html.js";
 import { GRUPPI, colorePagina } from "../sito/gruppi.js";
 import { chiave } from "../sito/percorsi.js";
 import { linkSezione } from "../sito/slug.js";
-import { VISTE_CLASSIFICA } from "../classifica/viste-classifica.js";
+import { VISTE_CLASSIFICA } from "../classifica/viste.js";
 
 const NOMI_VISTE = Object.fromEntries(VISTE_CLASSIFICA);
 

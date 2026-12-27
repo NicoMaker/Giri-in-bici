@@ -3,7 +3,7 @@
 // della schermata iniziale, le categorie (Mountain bike, Bici da corsa, ...) e le immagini
 // d'intestazione di ogni categoria. Ogni scrittura (JSON + immagini) passa da scriviTransazione:
 // o riesce tutta o non cambia niente.
-// Nota: questo file fa parte dello stesso modulo di archivio-giri.js, quindi i nomi
+// Nota: questo file fa parte dello stesso modulo di archivio/giri.js, quindi i nomi
 // sono tutti con prefisso "bici" per non scontrarsi con gli altri file.
 const FILE_BICI = "json/Bici/bici.json";
 const CARTELLA_IMG_BICI = "Img/Bici";

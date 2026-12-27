@@ -6,7 +6,7 @@
 // alla classifica..."): mentre il cursore ci passa vicino, il
 // pulsante si sposta di pochi pixel verso di lui, per poi tornare
 // al centro con la stessa molla usata sull'hover (--ease-spring,
-// vedi animazioni-scroll-moderne.css). Spostamento minimo (max 8px):
+// vedi base/scroll-moderne.css). Spostamento minimo (max 8px):
 // resta un dettaglio, non uno spostamento vero del layout.
 //
 // Attivo solo se il dispositivo ha davvero un puntatore preciso
@@ -14,7 +14,7 @@
 // animazioni. Un solo ascoltatore per pulsante, nessuna dipendenza.
 //
 // Stile corrispondente: assets/css/componenti/animazioni/base/
-// animazioni-scroll-moderne.css (usa la transizione gia' definita
+// base/scroll-moderne.css (usa la transizione gia' definita
 // li' su .graficostagioni/.cta-classifica, non ne aggiunge una qui).
 // ============================================================
 

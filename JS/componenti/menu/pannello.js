@@ -10,7 +10,7 @@
 import { ottieniIndice, completaIndice } from "../sito/indice.js";
 import { chiave } from "../sito/percorsi.js";
 import { htmlMenu } from "./albero.js";
-import { collegaRicerca } from "./ricerca-menu.js";
+import { collegaRicerca } from "./ricerca.js";
 import { collegaApertura } from "./apertura.js";
 import { creaCondividi } from "../condividi/menu/condividi.js";
 

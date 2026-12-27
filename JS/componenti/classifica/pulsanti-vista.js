@@ -1,7 +1,7 @@
 // pulsanti-vista.js — Le "pillole" per scegliere la scheda (schermi larghi).
 
 import { escapeHtml } from "../comune/escape-html.js";
-import { VISTE_CLASSIFICA } from "./viste-classifica.js";
+import { VISTE_CLASSIFICA } from "./viste.js";
 
 export const pulsantiVista = (etichetta) => {
   const pulsanti = VISTE_CLASSIFICA.map(

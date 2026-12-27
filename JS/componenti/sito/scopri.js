@@ -5,7 +5,7 @@
 //    (generale.json, Storico.json) E da una prova sugli anni successivi:
 //    creare Estate/2027.html basta perché compaia, anche prima di toccare il JSON.
 
-import { caricaVoci } from "../menu/voci-menu.js";
+import { caricaVoci } from "../menu/voci.js";
 import { FAMIGLIE } from "./gruppi.js";
 import { chiave, daRadice } from "./percorsi.js";
 

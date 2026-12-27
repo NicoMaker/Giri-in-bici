@@ -22,10 +22,10 @@
 @import url("componenti/componenti-ui/contenuti/card-statistiche.css"); /* Riquadri .colore con i numeri riepilogativi */
 @import url("componenti/componenti-ui/navigazione/griglia-periodi.css"); /* Griglia degli anni e dei periodi */
 @import url("componenti/componenti-ui/navigazione/paginazione.css"); /* Navigazione fra le pagine */
-@import url("componenti/tabelle-grafici/tabelle.css"); /* Tabelle generiche */
+@import url("componenti/tabelle-grafici/tabelle/tabelle.css"); /* Tabelle generiche */
 @import url("componenti/tabelle-grafici/tabella-storico.css"); /* Tabella dello storico mensile */
 @import url("componenti/tabelle-grafici/grafici.css"); /* Riquadri dei grafici Chart.js */
-@import url("componenti/tabelle-grafici/tabelle-a-colpo.css"); /* Intestazioni fisse e tabelle a colpo d'occhio */
+@import url("componenti/tabelle-grafici/tabelle/a-colpo.css"); /* Intestazioni fisse e tabelle a colpo d'occhio */
 @import url("componenti/media/galleria.css"); /* Galleria fotografica dei periodi */
 @import url("componenti/layout/struttura/drawer.css"); /* Menu laterale e pulsante hamburger */
 @import url("componenti/layout/struttura/menu-sezioni.css"); /* Menu a gruppi con pagine e sezioni */
@@ -43,13 +43,13 @@
 @import url("componenti/animazioni/base/animazioni.css"); /* Sequenza di apertura, entrata delle card, segnaposto */
 @import url("componenti/interazioni/barre/barra-lettura.css"); /* Barra di avanzamento della lettura */
 @import url("componenti/interazioni/barre/torna-su.css"); /* Pulsante torna su */
-@import url("componenti/interazioni/effetti/micro-interazioni.css"); /* Reazioni al passaggio del mouse e al tocco */
-@import url("componenti/animazioni/dettagli/animazioni-preferenze.css"); /* Spegne le animazioni se l'utente le ha disattivate */
+@import url("componenti/interazioni/effetti/micro.css"); /* Reazioni al passaggio del mouse e al tocco */
+@import url("componenti/animazioni/dettagli/preferenze.css"); /* Spegne le animazioni se l'utente le ha disattivate */
 @import url("componenti/media/adattamenti-immagini.css"); /* Immagini e pulsante stagioni su schermi stretti */
 @import url("componenti/media/lightbox.css"); /* Apertura delle foto a grandezza piena */
-@import url("componenti/animazioni/base/animazioni-extra.css"); /* Movimento in più: respiri, sfavillii, hover ricchi */
-@import url("componenti/animazioni/base/animazioni-moderne.css"); /* Sfondo che deriva, riflesso sulle card, pulsante Stagioni vivo */
+@import url("componenti/animazioni/base/extra.css"); /* Movimento in più: respiri, sfavillii, hover ricchi */
+@import url("componenti/animazioni/base/moderne.css"); /* Sfondo che deriva, riflesso sulle card, pulsante Stagioni vivo */
 @import url("componenti/animazioni/dettagli/transizioni-pagina.css"); /* Dissolvenza animata fra una pagina e l'altra del sito */
-@import url("componenti/animazioni/base/animazioni-scroll-moderne.css"); /* .reveal agganciato allo scroll, pulsanti principali con rimbalzo */
+@import url("componenti/animazioni/base/scroll-moderne.css"); /* .reveal agganciato allo scroll, pulsanti principali con rimbalzo */
 
 @import url("componenti/base/modernizzazione.css"); /* Ritocchi moderni: tipografia fluida, focus, numeri, prestazioni */

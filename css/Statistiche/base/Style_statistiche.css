@@ -12,8 +12,8 @@
 @import url("../tabelle/tabella-mesi.css"); /* Tabella dei mesi */
 @import url("griglia.css"); /* Griglia delle schede anno */
 @import url("../tabelle/riepilogo-stagioni.css"); /* Riepilogo "Totali per stagione" */
-@import url("../classifiche/classifica-mesi.css"); /* Podio e classifica dei mesi più pedalati */
-@import url("../classifiche/classifica-controlli.css"); /* Ordine (dal più al meno pedalato o inverso) e filtro per km */
+@import url("../classifiche/classifica/mesi.css"); /* Podio e classifica dei mesi più pedalati */
+@import url("../classifiche/classifica/controlli.css"); /* Ordine (dal più al meno pedalato o inverso) e filtro per km */
 @import url("../classifiche/selettore-metrica.css"); /* Selettore a pillole per scegliere il dato da guardare */
 
 /* Accenti propri della sezione Statistiche (viola).

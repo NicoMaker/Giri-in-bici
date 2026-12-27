@@ -7,7 +7,7 @@
 // card create dopo, senza doverle osservare una per una. Sposta
 // quattro variabili CSS: --mx/--my (il riflesso) e --tilt-x/--tilt-y
 // (l'inclinazione, gradi già pronti per rotateX/rotateY): il resto lo
-// fa micro-interazioni.css / card-statistiche.css.
+// fa effetti/micro.css / card-statistiche.css.
 //
 // Nessuna dipendenza. Rispetta prefers-reduced-motion.
 // Richiamato da assets/motion/contenuti-animati.js

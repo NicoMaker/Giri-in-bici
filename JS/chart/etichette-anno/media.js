@@ -1,4 +1,4 @@
-// media.js — continua plugin-etichette-anno.js.
+// media.js — continua plugin/etichette-anno.js.
 
 (() => {
   "use strict";

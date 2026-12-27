@@ -3,8 +3,8 @@
 // Giri e statistiche: date, periodo giusto, inserimento in ordine, km del mese e corse dell'anno.
 
 const { MESI, STAGIONI } = require("../base/impostazioni");
-const { leggiJson } = require("../base/utilita");
-const { accoda, trovaBlocco } = require("../json/json-chirurgico");
+const { leggiJson } = require("../base/utilita/utilita");
+const { accoda, trovaBlocco } = require("../json/chirurgico");
 
 // Accetta: "22 Novembre", "22 novembre 2026", "22/11", "22/11/2026", "2026-11-22".
 // Ritorna { giorno, mese (0-11), anno } oppure un messaggio d'errore (stringa).

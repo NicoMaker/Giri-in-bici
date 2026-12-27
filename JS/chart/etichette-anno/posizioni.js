@@ -1,4 +1,4 @@
-// posizioni.js — continua plugin-etichette-anno.js.
+// posizioni.js — continua plugin/etichette-anno.js.
 
 (() => {
   "use strict";

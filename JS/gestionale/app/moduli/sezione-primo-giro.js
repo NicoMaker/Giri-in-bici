@@ -1,4 +1,4 @@
-// sezione-primo-giro.js — continua moduli-giro-e-foto.js.
+// sezione-primo-giro.js — continua moduli/giro-e-foto.js.
 const sezionePrimoGiro = (chiave, periodoIniziale) => {
   const s = stato.stagioni[chiave];
   const mesi = stato.mesi;

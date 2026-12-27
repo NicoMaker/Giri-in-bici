@@ -5,9 +5,9 @@ const path = require("path");
 // I sorgenti del gestionale stanno in JS/gestionale e css/gestionale.
 const RADICE = path.join(__dirname, "..", "..", "..", "..");
 const PACCHETTI = {
-  "app.js": require("./pacchetto-app"),
-  "gestione.js": require("./pacchetto-gestione"),
-  "styles.css": require("./pacchetto-styles"),
+  "app.js": require("./pacchetto/app"),
+  "gestione.js": require("./pacchetto/gestione"),
+  "styles.css": require("./pacchetto/styles"),
 };
 const leggiBundle = (nome) => {
   const pacchetto = PACCHETTI[nome];

@@ -9,8 +9,8 @@ const {
   WEB_URL,
   soloSito,
 } = require("./avvio/configurazione");
-const { avviaServerDati } = require("./avvio/server-dati");
-const { creaServerWeb } = require("./avvio/server-web");
+const { avviaServerDati } = require("./avvio/server/dati");
+const { creaServerWeb } = require("./avvio/server/web");
 const { waitForDataPortAndOpen } = require("./avvio/attesa-server");
 const { openUrls } = require("./avvio/browser");
 const { gestisciChiusura } = require("./avvio/chiusura");

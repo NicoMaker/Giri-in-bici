@@ -7,7 +7,7 @@
    Richiamato da chart-responsive.js, che registra il plugin e
    ricostruisce il grafico al cambio di fascia.
    ============================================================ */
-// (diviso nei file: fasce-e-applicazione.js, applicazione-legenda-tooltip.js, applicazione-assi.js)
+// (diviso nei file: fasce-e-applicazione.js, applicazione/legenda-tooltip.js, applicazione/assi.js)
 
 // Spazio condiviso fra le parti di fasce-e-applicazione.js.
 const mFasceEApplicazione = {};

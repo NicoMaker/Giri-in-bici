@@ -1,4 +1,4 @@
-// torta.js — continua plugin-etichette-anno.js.
+// torta.js — continua plugin/etichette-anno.js.
 
 (() => {
   "use strict";

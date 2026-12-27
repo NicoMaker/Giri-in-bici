@@ -7,7 +7,7 @@
 // uno e senza toccare nessun file che li genera.
 //
 // Stile corrispondente: assets/css/componenti/interazioni/
-// micro-interazioni.css (classe .tocco-cerchio)
+// effetti/micro.css (classe .tocco-cerchio)
 // Rispetta prefers-reduced-motion: con quella preferenza attiva
 // lo script non si avvia proprio.
 // ============================================================

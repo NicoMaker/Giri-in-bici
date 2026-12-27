@@ -1,5 +1,5 @@
 // opzioni-ordine.js — Tutti i modi di ordinare una classifica: [codice, testo].
-// Ogni scheda ne usa un sottoinsieme (vedi controlli-classifica.js).
+// Ogni scheda ne usa un sottoinsieme (vedi classifica/controlli.js).
 
 export const ORDINE_BASE = [
   ["desc", "Dal più al meno pedalato"],

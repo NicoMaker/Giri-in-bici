@@ -3,7 +3,7 @@
 // MESE: aggiungere (o correggere) un mese in un anno gia esistente.
 
 const { MESI, PERCORSO_STORICO_JSON } = require("../base/impostazioni");
-const { leggiJson, ordinaPeriodi } = require("../base/utilita");
+const { leggiJson, ordinaPeriodi } = require("../base/utilita/utilita");
 const {
   aggiornaAnno,
   controllaCoerenza,

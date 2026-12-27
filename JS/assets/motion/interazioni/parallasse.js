@@ -7,7 +7,7 @@
 // velocità è un numero piccolo (es. 0.12): più alto = si muove di
 // più. Applicato al CONTENITORE attorno all'immagine, non
 // all'immagine stessa, così non entra in conflitto con l'animazione
-// di galleggiamento già su .immagini_stagione (animazioni-extra.css).
+// di galleggiamento già su .immagini_stagione (base/extra.css).
 //
 // Nessuna dipendenza. Rispetta prefers-reduced-motion (in quel caso
 // non fa nulla, gli elementi restano fermi come sempre).

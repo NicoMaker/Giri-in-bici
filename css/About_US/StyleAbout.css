@@ -15,7 +15,7 @@
 @import url("intestazione/base.css"); /* Intestazione della pagina */
 @import url("layout/struttura/contenitore.css"); /* Contenitore: sovrascrive la griglia .container del tema */
 @import url("squadra/squadra.css"); /* Sezione del team */
-@import url("mappa/blocco-mappa.css"); /* Blocco mappa del sito */
+@import url("mappa/blocco.css"); /* Blocco mappa del sito */
 @import url("squadra/comparsa-scroll.css"); /* Comparsa dei blocchi allo scroll */
 @import url("contatti/dove-andare.css"); /* Voci "Dove andare": collegamento a tutta card */
 @import url("squadra/occhiello.css"); /* Sezioni con occhiello */

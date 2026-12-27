@@ -1,4 +1,4 @@
-// bici-intestazioni.js — continua bici.js.
+// bici/intestazioni.js — continua bici.js.
 const baAggiungiIntestazioni = async (c, elenco) => {
   const files = [...elenco];
   if (!files.length) return;

@@ -1,6 +1,6 @@
 // collegamenti.js — La fila di link utili del piede (con GitHub in fondo).
 
-import { LINK_PIEDE, LINK_GITHUB } from "./link-piede.js";
+import { LINK_PIEDE, LINK_GITHUB } from "./link.js";
 
 export const collegamenti = () => {
   const link = LINK_PIEDE.map(

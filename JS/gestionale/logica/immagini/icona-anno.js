@@ -3,7 +3,7 @@
 // Icona (favicon) dell'anno: PNG 256x256 con l'anno scritto sul colore scelto.
 
 const zlib = require("zlib");
-const { coloreInRgb } = require("../base/utilita");
+const { coloreInRgb } = require("../base/utilita/utilita");
 
 const tabellaCrc = (() => {
   const t = new Uint32Array(256);

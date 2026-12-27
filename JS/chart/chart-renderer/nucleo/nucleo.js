@@ -10,7 +10,7 @@
 // Le utilità (opzioni, canvas, distruzione, grafici multipli) sono in
 // chart-renderer/utilita.js.
 //
-// Dipendenze: chart-configs.js (window.ChartConfigs), Chart.js
+// Dipendenze: chart/configs.js (window.ChartConfigs), Chart.js
 // ============================================================
 
 class UniversalChartRenderer {
@@ -19,7 +19,7 @@ class UniversalChartRenderer {
     this.configs = window.ChartConfigs;
     if (!this.configs) {
       console.error(
-        "ChartConfigs non trovato. Includere chart-configs.js prima di questo file.",
+        "ChartConfigs non trovato. Includere chart/configs.js prima di questo file.",
       );
     }
   }

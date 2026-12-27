@@ -13,13 +13,13 @@
 //     menu/     pannello.js (il menu a tendina di tutte le pagine) + voci-menu
 //               (legge json/Menu.json), pagina-attiva, ricerca-menu, apertura
 //     piede/    piede.js + copyright, tricolore, collegamenti, link-piede
-//     classifica/ controlli-classifica.js + ricerca, ordine, intervallo-km,
+//     classifica/ classifica/controlli.js + ricerca, ordine, intervallo-km,
 //               azzera, opzioni-ordine, selettore-vista + pulsanti-vista,
 //               menu-vista-mobile, viste-classifica
 //     sito/     indice delle pagine (menu e mappa): gruppi, scopri, scansione, indice
 //     ancore/   ancore.js: un id a ogni sezione + scroll alla #ancora
 //     mappa/    il modale "Mappa del sito" (modello, schede, fili, legenda)
-//     cta/      cta-classifica.js + avvolgi-link
+//     cta/      cta/classifica.js + avvolgi-link
 //     frecce-tabelle/  frecce su/giù/sinistra/destra dentro ogni tabella
 //     scorrimento-visibile/ aiuti che mostrano dove ci sono altri dati
 //     ricerca-tabelle/ il campo "Cerca" sopra ogni tabella di dati (stagioni e statistiche)
@@ -36,8 +36,8 @@ import { registra } from "./comune/registra.js";
 import { GibBarra } from "./barra/barra.js";
 import { GibPiede } from "./piede/piede.js";
 import { GibSelettoreVista } from "./classifica/selettore-vista.js";
-import { GibCtaClassifica } from "./cta/cta-classifica.js";
-import { GibControlliClassifica } from "./classifica/controlli-classifica.js";
+import { GibCtaClassifica } from "./cta/classifica.js";
+import { GibControlliClassifica } from "./classifica/controlli.js";
 
 registra("gib-barra", GibBarra);
 registra("gib-piede", GibPiede);

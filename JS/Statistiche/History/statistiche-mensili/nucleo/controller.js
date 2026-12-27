@@ -24,7 +24,7 @@ const GTM = window.GraficoTotaleMensile;
 document.addEventListener("DOMContentLoaded", async () => {
   if (!window.chartRenderer || !window.ChartConfigs) {
     console.error(
-      "Chart system non inizializzato. Includere chart-configs.js e chart-renderer.js",
+      "Chart system non inizializzato. Includere chart/configs.js e chart-renderer.js",
     );
     return;
   }

@@ -1,0 +1,123 @@
+// chart/configs.js — Configurazione centralizzata per tutti i grafici
+// Dipendenze: js/utils.js (caricato prima in HTML)
+
+const ChartConfigs = {
+  // Alias per compatibilità con storico-mensile.js che chiama ChartConfigs.formatItalianNumber
+  formatItalianNumber: (num, forceDecimals = false) =>
+    formatItalianNumber(num, forceDecimals),
+
+  formatNumber: (value) => formatNumber(value),
+
+  // Bar
+  bar: {
+    type: "bar",
+    options: {
+      scales: {
+        y: {
+          beginAtZero: true,
+          title: { display: true, text: "Chilometri" },
+          ticks: { callback: (value) => `${formatItalianNumber(value)} km` },
+        },
+        x: { title: { display: true } },
+      },
+      plugins: {
+        tooltip: {
+          callbacks: {
+            label: (context) => {
+              const km = formatItalianNumber(context.raw);
+              const total = context.dataset.data.reduce((a, b) => a + b, 0);
+              const pct =
+                total > 0 ? formatNumber((context.raw / total) * 100) : "0";
+              return `${context.dataset.label}: ${km} km (${pct}%)`;
+            },
+          },
+        },
+      },
+    },
+  },
+
+  // Line
+  line: {
+    type: "line",
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        y: {
+          beginAtZero: true,
+          title: { display: true, text: "Chilometri" },
+          ticks: { callback: (value) => `${formatItalianNumber(value)} km` },
+        },
+        x: { title: { display: true } },
+      },
+      plugins: {
+        tooltip: {
+          callbacks: {
+            label: (context) => {
+              const km = formatItalianNumber(context.raw);
+              const total = context.dataset.data.reduce((a, b) => a + b, 0);
+              const pct =
+                total > 0 ? formatNumber((context.raw / total) * 100) : "0";
+              return `${context.dataset.label}: ${km} km (${pct}%)`;
+            },
+          },
+        },
+      },
+    },
+  },
+
+  // Pagine
+  pages: {
+    stagioni: {
+      chartType: "bar",
+      containerId: "bar-chart",
+      dataProcessor: "processSeasonData",
+    },
+    stagioniLine: {
+      chartType: "line",
+      containerId: "line-chart",
+      dataProcessor: "processSeasonData",
+    },
+    generaleStatistiche: {
+      chartType: "bar",
+      containerId: "bar-chart",
+      dataProcessor: "processGeneralStatsData",
+    },
+    generaleStatisticheLine: {
+      chartType: "line",
+      containerId: "line-chart",
+      dataProcessor: "processGeneralStatsData",
+    },
+    anni: {
+      chartType: "bar",
+      containerId: "bar-chart",
+      dataProcessor: "processYearData",
+    },
+    anniLine: {
+      chartType: "line",
+      containerId: "line-chart",
+      dataProcessor: "processYearData",
+    },
+    graficoTotale: {
+      chartType: "line",
+      containerId: "line-chart",
+      dataProcessor: "processTotalHistoryData",
+    },
+    graficoTotaleMensile: {
+      chartType: "bar",
+      containerId: "bar-chart",
+      dataProcessor: "processMonthlyHistoryData",
+    },
+    graficoTotaleMensileLine: {
+      chartType: "line",
+      containerId: "line-chart",
+      dataProcessor: "processMonthlyHistoryData",
+    },
+  },
+};
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = ChartConfigs;
+} else {
+  window.ChartConfigs = ChartConfigs;
+}

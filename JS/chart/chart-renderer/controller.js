@@ -7,7 +7,7 @@
 //   data/pagine.js         dati di stagione, statistiche generali, anno
 //   data/storico.js        dati dello storico (totale e mensile)
 //
-// Dipendenze: chart-configs.js, Chart.js, chart-renderer/nucleo.js,
+// Dipendenze: chart/configs.js, Chart.js, chart-renderer/nucleo.js,
 //             chart-renderer/data/pagine.js,
 //             chart-renderer/data/storico.js
 // ============================================================
