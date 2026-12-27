@@ -4,7 +4,11 @@
 
 const fs = require("fs");
 const { MESI, PERCORSO_STORICO_JSON } = require("../base/impostazioni");
-const { leggiJson, ordinaPeriodi, validaPeriodo } = require("../base/utilita/utilita");
+const {
+  leggiJson,
+  ordinaPeriodi,
+  validaPeriodo,
+} = require("../base/utilita/utilita");
 const { cartellaImg } = require("../immagini/foto");
 const { conTitolo } = require("../base/titolo-pagina");
 const { creaIconaAnno } = require("../immagini/icona-anno");

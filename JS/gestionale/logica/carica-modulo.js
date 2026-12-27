@@ -12,11 +12,7 @@ const cache = new Map();
 const SORGENTI = {
   "base/readme-automatico": ["raccolta-dati.js", "testo-readme.js"],
   "server/monitor": ["stato-e-scansione.js", "avvisi-e-controllo.js"],
-  "azioni/stagione": [
-    "crea.js",
-    "applica.js",
-    "copia-foto.js",
-  ],
+  "azioni/stagione": ["crea.js", "applica.js", "copia-foto.js"],
   "base/impostazioni": [
     "opzioni-avvio.js",
     "colori/css-inizio.js",
