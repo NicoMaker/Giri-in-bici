@@ -9,35 +9,136 @@ window.StoricoMensile = window.StoricoMensile || {};
 ((SM) => {
   "use strict";
 
-  SM.createConfig = (type, datasets, labels) => ({
-    type: type,
-    data: { labels: labels || ConfigMesi.elenco, datasets: datasets },
+  // Grafico scorrevole come in Statistiche Totali: asse dei km fermo e barra
+  // sotto con le frecce (grafico-scorrevole + scorrimento-visibile)
+  const disegna = (box, config, larghezza, altezza) => {
+    const riquadro = document.createElement("div");
+    riquadro.className = "grafico grafico-tutti-mesi";
+    // altezza fissa al disegno: la barra sotto non schiaccia il grafico
+    riquadro.style.height = "auto";
+    riquadro.style.minHeight = "0";
+    const scorri = document.createElement("div");
+    scorri.className = "grafico-tutti-mesi__scorri";
+    scorri.style.height = `${altezza}px`;
+    const canvas = document.createElement("canvas");
+    scorri.appendChild(canvas);
+    riquadro.appendChild(scorri);
+    box.appendChild(riquadro);
+    scorri.style.setProperty(
+      "--larghezza-mesi",
+      `${Math.max(larghezza, riquadro.clientWidth)}px`,
+    );
+    mGraficoScorrevole.prepara(riquadro);
+    return new Chart(canvas, config);
+  };
+
+  // Linea: ogni numero sta sopra il suo punto, in un'etichetta del colore
+  // dell'anno. Se due si toccano, quella piu' alta sale ancora.
+  const numeriSuiPunti = {
+    id: "numeriSuiPunti",
+    beforeDatasetsDraw(chart) {
+      chart.options.plugins.etichetteAnno.display = false;
+    },
+    afterDatasetsDraw(chart) {
+      const { ctx } = chart;
+      ctx.save();
+      ctx.font = "bold 11px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      chart.data.labels.forEach((_, mese) => {
+        const punti = chart.data.datasets
+          .map((ds, i) => ({ ds, i, valore: ds.data[mese] }))
+          .filter((p) => p.valore && chart.isDatasetVisible(p.i))
+          .map((p) => ({ ...p, punto: chart.getDatasetMeta(p.i).data[mese] }))
+          .sort((a, b) => b.punto.y - a.punto.y);
+        let libero = Infinity;
+        punti.forEach(({ ds, valore, punto }) => {
+          const y = Math.min(punto.y - 15, libero);
+          libero = y - 16;
+          const testo = formatNumber(valore);
+          const w = ctx.measureText(testo).width + 8;
+          ctx.fillStyle = ds.borderColor;
+          ctx.fillRect(punto.x - w / 2, y - 7, w, 14);
+          ctx.fillStyle = "#fff";
+          ctx.strokeStyle = "rgba(0,0,0,.55)";
+          ctx.lineWidth = 2;
+          ctx.strokeText(testo, punto.x, y);
+          ctx.fillText(testo, punto.x, y);
+        });
+      });
+      ctx.restore();
+    },
+  };
+
+  // Barre: numeri in verticale, bianchi col bordo scuro, leggibili su ogni colore
+  const numeriSulleBarre = {
+    id: "numeriSulleBarre",
+    beforeDatasetsDraw(chart) {
+      chart.options.plugins.etichetteAnno.display = false;
+    },
+    afterDatasetsDraw(chart) {
+      const { ctx } = chart;
+      ctx.save();
+      ctx.font = "bold 12px system-ui, sans-serif";
+      ctx.textBaseline = "middle";
+      ctx.lineJoin = "round";
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "rgba(0,0,0,.8)";
+      ctx.fillStyle = "#fff";
+      chart.data.datasets.forEach((ds, i) => {
+        if (!chart.isDatasetVisible(i)) return;
+        chart.getDatasetMeta(i).data.forEach((barra, mese) => {
+          const valore = ds.data[mese];
+          if (!valore) return;
+          const testo = formatNumber(valore);
+          const w = ctx.measureText(testo).width;
+          // dentro la barra in alto; se e' troppo bassa, appena sopra
+          const dentro = barra.base - barra.y >= w + 10;
+          ctx.save();
+          ctx.translate(barra.x, dentro ? barra.y + 5 : barra.y - 5);
+          ctx.rotate(-Math.PI / 2);
+          ctx.textAlign = dentro ? "right" : "left";
+          ctx.strokeText(testo, 0, 0);
+          ctx.fillText(testo, 0, 0);
+          ctx.restore();
+        });
+      });
+      ctx.restore();
+    },
+  };
+
+  // Barre o linea con tutti gli anni insieme
+  const confronto = (tipo, datasets, mesi) => ({
+    type: tipo,
+    data: {
+      labels: mesi,
+      datasets: datasets.map((ds) => ({ ...ds, data: [...ds.data] })),
+    },
     options: {
+      maintainAspectRatio: false,
+      // toccando un mese compaiono i km di tutti gli anni
+      interaction: { mode: "index", intersect: false },
       scales: {
+        // gennaio e dicembre non finiscono contro il bordo
+        x: { offset: true },
         y: {
           beginAtZero: true,
-          title: { display: true, text: "Chilometri" },
-          ticks: { callback: (value) => formatNumber(value) },
-        },
-        x: {
-          title: { display: true, text: "Mesi" },
+          grace: "15%",
+          ticks: { callback: (v) => `${formatNumber(v)} km` },
         },
       },
       plugins: {
         tooltip: {
           callbacks: {
-            label: (context) => {
-              const label = context.dataset.label || "";
-              const value = context.parsed.y;
-              return `${label}: ${formatNumber(value)}`;
-            },
+            label: (c) => `${c.dataset.label}: ${formatNumber(c.parsed.y)} km`,
           },
         },
-        // numeri sempre visibili su punti e barre, senza "km" (si capisce dagli
-        // assi); solo la riga della Media mantiene "km"
         etichetteAnno: { unita: "", forza: true },
+        // anni a sinistra: si vedono subito anche sul telefono
+        legend: { align: "start" },
       },
     },
+    plugins: [tipo === "line" ? numeriSuiPunti : numeriSulleBarre],
   });
 
   // Pagina completa: filtri, tabella e grafici. Ogni filtro ridisegna tutto
@@ -47,13 +148,8 @@ window.StoricoMensile = window.StoricoMensile || {};
     graficiDiv.innerHTML = "";
 
     const tabellaBox = document.createElement("div");
-    const canvasWrapper = document.createElement("div");
-    canvasWrapper.innerHTML = `
-      <div class="grafico"><canvas id="line-chart"></canvas></div>
-      <div class="grafico"><canvas id="bar-chart"></canvas></div>
-    `;
-    let chartLinea = null;
-    let chartBarre = null;
+    const graficiBox = document.createElement("div");
+    let grafici = [];
 
     const ridisegna = () => {
       const vista = SM.applicaFiltri(datasets, yearLabels, filtri.stato);
@@ -70,28 +166,29 @@ window.StoricoMensile = window.StoricoMensile || {};
           max: vista.max,
         }),
       );
-      for (const grafico of [chartLinea, chartBarre]) {
-        if (!grafico) continue;
-        grafico.data.labels = vista.etichetteMesi;
-        grafico.data.datasets = vista.perGrafico;
-        grafico.update();
-      }
+      grafici.forEach((g) => g.destroy());
+      mGraficoScorrevole.grafici.clear();
+      graficiBox.replaceChildren();
+      // stessa scala per tutti gli anni, cosi' le barre si confrontano
+      const massimo = Math.max(0, ...vista.perGrafico.flatMap((ds) => ds.data));
+      // telefono: barre orizzontali, i dodici mesi stanno tutti nello schermo
+      const telefono = window.matchMedia("(max-width: 700px)").matches;
+      // un grafico a barre e uno a linea, con tutti gli anni scelti
+      grafici = [
+        ["line", 1100, 700],
+        ["bar", 1500, 460],
+      ].map(([tipo, larghezza, altezza]) =>
+        disegna(
+          graficiBox,
+          confronto(tipo, vista.perGrafico, vista.etichetteMesi),
+          larghezza,
+          altezza,
+        ),
+      );
     };
 
     const filtri = SM.creaFiltri(yearLabels, ridisegna);
-    graficiDiv.append(filtri.elemento, tabellaBox, canvasWrapper);
-
-    const vista = SM.applicaFiltri(datasets, yearLabels, filtri.stato);
-    const ctxline = document.getElementById("line-chart").getContext("2d");
-    const ctxbar = document.getElementById("bar-chart").getContext("2d");
-    chartLinea = new Chart(
-      ctxline,
-      SM.createConfig("line", vista.perGrafico, vista.etichetteMesi),
-    );
-    chartBarre = new Chart(
-      ctxbar,
-      SM.createConfig("bar", vista.perGrafico, vista.etichetteMesi),
-    );
+    graficiDiv.append(filtri.elemento, tabellaBox, graficiBox);
     ridisegna();
   };
 })(window.StoricoMensile);
