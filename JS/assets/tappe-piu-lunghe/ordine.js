@@ -1,4 +1,4 @@
-// ordine.js — continua tappe-piu-lunghe.js.
+// ordine.js — continua classifica.js.
 
 window.TappePiuLunghe = window.TappePiuLunghe || {};
 

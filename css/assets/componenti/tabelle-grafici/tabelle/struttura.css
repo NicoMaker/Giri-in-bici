@@ -1,0 +1,75 @@
+/* ============================================================
+   Tabelle generiche
+   Parte del tema condiviso: assets/css/core.css
+   ============================================================ */
+
+/* ---------- 10. Tabelle ---------- */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-2);
+  -webkit-overflow-scrolling: touch;
+}
+
+table {
+  width: 100%;
+  /* "separate" (non "collapse"): con i bordi collassati la linea sotto
+     l'intestazione non segue la cella sticky e si vede lo stacco con
+     le righe che scorrono sotto. */
+  border-collapse: separate;
+  border-spacing: 0;
+  background: transparent;
+  font-family: var(--font-head);
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 0.85rem 1rem;
+  text-align: center;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(0.88rem, 1.6vw, 1rem);
+  white-space: nowrap;
+}
+
+thead th,
+tr:first-child th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  /* Sfondo pieno sotto il gradiente: le righe che passano sotto
+     l'intestazione fissa non devono mai trasparire. */
+  background-color: var(--a1);
+  background-image: linear-gradient(120deg, var(--a1), var(--a2));
+  border-bottom: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+/* Icona dentro un'intestazione di tabella (es. il traguardo): stessa
+   piastrella chiara e arrotondata gia' usata per le icone del menu
+   (.ico-tile in componenti-ui/icone.css), non piu' l'icona bianca
+   "nuda" appoggiata sul verde della testata. Cosi' l'icona resta
+   leggibile e coerente in ogni tabella del sito, non solo qui. */
+thead th img,
+tr th img {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  padding: 8px;
+  box-sizing: content-box;
+  vertical-align: middle;
+  object-fit: contain;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: var(--sh-1);
+}

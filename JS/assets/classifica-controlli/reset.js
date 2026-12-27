@@ -1,4 +1,4 @@
-// reset.js — continua classifica-controlli.js.
+// reset.js — continua barra.js.
 
 window.ClassificaControlli = window.ClassificaControlli || {};
 

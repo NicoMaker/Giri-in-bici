@@ -1,4 +1,4 @@
-// condividi.js — Il blocco "Condividi i dati" del menu, presente su ogni pagina.
+// pulsante.js — Il blocco "Condividi i dati" del menu, presente su ogni pagina.
 //
 // Quattro modi per portare fuori i dati che la pagina mostra:
 //   Condividi    foglio di condivisione del telefono/computer (WhatsApp, mail...)
@@ -10,7 +10,7 @@
 // i link Komoot sono personali. La scelta viene ricordata su questo dispositivo.
 //
 // Markup e classi: css/assets/componenti/layout/struttura/condividi.css
-// (diviso nei file: azioni.js, menu.js)
+// (diviso nei file: azioni.js, apertura.js)
 
 import { estraiPagina, haDati, leggiOriginale } from "../estrazione/estrai.js";
 

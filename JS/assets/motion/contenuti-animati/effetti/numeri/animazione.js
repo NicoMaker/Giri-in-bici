@@ -1,4 +1,4 @@
-// animazione.js — continua numeri.js.
+// animazione.js — continua conteggio.js.
 
 window.ContenutiAnimati = window.ContenutiAnimati || {};
 

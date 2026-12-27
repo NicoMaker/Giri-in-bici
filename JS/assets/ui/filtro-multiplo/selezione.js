@@ -1,4 +1,4 @@
-// selezione.js — continua filtro-multiplo.js.
+// selezione.js — continua pannello.js.
 
 window.FiltroMultiplo = window.FiltroMultiplo || {};
 

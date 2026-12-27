@@ -1,4 +1,4 @@
-// filtri.js — continua controller.js.
+// filtri.js — continua caricamento.js.
 
 // controller: passo 3 di 3
 mController.controllerParte3 = (ctx) => {

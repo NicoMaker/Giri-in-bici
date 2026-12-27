@@ -1,4 +1,4 @@
-// bici/esportazioni.js — continua bici.js.
+// bici/esportazioni.js — continua catalogo.js.
 Object.assign(module.exports, {
   elencoBici,
   salvaBici,

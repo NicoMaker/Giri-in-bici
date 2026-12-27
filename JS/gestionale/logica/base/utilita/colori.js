@@ -1,6 +1,6 @@
 "use strict";
 
-// Colori: lettura nei vari formati, validazione e conversione (usati da utilita.js).
+// Colori: lettura nei vari formati, validazione e conversione (usati da validazione.js).
 
 const { COLORI_CSS } = require("../impostazioni");
 

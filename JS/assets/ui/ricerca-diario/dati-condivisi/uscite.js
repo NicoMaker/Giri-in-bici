@@ -1,4 +1,4 @@
-// uscite.js — continua dati-condivisi.js.
+// uscite.js — continua lettura.js.
 
 window.DatiGiri = window.DatiGiri || {};
 

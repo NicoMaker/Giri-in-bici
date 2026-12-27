@@ -1,4 +1,4 @@
-// chip.js — continua filtri.js.
+// chip.js — continua pannello.js.
 
 window.StoricoMensile = window.StoricoMensile || {};
 

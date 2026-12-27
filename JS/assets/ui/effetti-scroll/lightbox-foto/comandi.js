@@ -1,4 +1,4 @@
-// comandi.js — continua lightbox-foto.js.
+// comandi.js — continua apertura.js.
 
 (() => {
   "use strict";

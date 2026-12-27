@@ -1,4 +1,4 @@
-// applicazione.js — continua filtri.js.
+// applicazione.js — continua pannello.js.
 
 window.StoricoMensile = window.StoricoMensile || {};
 

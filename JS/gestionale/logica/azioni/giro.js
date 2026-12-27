@@ -4,7 +4,7 @@
 
 const { MESI } = require("../base/impostazioni");
 const { verificaBandiere, costruisciPlace } = require("../base/luogo");
-const { leggiJson } = require("../base/utilita/utilita");
+const { leggiJson } = require("../base/utilita/validazione");
 const {
   aggiornaAnno,
   controllaCoerenza,

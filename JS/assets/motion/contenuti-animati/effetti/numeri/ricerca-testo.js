@@ -1,4 +1,4 @@
-// ricerca-testo.js — continua numeri.js.
+// ricerca-testo.js — continua conteggio.js.
 
 window.ContenutiAnimati = window.ContenutiAnimati || {};
 

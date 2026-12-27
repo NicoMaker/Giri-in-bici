@@ -1,9 +1,9 @@
-// scansione.js — Fase lenta: legge le pagine per trovare le SEZIONI e i COLLEGAMENTI.
+// sezioni-e-link.js — Fase lenta: legge le pagine per trovare le SEZIONI e i COLLEGAMENTI.
 //
 // Scarica l'HTML di ogni pagina, ne ricava titolo, sezioni (con ancora) e link ad altre
 // pagine del sito. Se trova un link a una pagina che il sito ancora non conosce
 // (per esempio una pagina nuova collegata da una esistente) la aggiunge da sola.
-// (diviso nei file: lettura-pagine.js, sito.js)
+// (diviso nei file: lettura-pagine.js, pagine.js)
 
 import { FAMIGLIE, gruppoDaPercorso } from "../gruppi.js";
 

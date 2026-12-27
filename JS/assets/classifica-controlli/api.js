@@ -1,4 +1,4 @@
-// api.js — continua classifica-controlli.js.
+// api.js — continua barra.js.
 
 window.ClassificaControlli = window.ClassificaControlli || {};
 

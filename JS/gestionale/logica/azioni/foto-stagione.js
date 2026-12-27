@@ -6,7 +6,7 @@ const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
 const { STAGIONI } = require("../base/impostazioni");
-const { leggiJson, ordinaPeriodi } = require("../base/utilita/utilita");
+const { leggiJson, ordinaPeriodi } = require("../base/utilita/validazione");
 const { cartellaImg, elencaFoto } = require("../immagini/foto");
 const { percorsoFoto, scriviGalleria } = require("./stagione");
 

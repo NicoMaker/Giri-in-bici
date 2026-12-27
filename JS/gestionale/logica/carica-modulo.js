@@ -10,7 +10,7 @@ const RADICE = __dirname;
 const RADICE_SERVER = path.join(__dirname, "..");
 const cache = new Map();
 const SORGENTI = {
-  "base/readme-automatico": ["raccolta-dati.js", "testo-readme.js"],
+  "base/readme-automatico": ["raccolta-dati.js", "testo.js"],
   "server/monitor": ["stato-e-scansione.js", "avvisi-e-controllo.js"],
   "azioni/stagione": ["crea.js", "applica.js", "copia-foto.js"],
   "base/impostazioni": [
@@ -28,7 +28,7 @@ const SORGENTI = {
   "calcoli/giri-e-statistiche": [
     "date-e-periodi.js",
     "inserimento-ordinato.js",
-    "statistiche-mensili.js",
+    "mensili.js",
   ],
   "server/api": [
     "richieste-e-caricamenti.js",
@@ -51,7 +51,7 @@ const SORGENTI = {
     "bandiere/eliminazione.js",
     "immagini/presenti.js",
     "immagini/foto-periodi.js",
-    "bici/bici.js",
+    "bici/catalogo.js",
     "bici/validazioni.js",
     "bici/salvataggio.js",
     "bici/categorie.js",
@@ -73,7 +73,7 @@ const SORGENTI = {
     "rotte/bici.js",
     "rotte/immagini.js",
     "rotte/tipi-richiesta.js",
-    "avvio.js",
+    "accensione.js",
   ],
 };
 

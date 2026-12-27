@@ -1,4 +1,4 @@
-// righe.js — continua tabella.js.
+// righe.js — continua variazioni.js.
 
 window.StoricoMensile = window.StoricoMensile || {};
 

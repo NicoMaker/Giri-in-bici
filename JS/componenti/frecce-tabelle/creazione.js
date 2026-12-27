@@ -1,4 +1,4 @@
-// creazione.js — continua frecce-tabelle.js.
+// creazione.js — continua installazione.js.
 
 import { mFrecceTabelle } from "./stato.js";
 

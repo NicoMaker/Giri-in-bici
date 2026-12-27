@@ -1,4 +1,4 @@
-// tastiera.js — continua frecce-tabelle.js.
+// tastiera.js — continua installazione.js.
 
 import { mFrecceTabelle } from "./stato.js";
 

@@ -1,4 +1,4 @@
-// totali.js — continua tabella.js.
+// totali.js — continua variazioni.js.
 
 window.StoricoMensile = window.StoricoMensile || {};
 

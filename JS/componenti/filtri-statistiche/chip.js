@@ -1,4 +1,4 @@
-// chip.js — continua filtri-statistiche.js.
+// chip.js — continua pannello.js.
 
 // crea: passo 2 di 3
 mFiltriStatistiche.creaParte2 = (ctx, dati) => {

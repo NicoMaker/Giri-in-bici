@@ -1,4 +1,4 @@
-// bici/caricamento.js — continua bici.js.
+// bici/caricamento.js — continua stato.js.
 const baNodoBici = (b) =>
   el(
     "article",

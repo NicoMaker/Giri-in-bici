@@ -1,4 +1,4 @@
-// barra.js — continua filtri-statistiche.js.
+// barra.js — continua pannello.js.
 
 // crea: passo 3 di 3
 mFiltriStatistiche.creaParte3 = (ctx, dati) => {

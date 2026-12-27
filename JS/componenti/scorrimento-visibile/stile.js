@@ -1,4 +1,4 @@
-// stile.js — L'aspetto degli aiuti di scorrimento-visibile.js.
+// stile.js — L'aspetto degli aiuti di indicatori.js.
 
 export const STILE = `
 .sv-area{position:relative;min-width:0}

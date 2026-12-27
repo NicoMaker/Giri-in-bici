@@ -1,4 +1,4 @@
-// frecce-tabelle.js — Frecce dentro ogni tabella: su/giù e sinistra/destra.
+// installazione.js — Frecce dentro ogni tabella: su/giù e sinistra/destra.
 //
 //   I pulsanti ◀ ▲ ▼ ▶ nell'intestazione della tabella (e le frecce ← ↑ ↓ →
 //   della tastiera) spostano la cella evidenziata: ▲ ▼ cambiano riga, ◀ ▶

@@ -1,4 +1,4 @@
-// periodi.js — continua stagioni.js.
+// periodi.js — continua somma-km.js.
 
 window.ClassificaMesi = window.ClassificaMesi || {};
 

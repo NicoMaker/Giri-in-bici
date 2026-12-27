@@ -1,0 +1,3 @@
+/* indice.css — indice: i file sono in animazioni/ (uno per funzionalità, in ordine di cascata). */
+@import url("sequenze/sequenza-apertura.css");
+@import url("sequenze/comparsa-allo-scroll.css");

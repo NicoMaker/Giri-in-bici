@@ -1,4 +1,4 @@
-// bici-categorie.js — continua bici.js.
+// bici-categorie.js — continua stato.js.
 const baNodoCategoria = (c) => {
   const immagini = baDati.intestazioni[c.id] || [];
   const aggiungi = el("input", {

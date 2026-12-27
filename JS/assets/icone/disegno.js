@@ -1,4 +1,4 @@
-// disegno.js — continua icone.js.
+// disegno.js — continua catalogo.js.
 
 (() => {
   "use strict";

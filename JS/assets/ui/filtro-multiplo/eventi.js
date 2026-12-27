@@ -1,4 +1,4 @@
-// eventi.js — continua filtro-multiplo.js.
+// eventi.js — continua pannello.js.
 
 window.FiltroMultiplo = window.FiltroMultiplo || {};
 
