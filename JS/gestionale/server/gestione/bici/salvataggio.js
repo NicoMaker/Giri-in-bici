@@ -1,4 +1,4 @@
-// bici/salvataggio.js — continua bici.js.
+// bici/salvataggio.js — continua catalogo.js.
 // ---------- bici ----------
 const salvaBici = (d) => {
   d = d || {};

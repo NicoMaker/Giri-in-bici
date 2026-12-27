@@ -1,4 +1,4 @@
-// immagini/categorie.js — continua immagini.js.
+// immagini/categorie.js — continua stato.js.
 // ---------- immagini d'intestazione delle categorie ----------
 const imDisegnaCategorie = () => {
   $("#im-categorie").replaceChildren(

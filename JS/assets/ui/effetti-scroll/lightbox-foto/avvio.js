@@ -1,4 +1,4 @@
-// avvio.js — continua lightbox-foto.js.
+// avvio.js — continua apertura.js.
 
 (() => {
   "use strict";

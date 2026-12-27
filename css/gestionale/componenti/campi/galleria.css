@@ -1,0 +1,74 @@
+.gi-voce.scelta .gi-scegli::after {
+  content: "✓";
+  position: absolute;
+  right: 4px;
+  bottom: 24px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accento);
+  color: var(--accento-testo);
+  font-size: 0.8rem;
+}
+.gi-elimina {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+.gi-elimina .ico {
+  width: 15px;
+  height: 15px;
+}
+.gi-elimina:hover,
+.gi-elimina.conferma {
+  background: var(--errore);
+}
+.gi-elimina:focus-visible {
+  outline: 3px solid var(--anello);
+}
+.gi-voce:has(.gi-elimina.conferma) .gi-tag {
+  display: none;
+}
+.avatar-presenti {
+  margin-top: 12px;
+}
+.gi-scegli:disabled {
+  cursor: default;
+  border-color: var(--bordo);
+}
+.gi-scegli:disabled img {
+  opacity: 0.8;
+}
+
+/* campo "scegli file": stesso stile della zona di caricamento */
+input[type="file"] {
+  width: 100%;
+  padding: 8px;
+  border: 2px dashed color-mix(in srgb, var(--accento-2) 40%, var(--bordo));
+  border-radius: var(--r-m);
+  background: color-mix(in srgb, var(--accento-2) 5%, var(--carta));
+  color: var(--testo-2);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+input[type="file"]:hover {
+  border-color: var(--accento-2);
+  background: color-mix(in srgb, var(--accento-2) 10%, var(--carta));
+}

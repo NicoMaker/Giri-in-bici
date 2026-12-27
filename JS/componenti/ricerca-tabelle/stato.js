@@ -1,3 +1,3 @@
-// stato.js — Spazio condiviso fra le parti di ricerca-tabelle.js.
+// stato.js — Spazio condiviso fra le parti di campo.js.
 
 export const mRicercaTabelle = {};

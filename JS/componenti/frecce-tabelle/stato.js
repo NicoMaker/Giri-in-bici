@@ -1,3 +1,3 @@
-// stato.js — Spazio condiviso fra le parti di frecce-tabelle.js.
+// stato.js — Spazio condiviso fra le parti di installazione.js.
 
 export const mFrecceTabelle = {};

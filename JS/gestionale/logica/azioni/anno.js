@@ -8,7 +8,7 @@ const {
   leggiJson,
   ordinaPeriodi,
   validaPeriodo,
-} = require("../base/utilita/utilita");
+} = require("../base/utilita/validazione");
 const { cartellaImg } = require("../immagini/foto");
 const { conTitolo } = require("../base/titolo-pagina");
 const { creaIconaAnno } = require("../immagini/icona-anno");

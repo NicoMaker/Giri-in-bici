@@ -1,4 +1,4 @@
-// finestra.js — continua lightbox-foto.js.
+// finestra.js — continua apertura.js.
 
 (() => {
   "use strict";

@@ -8,7 +8,7 @@ const {
   PERCORSO_STORICO_JSON,
   STAGIONI,
 } = require("../base/impostazioni");
-const { leggiJson, ordinaPeriodi } = require("../base/utilita/utilita");
+const { leggiJson, ordinaPeriodi } = require("../base/utilita/validazione");
 
 const testoLuogo = (place) =>
   String(place)

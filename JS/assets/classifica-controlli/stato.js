@@ -1,4 +1,4 @@
-// stato.js — continua classifica-controlli.js.
+// stato.js — continua barra.js.
 
 window.ClassificaControlli = window.ClassificaControlli || {};
 

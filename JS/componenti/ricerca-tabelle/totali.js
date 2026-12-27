@@ -1,4 +1,4 @@
-// ricerca-tabelle.js — Un campo "Cerca" sopra ogni tabella di dati del sito
+// campo.js — Un campo "Cerca" sopra ogni tabella di dati del sito
 // (uscite di ogni stagione, statistiche per anno, mensili, totali, storico).
 //
 // Funziona da solo: le tabelle si riempiono dopo il caricamento dei JSON, quindi

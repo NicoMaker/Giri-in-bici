@@ -1,4 +1,4 @@
-// avvio.js — continua ricerca-tabelle.js.
+// avvio.js — continua campo.js.
 
 import { mRicercaTabelle } from "./stato.js";
 

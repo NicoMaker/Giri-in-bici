@@ -16,14 +16,14 @@
 @import url("componenti/base/token.css"); /* Variabili di progetto: colori, tipi, spazi, ombre, misure */
 @import url("componenti/base/reset.css"); /* Azzeramento degli stili del browser e impostazioni di base */
 @import url("componenti/base/tipografia.css"); /* Titoli, paragrafi, testo di servizio */
-@import url("componenti/layout/struttura/layout.css"); /* Contenitore centrale e spaziature delle sezioni */
+@import url("componenti/layout/struttura/contenitore.css"); /* Contenitore centrale e spaziature delle sezioni */
 @import url("componenti/layout/struttura/barra.css"); /* Barra di navigazione in alto */
 @import url("componenti/layout/sezioni/hero.css"); /* Intestazione grande di apertura pagina */
-@import url("componenti/componenti-ui/contenuti/card-statistiche.css"); /* Riquadri .colore con i numeri riepilogativi */
-@import url("componenti/componenti-ui/navigazione/griglia-periodi.css"); /* Griglia degli anni e dei periodi */
-@import url("componenti/componenti-ui/navigazione/paginazione.css"); /* Navigazione fra le pagine */
-@import url("componenti/tabelle-grafici/tabelle/tabelle.css"); /* Tabelle generiche */
-@import url("componenti/tabelle-grafici/tabella-storico.css"); /* Tabella dello storico mensile */
+@import url("componenti/ui/contenuti/card-statistiche.css"); /* Riquadri .colore con i numeri riepilogativi */
+@import url("componenti/ui/navigazione/griglia-periodi.css"); /* Griglia degli anni e dei periodi */
+@import url("componenti/ui/navigazione/paginazione.css"); /* Navigazione fra le pagine */
+@import url("componenti/tabelle-grafici/tabelle/indice.css"); /* Tabelle generiche */
+@import url("componenti/tabelle-grafici/storico.css"); /* Tabella dello storico mensile */
 @import url("componenti/tabelle-grafici/grafici.css"); /* Riquadri dei grafici Chart.js */
 @import url("componenti/tabelle-grafici/tabelle/a-colpo.css"); /* Intestazioni fisse e tabelle a colpo d'occhio */
 @import url("componenti/media/galleria.css"); /* Galleria fotografica dei periodi */
@@ -32,16 +32,16 @@
 @import url("componenti/layout/struttura/condividi.css"); /* Condividi i dati: blocco nel menu e avviso */
 @import url("componenti/layout/struttura/mappa-sito.css"); /* Mappa del sito: pulsante e modale */
 @import url("componenti/layout/struttura/ancore.css"); /* Ancore alle sezioni e lampo di arrivo */
-@import url("componenti/componenti-ui/navigazione/icone.css"); /* Icone a tratto disegnate da icone.js */
-@import url("componenti/componenti-ui/contenuti/stagioni.css"); /* Scorciatoie e schede delle stagioni */
-@import url("componenti/componenti-ui/contenuti/bici-contatti.css"); /* Catalogo bici, contatti, blocchi della home */
+@import url("componenti/ui/navigazione/icone.css"); /* Icone a tratto disegnate da icone.js */
+@import url("componenti/ui/contenuti/stagioni.css"); /* Scorciatoie e schede delle stagioni */
+@import url("componenti/ui/contenuti/bici-contatti.css"); /* Catalogo bici, contatti, blocchi della home */
 @import url("componenti/layout/sezioni/footer.css"); /* Piè di pagina */
 @import url("componenti/interazioni/effetti/rivelazione.css"); /* Blocchi che compaiono allo scroll (.reveal) */
 @import url("componenti/interazioni/impostazioni/responsive.css"); /* Adattamenti generali per schermi piccoli */
 @import url("componenti/interazioni/impostazioni/preferenze.css"); /* Movimento ridotto e stampa */
 @import url("componenti/animazioni/dettagli/rifiniture.css"); /* Ritocchi trasversali e fotogrammi delle animazioni */
-@import url("componenti/animazioni/base/animazioni.css"); /* Sequenza di apertura, entrata delle card, segnaposto */
-@import url("componenti/interazioni/barre/barra-lettura.css"); /* Barra di avanzamento della lettura */
+@import url("componenti/animazioni/base/indice.css"); /* Sequenza di apertura, entrata delle card, segnaposto */
+@import url("componenti/interazioni/barre/lettura.css"); /* Barra di avanzamento della lettura */
 @import url("componenti/interazioni/barre/torna-su.css"); /* Pulsante torna su */
 @import url("componenti/interazioni/effetti/micro.css"); /* Reazioni al passaggio del mouse e al tocco */
 @import url("componenti/animazioni/dettagli/preferenze.css"); /* Spegne le animazioni se l'utente le ha disattivate */

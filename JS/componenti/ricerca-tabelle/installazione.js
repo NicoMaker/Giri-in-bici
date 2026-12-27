@@ -1,4 +1,4 @@
-// installazione.js — continua ricerca-tabelle.js.
+// installazione.js — continua campo.js.
 
 import { mRicercaTabelle } from "./stato.js";
 

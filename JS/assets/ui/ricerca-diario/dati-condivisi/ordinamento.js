@@ -1,4 +1,4 @@
-// ordinamento.js — continua dati-condivisi.js.
+// ordinamento.js — continua lettura.js.
 
 window.DatiGiri = window.DatiGiri || {};
 

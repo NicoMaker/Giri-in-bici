@@ -1,4 +1,4 @@
-// etichette.js — continua dati-condivisi.js.
+// etichette.js — continua lettura.js.
 
 window.DatiGiri = window.DatiGiri || {};
 

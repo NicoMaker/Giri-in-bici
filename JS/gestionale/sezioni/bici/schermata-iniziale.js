@@ -1,4 +1,4 @@
-// bici/schermata-iniziale.js — continua bici.js.
+// bici/schermata-iniziale.js — continua stato.js.
 // ---------- schermata iniziale ----------
 const baDisegnaHome = () => {
   const box = $("#ba-home");

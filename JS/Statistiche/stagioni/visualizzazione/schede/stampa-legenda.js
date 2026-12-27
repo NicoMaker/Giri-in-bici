@@ -1,4 +1,4 @@
-// stampa-legenda.js — continua schede.js.
+// stampa-legenda.js — continua riepilogo.js.
 
 window.Stagioni = window.Stagioni || {};
 

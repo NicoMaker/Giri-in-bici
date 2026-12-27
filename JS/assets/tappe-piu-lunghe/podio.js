@@ -1,4 +1,4 @@
-// podio.js — continua tappe-piu-lunghe.js.
+// podio.js — continua classifica.js.
 
 window.TappePiuLunghe = window.TappePiuLunghe || {};
 

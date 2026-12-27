@@ -1,4 +1,4 @@
-// formati.js — Trasforma i dati della pagina in testo, CSV o JSON.
+// conversione.js — Trasforma i dati della pagina in testo, CSV o JSON.
 //
 // Il parametro `conLink` decide se i collegamenti ai percorsi (Komoot) vanno
 // inclusi: di base no, sono link personali e chi riceve i dati non sempre deve averli.

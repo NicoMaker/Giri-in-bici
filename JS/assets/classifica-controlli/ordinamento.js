@@ -1,4 +1,4 @@
-// ordinamento.js — continua classifica-controlli.js.
+// ordinamento.js — continua barra.js.
 
 window.ClassificaControlli = window.ClassificaControlli || {};
 

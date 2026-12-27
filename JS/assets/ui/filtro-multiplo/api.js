@@ -1,4 +1,4 @@
-// api.js — continua filtro-multiplo.js.
+// api.js — continua pannello.js.
 
 window.FiltroMultiplo = window.FiltroMultiplo || {};
 

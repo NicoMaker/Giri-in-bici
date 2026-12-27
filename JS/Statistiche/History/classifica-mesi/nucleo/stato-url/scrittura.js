@@ -1,4 +1,4 @@
-// scrittura.js — continua stato-url.js.
+// scrittura.js — continua lettura.js.
 
 window.ClassificaMesi = window.ClassificaMesi || {};
 

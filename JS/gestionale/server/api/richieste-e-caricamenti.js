@@ -24,7 +24,7 @@ const {
   validaColore,
   coloreInHex,
   validaPeriodo,
-} = require("../../logica/base/utilita/utilita");
+} = require("../../logica/base/utilita/validazione");
 const { applicaAnno } = require("../../logica/azioni/anno");
 const { applicaFoto } = require("../../logica/azioni/foto-stagione");
 const { applicaGiro } = require("../../logica/azioni/giro");

@@ -1,4 +1,4 @@
-// bici/validazioni.js — continua bici.js.
+// bici/validazioni.js — continua catalogo.js.
 const biciDecodificaFile = (f) => {
   if (!f || typeof f.base64 !== "string" || !f.base64)
     throw new Error("Immagine mancante: scegli un file.");

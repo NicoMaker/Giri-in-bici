@@ -1,4 +1,4 @@
-// json-nomi.js — continua formati.js.
+// json-nomi.js — continua conversione.js.
 
 import { mFormati } from "./stato.js";
 

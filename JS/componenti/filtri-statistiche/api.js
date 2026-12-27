@@ -1,7 +1,7 @@
-// api.js — continua filtri-statistiche.js.
+// api.js — continua pannello.js.
 
 // ============================================================
-// filtri-statistiche.js — Barra di filtri condivisa dalle pagine delle statistiche
+// pannello.js — Barra di filtri condivisa dalle pagine delle statistiche
 // (Anni, Statistiche totali, Statistiche mensili).
 //
 // Si scelgono uno o più anni, uno o più mesi e un intervallo di km; ogni cambio chiama

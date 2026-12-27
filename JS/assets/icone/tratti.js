@@ -1,4 +1,4 @@
-// tratti.js — continua icone.js: il resto dei tracciati delle icone.
+// tratti.js — continua catalogo.js: il resto dei tracciati delle icone.
 
 (() => {
   "use strict";

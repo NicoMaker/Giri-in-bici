@@ -1,4 +1,4 @@
-// struttura.js — continua filtro-multiplo.js.
+// struttura.js — continua pannello.js.
 
 window.FiltroMultiplo = window.FiltroMultiplo || {};
 
