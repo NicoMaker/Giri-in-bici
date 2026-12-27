@@ -43,12 +43,15 @@ if (target === "gestionale") {
   });
 
   webServer.listen(WEB_PORT, () => {
-    mostraAvviso("Sito", WEB_PORT);
     if (!soloSito) console.log(`Server dati su ${DATA_URL}`);
     console.log(`App web su ${WEB_URL}`);
     const urls = openBoth ? [DATA_URL, WEB_URL] : WEB_URL;
-    if (soloSito) openUrls(urls);
-    else waitForDataPortAndOpen(DATA_URL, urls);
+    // Con il gestionale acceso il riquadro del sito esce per ultimo, in fondo.
+    const pronto = () => mostraAvviso("Sito", WEB_PORT);
+    if (soloSito) {
+      pronto();
+      openUrls(urls);
+    } else waitForDataPortAndOpen(DATA_URL, urls, 30, pronto);
   });
 }
 
