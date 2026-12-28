@@ -86,6 +86,7 @@ Se preferisci non usare il server, tutto si può fare modificando direttamente i
 1. **Aggiorna il file JSON per la stagione Autunno - Inverno 2026-2027**
    - **Percorso:** [`json/Autunno_Inverno/Periodi/2026-2027.json`](json/Autunno_Inverno/Periodi/2026-2027.json)
    - Aggiungi i dettagli delle corse seguendo lo stesso schema delle altre corse.
+   - **Foto:** [`json/Autunno_Inverno/Foto/2026-2027.json`](json/Autunno_Inverno/Foto/2026-2027.json)
 
 ### Statistiche
 

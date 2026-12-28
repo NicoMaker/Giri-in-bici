@@ -13,6 +13,9 @@ const raccogliDati = (oggi = new Date()) => {
     Object.hasOwn(statistiche.data, MESI[mese])
       ? Number(statistiche.data[MESI[mese]])
       : null;
+  const fotoStagione = corrente
+    ? corrente.file.replace("/Periodi/", "/Foto/")
+    : null;
   return {
     anno,
     nomeMese: MESI[mese],
@@ -24,6 +27,7 @@ const raccogliDati = (oggi = new Date()) => {
     esisteAnno: Boolean(statistiche),
     kmMeseStatistiche: kmStat,
     corseAnno: statistiche ? Number(statistiche.numberOfRaces) : null,
+    fotoStagione,
   };
 };
 
@@ -35,6 +39,7 @@ const sezione = (d) => {
       `1. **Aggiorna il file JSON per la stagione ${d.nomeStagione} ${d.corrente.periodo}**`,
       `   - **Percorso:** [\`${d.corrente.file}\`](${d.corrente.file})`,
       "   - Aggiungi i dettagli delle corse seguendo lo stesso schema delle altre corse.",
+      `   - **Foto:** [\`${d.fotoStagione}\`](${d.fotoStagione})`,
     );
   } else {
     righe.push(
