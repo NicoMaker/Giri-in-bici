@@ -8,7 +8,7 @@
 //
 // Nell'HTML non si scrive nulla: un elemento con data-testo="..." viene riempito
 // qui sotto, e a un link con data-link="..." vengono aggiunti stagione/anno.
-// Va importato per PRIMO da componenti/index.js: gli altri script leggono
+// Va importato per PRIMO da componenti/principale.js: gli altri script leggono
 // window.Pagina e trovano i testi già completi.
 
 (() => {

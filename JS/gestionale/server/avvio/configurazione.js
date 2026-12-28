@@ -8,11 +8,11 @@ const {
   argomenti,
   opzione,
 } = require("../../logica/base/impostazioni");
-const api = require("../api");
-const gestione = require("../gestione");
-const statistiche = require("../statistiche");
-const risorse = require("../risorse");
-const monitor = require("../monitor");
+const api = require("../api/principale");
+const gestione = require("../gestione/principale");
+const statistiche = require("../statistiche/principale");
+const risorse = require("../risorse/principale");
+const monitor = require("../monitor/principale");
 const WEB = path.join(__dirname, "..", "..", "..", "..", "gestionale");
 const FILE_STATICI = {
   "/": ["index.html", "text/html; charset=utf-8"],

@@ -9,7 +9,7 @@
  *   interfaccia è nascosta e sostituita dal selettore IT/EN.
  * - Non traduce marchio, contatti, codici e percorsi (vedi config.js).
  *
- * Caricato da componenti/index.js, quindi presente in ogni pagina.
+ * Caricato da componenti/principale.js, quindi presente in ogni pagina.
  *
  *   config.js    costanti e liste
  *   storage.js   preferenza (localStorage)

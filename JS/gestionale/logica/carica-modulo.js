@@ -86,11 +86,11 @@ const caricaModulo = (nome) => {
 
   const base = nome.startsWith("server/") ? RADICE_SERVER : RADICE;
   const cartella = path.join(base, nome);
-  // Il file "facciata" è <nome>.js accanto alla cartella oppure <nome>/index.js dentro di essa.
+  // Il file "facciata" è <nome>.js accanto alla cartella oppure <nome>/principale.js dentro di essa.
   const accanto = path.join(base, `${nome}.js`);
   const file = fs.existsSync(accanto)
     ? accanto
-    : path.join(cartella, "index.js");
+    : path.join(cartella, "principale.js");
   const sorgenti = elenco.map((nomeFile) => path.join(cartella, nomeFile));
   const mancante = sorgenti.find((sorgente) => !fs.existsSync(sorgente));
   if (mancante) throw new Error(`Sorgente mancante: ${mancante}.`);
