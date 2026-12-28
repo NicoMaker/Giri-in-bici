@@ -1,7 +1,12 @@
 // apertura.js — continua pulsante.js.
 
 import { estraiPagina, haDati, leggiOriginale } from "../estrazione/estrai.js";
-import { comeTesto, comeCsv, comeJson, nomeFile } from "../formati/conversione.js";
+import {
+  comeTesto,
+  comeCsv,
+  comeJson,
+  nomeFile,
+} from "../formati/conversione.js";
 
 import { mCondividi } from "./stato.js";
 
