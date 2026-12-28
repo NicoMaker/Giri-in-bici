@@ -5,7 +5,7 @@
 //   dati.js        i dodici valori mensili di ogni anno
 //   variazioni.js  confronto mese su mese e distintivi colorati
 //   tabella.js     tabella dello storico
-//   grafici.js     riquadri e impostazioni dei grafici
+//   grafici/       riquadri e impostazioni dei grafici
 // L'ordine dei mesi arriva da History/comune/config-mesi.js
 //
 // Dati letti da json/Statistiche/History/Storico.json (anni +

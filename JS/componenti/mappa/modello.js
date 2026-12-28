@@ -33,9 +33,9 @@ export const costruisciModello = (indice) => {
       .map((hub) => ({ hub, figli: figli.get(chiave(hub.url)) || [] })),
   })).filter((c) => c.righe.length);
 
-  // Link esterni scelti per la mappa (es. "Scopri la nostra regione"):
+  // Tutti i link esterni del menu hamburger (regione, repository, account GitHub):
   // vanno nella corsia "Informazioni e link", creata se non c'è già.
-  const esterni = (indice.esterni || []).filter((x) => x.inMappa);
+  const esterni = indice.esterni || [];
   if (esterni.length && !corsie.some((c) => c.gruppo.id === "altro")) {
     corsie.push({ gruppo: GRUPPI.find((g) => g.id === "altro"), righe: [] });
   }

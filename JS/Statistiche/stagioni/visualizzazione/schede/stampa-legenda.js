@@ -99,7 +99,7 @@ window.Stagioni = window.Stagioni || {};
 
         <hr>
 
-        <p class="misuracolore">📅 Totale periodi complessivi ${formatItalianNumber(totalePeriodi)}</p>
+        <p class="misuracolore">Totale periodi complessivi ${formatItalianNumber(totalePeriodi)}</p>
       </div>`;
   };
 })(window.Stagioni);

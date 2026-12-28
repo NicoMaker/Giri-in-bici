@@ -107,7 +107,7 @@ window.Stagioni = window.Stagioni || {};
           ${prevSeason ? Variazioni.badgeVariazione(percCorse, etichetta) : ""}
         </p>
         
-        <p class="misuracolore">📅 Periodi: ${formatItalianNumber(numPeriods)}</p>
+        <p class="misuracolore">Periodi: ${formatItalianNumber(numPeriods)}</p>
         <p class="misuracolore">km medi per periodo ${formatNumber(avgKmPerPeriod)}
           ${prevSeason ? Variazioni.badgeVariazione(percKmPerPeriod, etichetta) : ""}
         </p>
