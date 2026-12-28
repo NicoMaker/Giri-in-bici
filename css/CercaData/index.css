@@ -1,0 +1,4 @@
+/* cerca-data.css — indice: i file sono in cerca-data/ (uno per funzionalità, in ordine di cascata). */
+@import url("form-ricerca.css");
+@import url("ordinamento.css");
+@import url("risultato-riga.css");
