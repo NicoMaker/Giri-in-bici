@@ -1,35 +1,6 @@
 📋 Aggiornamenti e Manutenzione
 Questa guida descrive come aggiornare i file e creare nuove stagioni e anni per mantenere il sito sempre aggiornato.
 
-## 🗂 Dove stanno i file
-
-| Cartella          | Contenuto                                                          |
-| ----------------- | ------------------------------------------------------------------ |
-| `JS/`             | JavaScript del sito                                                |
-| `JS/gestionale/`  | JavaScript del gestionale: `app/`, `sezioni/`, `avvio/`, `logica/` |
-| `css/`            | Fogli di stile del sito                                            |
-| `css/gestionale/` | Fogli di stile del gestionale                                      |
-| `gestionale/`     | Solo la pagina del gestionale (`index.html`)                       |
-| `json/`           | Dati                                                               |
-| `Img/`            | Immagini                                                           |
-
-Il server unisce i file del gestionale in `/app.js`, `/gestione.js` e `/styles.css`. Un file nuovo va aggiunto, nell'ordine giusto, all'elenco in [`JS/gestionale/server/risorse/index.js`](JS/gestionale/server/risorse/index.js).
-
-### 📊 Cartella `JS/Statistiche/`
-
-| Cartella                   | Pagina che la usa                              | Cosa contiene                                     |
-| -------------------------- | ---------------------------------------------- | ------------------------------------------------- |
-| `anni/`                    | `Statistiche/Anni/<anno>.html`                 | Tabella, medie e totali di un singolo anno        |
-| `generali/`                | `Statistiche.html`                             | Totali di tutti gli anni e schede degli anni      |
-| `stagioni/`                | `Statistiche/stagioni.html`                    | Confronto tra le stagioni, filtri e grafici       |
-| `History/classifica-mesi/` | `Statistiche/History/ClassificaMesi.html`      | Classifiche e record (mesi, anni, stagioni, giri) |
-| `History/mensili/`         | `Statistiche/History/Mensili.html` | Totali, medie e percentuali dei dodici mesi       |
-| `History/storico-mensile/` | `Statistiche/History/StoricoMensile.html`      | Storico mese per mese con variazioni e grafici    |
-| `History/totali/`          | `Statistiche/History/Totali.html`  | Tutti i km, mese per mese e anno per anno         |
-| `History/comune/`          | Le pagine di `Statistiche/History/`            | Ordine dei mesi condiviso                         |
-
-Nelle sottocartelle, di norma, `nucleo/` contiene avvio, dati e calcoli, `visualizzazione/` tabelle, riquadri e grafici.
-
 ## 🖥️ Gestionale con server (il modo più comodo)
 
 Un piccolo server locale permette di gestire tutto da una pagina web, senza modificare i file a mano: i dati si scrivono da soli nei JSON e nelle cartelle giuste.
