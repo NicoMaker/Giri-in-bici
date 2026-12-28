@@ -62,7 +62,7 @@ window.Stagioni = window.Stagioni || {};
   //
   // MODIFICA 2026-07-25: stessa estetica delle altre card
   // riepilogative del sito (.colore / .misuracolore — vedi
-  // "Tutti i chilometri" in Statistiche_Totali.html): elenco
+  // "Tutti i chilometri" in Totali.html): elenco
   // piatto di righe con separatore sottile e valore allineato a
   // destra, niente più hero/griglia/quota in stile "glass".
   // I dati restano identici, cambia solo il markup.

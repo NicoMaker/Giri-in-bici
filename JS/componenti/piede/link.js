@@ -3,8 +3,8 @@
 export const LINK_PIEDE = [
   ["/Giri.html", "Home"],
   ["/Statistiche.html", "Statistiche"],
-  ["/Bici/Bici.html", "Le nostre bici"],
-  ["/About_US/About_us.html", "Informazioni"],
+  ["/Bici/index.html", "Le nostre bici"],
+  ["/About_US/index.html", "Informazioni"],
   ["/QR_CODE/Logo.html", "QR Code"],
 ];
 

@@ -23,7 +23,7 @@ window.StatGenerali = window.StatGenerali || {};
     const totaleElement = document.getElementById("totale");
     if (totaleElement) {
       totaleElement.innerHTML = `
-        <a href="Statistiche/History/Statistiche_Totali.html">
+        <a href="Statistiche/History/Totali.html">
           <div class="colore">
             <p class="misuracolore">Totale km ${formatItalianNumber(totalekm)} <img src="/Img/Icons/traguardo.png"></p>
             <p class="misuracolore">km medi per giro ${avgkmPerRace}</p>

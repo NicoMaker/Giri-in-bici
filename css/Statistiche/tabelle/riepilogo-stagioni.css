@@ -4,7 +4,7 @@
    MODIFICA 2026-07-25: il blocco "Totali per stagione" ora usa
    lo stesso markup .colore / .misuracolore delle altre card di
    riepilogo del sito (es. "Tutti i chilometri" in
-   Statistiche_Totali.html) — stile definito in
+   Totali.html) — stile definito in
    assets/css/componenti/componenti-ui/card-statistiche.css, già importato
    globalmente da assets/core.css.
 

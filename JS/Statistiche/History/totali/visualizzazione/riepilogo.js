@@ -21,7 +21,7 @@ window.GraficoTotale = window.GraficoTotale || {};
     // null = dato non calcolabile perché i filtri nascondono parte dei mesi
     const nd = (v) => (v == null ? "n/d" : v);
     return `
-      <a href="Statistiche_Mensili.html">
+      <a href="Mensili.html">
         <div class="colore">
           <p class="misuracolore">Totale km ${formatItalianNumber(totale)} <img src="/Img/Icons/traguardo.png"></p>
           <p class="misuracolore">km medi per corsa ${kmMediPerCorsa}</p>

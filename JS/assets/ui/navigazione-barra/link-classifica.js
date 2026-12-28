@@ -91,7 +91,7 @@
     if (/\/statistiche\/stagioni\.html$/.test(p))
       return query([["vista", "stagioni"]]);
 
-    if (/\/(storicomensile|statistiche_totali)\.html$/.test(p))
+    if (/\/(storicomensile|history\/totali)\.html$/.test(p))
       return query([["vista", "record"]]);
 
     if (/\/cercadata\.html$/.test(p))
