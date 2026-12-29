@@ -24,7 +24,11 @@ const baSposta = (dati, coppie) => {
   for (const [da] of coppie) {
     const dir = path.dirname(assoluto(biciPercorso(da)));
     const base = assoluto(`${CARTELLA_IMG_BICI}/Intestazione/AI`);
-    if (path.dirname(dir) !== base && fs.existsSync(dir) && !fs.readdirSync(dir).length)
+    if (
+      path.dirname(dir) !== base &&
+      fs.existsSync(dir) &&
+      !fs.readdirSync(dir).length
+    )
       fs.rmdirSync(dir);
   }
 };
@@ -49,7 +53,10 @@ const cartellaIntestazioneBici = (d) => {
   const dentro = biciElencoFile().filter((u) => u.startsWith(prefisso));
   if (d.azione === "rinomina") {
     if (!a) throw new Error("Scrivi il nuovo nome.");
-    baSposta(dati, dentro.map((u) => [u, `${radice}${a}/${u.slice(prefisso.length)}`]));
+    baSposta(
+      dati,
+      dentro.map((u) => [u, `${radice}${a}/${u.slice(prefisso.length)}`]),
+    );
     return { ok: true, messaggio: "Cartella rinominata." };
   }
   if (d.azione !== "elimina") throw new Error("Azione non valida.");
