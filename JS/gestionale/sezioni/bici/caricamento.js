@@ -31,6 +31,9 @@ const baNodoBici = (b) =>
         b.immagineEsiste
           ? baBottone("edit", "Nome e percorso", () => baRinomina(b.immagine))
           : null,
+        b.immagineEsiste
+          ? baBottone("edit", "Solo nome", () => baRinomina(b.immagine, true))
+          : null,
       ),
     ),
   );

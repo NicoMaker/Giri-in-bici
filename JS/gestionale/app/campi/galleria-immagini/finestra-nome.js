@@ -8,6 +8,10 @@ const chiediNome = ({
   immagine,
   dove,
   salva,
+  etichetta = "Nuovo nome",
+  // per un percorso preimpostato: si continua a scrivere in fondo, senza sostituirlo
+  inFondo = false,
+  conferma,
   // facoltativi: fanno comparire il campo "Cartella" per spostare il file
   cartella,
   cartelle = [],
@@ -72,7 +76,7 @@ const chiediNome = ({
     const si = el(
       "button",
       { class: "btn primario", type: "submit" },
-      conIcona("check", conCartella ? "Salva" : "Salva nome"),
+      conIcona("check", conferma || (conCartella ? "Salva" : "Salva nome")),
     );
     const invia = async (e) => {
       e.preventDefault();
@@ -140,7 +144,7 @@ const chiediNome = ({
                 : null,
             )
           : null,
-        el("label", { class: "etichetta", for: "fn-nome", text: "Nuovo nome" }),
+        el("label", { class: "etichetta", for: "fn-nome", text: etichetta }),
         el(
           "div",
           { class: "fn-campo" },
@@ -173,5 +177,8 @@ const chiediNome = ({
     });
     document.body.append(d);
     d.showModal();
-    campoNome.select();
+    if (inFondo) {
+      campoNome.focus();
+      campoNome.setSelectionRange(attuale.length, attuale.length);
+    } else campoNome.select();
   });

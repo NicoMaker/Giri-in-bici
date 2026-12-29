@@ -67,6 +67,10 @@ const imCaricaFoto = async () => {
                 if (await rinominaImmaginePresente(`${r.cartella}/${f.file}`))
                   imCaricaFoto();
               }),
+              baBottone("edit", "Solo nome", async () => {
+                const rel = `${r.cartella}/${f.file}`;
+                if (await rinominaImmaginePresente(rel, true)) imCaricaFoto();
+              }),
               f.inGalleria
                 ? baBottone("image", "Scegli tra le presenti", () =>
                     usaPresenteAlPosto(

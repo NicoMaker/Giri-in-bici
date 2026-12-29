@@ -1,5 +1,6 @@
 // Finestra "Cartelle": crea cartelle in Img e cambia loro il nome.
-const apriCartelle = (dopo) => {
+// qui: la cartella che si sta guardando, proposta come punto di partenza
+const apriCartelle = (dopo, qui = "Img") => {
   const lista = el("div", { class: "fc-lista" });
   let modificato = false;
   const carica = async () => {
@@ -14,6 +15,19 @@ const apriCartelle = (dopo) => {
     modificato = true;
     carica();
   };
+  // il percorso è preimpostato sulla cartella di partenza, ma si può cambiare tutto
+  const crea = (partenza) =>
+    chiedi({
+      titolo: "Nuova cartella",
+      attuale: `${partenza}/`,
+      etichetta: "Percorso della nuova cartella",
+      inFondo: true,
+      conferma: "Crea cartella",
+      salva: (percorso) =>
+        api("/api/gestione/immagini/cartella-crea", {
+          cartella: percorso.replace(/\/+$/, ""),
+        }),
+    });
   const riga = ({ percorso, bloccata }) =>
     el(
       "div",
@@ -24,16 +38,7 @@ const apriCartelle = (dopo) => {
         class: "btn",
         text: "+ Dentro",
         title: `Nuova cartella dentro ${percorso}`,
-        onclick: () =>
-          chiedi({
-            titolo: "Nuova cartella",
-            attuale: "",
-            dove: `${percorso}/`,
-            salva: (nome) =>
-              api("/api/gestione/immagini/cartella-crea", {
-                cartella: `${percorso}/${nome}`,
-              }),
-          }),
+        onclick: () => crea(percorso),
       }),
       el("button", {
         type: "button",
@@ -74,6 +79,12 @@ const apriCartelle = (dopo) => {
         ico("close"),
       ),
     ),
+    el("button", {
+      type: "button",
+      class: "btn primario",
+      text: `+ Nuova cartella in ${qui}`,
+      onclick: () => crea(qui),
+    }),
     lista,
   );
   d.addEventListener("close", () => {

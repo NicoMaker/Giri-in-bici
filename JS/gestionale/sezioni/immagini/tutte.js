@@ -70,6 +70,9 @@
       azione("Nome e percorso", async () => {
         if (await rinominaImmaginePresente(rel)) carica();
       }),
+      azione("Solo nome", async () => {
+        if (await rinominaImmaginePresente(rel, true)) carica();
+      }),
       azione("Carica nuova immagine", () => campo.click()),
       azione("Scegli tra le presenti", () => usaPresenteAlPosto(rel, carica)),
       el("button", {
@@ -103,7 +106,11 @@
       type: "button",
       class: "btn",
       text: "Cartelle: crea o rinomina",
-      onclick: () => apriCartelle(carica),
+      onclick: () =>
+        apriCartelle(
+          carica,
+          ["Img", gruppo.value, sotto.value].filter(Boolean).join("/"),
+        ),
     }),
   );
   gruppo.addEventListener("change", disegna);

@@ -111,6 +111,7 @@ const baMiniatura = (c, im, i, totale) =>
       baBottone("image", "Scegli presente", () => baCambiaConPresente(c, im)),
       baBottone("upload", "Carica nuova", () => baCambiaConNuova(c, im)),
       baBottone("edit", "Nome e percorso", () => baRinomina(im.url)),
+      baBottone("edit", "Solo nome", () => baRinomina(im.url, true)),
     ),
   );
 const baSposta = (c, im, direzione) =>

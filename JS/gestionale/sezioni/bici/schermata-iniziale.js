@@ -72,6 +72,11 @@ const baDisegnaHome = () => {
                 baRinomina(baDati.home.url),
               )
             : null,
+          baDati.home && baDati.home.url
+            ? baBottone("edit", "Solo nome", () =>
+                baRinomina(baDati.home.url, true),
+              )
+            : null,
           stato,
         ),
         el(

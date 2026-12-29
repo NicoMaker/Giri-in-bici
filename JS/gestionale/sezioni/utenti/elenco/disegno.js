@@ -119,6 +119,13 @@ const disegnaUtenti = () => {
                       await dopoModifica();
                   })
                 : null,
+              u.avatar && !u.avatarMancante
+                ? baBottone("edit", "Solo nome", async () => {
+                    const rel = `Img/About_US/${u.avatar}`;
+                    if (await rinominaImmaginePresente(rel, true))
+                      await dopoModifica();
+                  })
+                : null,
             ),
           );
         })

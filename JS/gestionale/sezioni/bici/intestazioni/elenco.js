@@ -127,8 +127,8 @@ const baScegliUrl = async (multiplo, escludi = []) => {
   });
   return scelte.map((f) => `/Img/${f}`);
 };
-const baRinomina = async (url) => {
-  if (await rinominaImmaginePresente(url.slice(1))) {
+const baRinomina = async (url, soloNome) => {
+  if (await rinominaImmaginePresente(url.slice(1), soloNome)) {
     baVersione = Date.now();
     await baCarica();
   }

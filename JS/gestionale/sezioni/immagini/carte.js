@@ -40,6 +40,9 @@ const imCarta = (f) =>
         },
         "Nome e percorso",
       ),
+      baBottone("edit", "Solo nome", async () => {
+        if (await rinominaImmaginePresente(f.rel, true)) imCarica();
+      }),
       el(
         "button",
         {
