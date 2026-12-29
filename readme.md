@@ -102,9 +102,9 @@ Nelle pagine delle stagioni e degli anni non si scrivono anno, periodo, stagione
 
 | Pagina                           | Dati letti                                    | Icona                                      |
 | -------------------------------- | --------------------------------------------- | ------------------------------------------ |
-| `Estate.html`                    | `json/Estate/generale.json`                   | `Img/Copertine/Estate.jpg`                           |
-| `Estate/2025.html`               | `json/Estate/Periodi/2025.json`               | `Img/Copertine/Estate.jpg`                           |
-| `Autunno_Inverno/2025-2026.html` | `json/Autunno_Inverno/Periodi/2025-2026.json` | `Img/Copertine/Autunno_Inverno.jpg`                  |
+| `Estate.html`                    | `json/Estate/generale.json`                   | `Img/Copertine/Estate.jpg`                 |
+| `Estate/2025.html`               | `json/Estate/Periodi/2025.json`               | `Img/Copertine/Estate.jpg`                 |
+| `Autunno_Inverno/2025-2026.html` | `json/Autunno_Inverno/Periodi/2025-2026.json` | `Img/Copertine/Autunno_Inverno.jpg`        |
 | `Statistiche/Anni/2025.html`     | `json/Statistiche/anni/2025.json`             | `Img/Statistiche/Anni/2025.jpg` (o `.png`) |
 
 Primavera funziona come Estate. Nell'HTML, un elemento con `data-testo="..."` viene riempito dallo script, e un link con `data-link="..."` riceve stagione e anno. Il nome del file è quindi obbligatorio: anno (`2027`) oppure biennio per Autunno - Inverno (`2027-2028`).
