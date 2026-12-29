@@ -30,6 +30,7 @@ module.exports = {
     "bici/categorie.js",
     "bici/intestazioni/elenco.js",
     "bici/intestazioni/azioni-immagini.js",
+    "bici/intestazioni/cartelle.js",
     "bici/caricamento.js",
     "bici/anteprima.js",
     "bici/finestra.js",
