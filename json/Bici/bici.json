@@ -17,26 +17,26 @@
   "intestazioni": {
     "home": "/Img/Bici/Intestazione/madonnina_Bici.jpg",
     "mtb": [
-      "/Img/Bici/Intestazione/AI/MTB/MarioMTB.jpeg",
-      "/Img/Bici/Intestazione/AI/MTB/SonicMTB.jpg",
-      "/Img/Bici/Intestazione/AI/MTB/MarioSonicMTB.jpg",
-      "/Img/Bici/Intestazione/AI/MTB/Sonichu01.jpg",
-      "/Img/Bici/Intestazione/AI/MTB/Sonichu02.jpg",
-      "/Img/Bici/Intestazione/AI/MTB/Sonichu03.jpg"
+      "/Img/Bici/Intestazione/AI/MTB/Mario/Principale.jpeg",
+      "/Img/Bici/Intestazione/AI/MTB/Sonic/Principale.jpg",
+      "/Img/Bici/Intestazione/AI/MTB/Insieme/MarioSonic.jpg",
+      "/Img/Bici/Intestazione/AI/MTB/Sonichu/01.jpg",
+      "/Img/Bici/Intestazione/AI/MTB/Sonichu/02.jpg",
+      "/Img/Bici/Intestazione/AI/MTB/Sonichu/03.jpg"
     ],
     "corsa": [
-      "/Img/Bici/Intestazione/AI/Corsa/SonicCorsa.jpg",
-      "/Img/Bici/Intestazione/AI/Corsa/MarioSonicCorsa.jpg",
-      "/Img/Bici/Intestazione/AI/Corsa/SonicCorsa2.jpg",
-      "/Img/Bici/Intestazione/AI/Corsa/SonicPikaku1.jpg",
-      "/Img/Bici/Intestazione/AI/Corsa/SonicPikaku2.jpg",
-      "/Img/Bici/Intestazione/AI/Corsa/SonicPikaku3.jpg",
-      "/Img/Bici/Intestazione/AI/Corsa/MarioGiro.jpg",
-      "/Img/Bici/Intestazione/AI/Corsa/Sonic.jpg",
-      "/Img/Bici/Intestazione/AI/Corsa/Sonic_GiroTour.jpg",
-      "/Img/Bici/Intestazione/AI/Corsa/SonicGiro.jpg",
-      "/Img/Bici/Intestazione/AI/Corsa/SonicTour.jpg",
-      "/Img/Bici/Intestazione/AI/Corsa/SonnicWorld.jpg"
+      "/Img/Bici/Intestazione/AI/Corsa/Sonic/Corsa.jpg",
+      "/Img/Bici/Intestazione/AI/Corsa/Insieme/MarioSonic.jpg",
+      "/Img/Bici/Intestazione/AI/Corsa/Sonic/Corsa2.jpg",
+      "/Img/Bici/Intestazione/AI/Corsa/Insieme/SonicPikaku1.jpg",
+      "/Img/Bici/Intestazione/AI/Corsa/Insieme/SonicPikaku2.jpg",
+      "/Img/Bici/Intestazione/AI/Corsa/Insieme/SonicPikaku3.jpg",
+      "/Img/Bici/Intestazione/AI/Corsa/Mario/Giro.jpg",
+      "/Img/Bici/Intestazione/AI/Corsa/Sonic/Principale.jpg",
+      "/Img/Bici/Intestazione/AI/Corsa/Sonic/GiroTour.jpg",
+      "/Img/Bici/Intestazione/AI/Corsa/Sonic/Giro.jpg",
+      "/Img/Bici/Intestazione/AI/Corsa/Sonic/Tour.jpg",
+      "/Img/Bici/Intestazione/AI/Corsa/Sonic/World.jpg"
     ]
   },
   "bici": [

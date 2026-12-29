@@ -63,6 +63,7 @@ const baDisegna = () => {
   baDisegnaHome();
   baDisegnaCategorie();
   baDisegnaLista();
+  baDisegnaCartelle();
 };
 const baCarica = async () => {
   const r = await api("/api/gestione/bici");

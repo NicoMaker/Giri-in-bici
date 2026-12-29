@@ -186,7 +186,7 @@ Il plugin `JS/chart/etichette-anno/` scrive l'anno dentro fette, barre e punti, 
 
 ## 🌐 Logo e Apertura del Sito
 
-![Logo](Img/Sito/logo.jpg)
+![Logo](Img/Sito/Loghi/logo.jpg)
 
 - Link al sito: [Vai al sito](https://giri-in-bici.netlify.app/)
 

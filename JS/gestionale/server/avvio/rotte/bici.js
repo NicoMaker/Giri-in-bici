@@ -17,6 +17,7 @@ const rotteBici = async (req, res, url) => {
     "/api/gestione/bici/galleria/rimuovi": gestione.rimuoviIntestazioneBici,
     "/api/gestione/bici/galleria/sposta": gestione.spostaIntestazioneBici,
     "/api/gestione/bici/galleria/cambia": gestione.cambiaIntestazioneBici,
+    "/api/gestione/bici/cartelle": gestione.cartellaIntestazioneBici,
     "/api/gestione/bici/categorie/salva": gestione.salvaCategoriaBici,
     "/api/gestione/bici/categorie/elimina": gestione.eliminaCategoriaBici,
   };

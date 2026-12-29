@@ -78,9 +78,15 @@ const immGruppi = () => {
       ],
     },
     {
+      id: "loghi",
+      titolo: "Loghi",
+      descrizione: "Tutto quello che sta in Img/Sito/Loghi.",
+      file: immFileCartella("Img/Sito/Loghi"),
+    },
+    {
       id: "generali",
-      titolo: "Loghi e immagini generali",
-      descrizione: "Logo, immagini della home e icone del menu.",
+      titolo: "Immagini generali",
+      descrizione: "Immagini della home e del menu.",
       file: immFileCartella("Img/Sito"),
     },
   ];
