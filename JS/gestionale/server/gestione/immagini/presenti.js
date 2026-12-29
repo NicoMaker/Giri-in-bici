@@ -112,7 +112,7 @@ const eliminaAvatarFile = ({ file, tranne }) => {
   };
 };
 
-// ---------- foto dei periodi (Img/<Stagione>/<periodo>) ----------
+// ---------- foto dei periodi (Img/Stagioni/<Stagione>/<periodo>) ----------
 const FOTO_JPG = /\.jpe?g$/i;
 const datiPeriodoFoto = (stagione, periodo) => {
   const s = STAGIONI[String(stagione || "")];
@@ -124,7 +124,7 @@ const datiPeriodoFoto = (stagione, periodo) => {
   return {
     s,
     pagina: `${s.cartella}/${periodo}.html`,
-    cartella: `${cartellaImmagini()}/${s.cartella}/${periodo}`,
-    base: `/Img/${s.cartella}/${periodo}`,
+    cartella: `${cartellaImmagini()}/Stagioni/${s.cartella}/${periodo}`,
+    base: `/Img/Stagioni/${s.cartella}/${periodo}`,
   };
 };

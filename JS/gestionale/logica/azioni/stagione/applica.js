@@ -4,7 +4,7 @@ const applicaStagione = (piano, d) => {
   const html = piano.leggi(modello);
   // 1. HTML: copia dell'ultimo periodo (la pagina ricava il periodo dal proprio nome)
   const img = cartellaImg();
-  const cartellaFoto = `${img}/${s.cartella}/${d.periodo}`;
+  const cartellaFoto = `${img}/Stagioni/${s.cartella}/${d.periodo}`;
   const foto = pianificaFoto(
     piano.assoluto(cartellaFoto),
     d.fotoDaCopiare || [],

@@ -39,7 +39,7 @@ const immPulisciValore = (valore, rel, chiave) => {
   // le icone delle stagioni sono scritte col solo nome del file
   if (
     ["icon", "image"].includes(chiave) &&
-    path.posix.dirname(rel) === "Img/Icons" &&
+    path.posix.dirname(rel) === "Img/Icons/Stagioni" &&
     valore === path.posix.basename(rel)
   )
     return "";
