@@ -123,7 +123,7 @@
       "name": "QR CODE",
       "icona": "qr",
       "icon": "/Img/Icons/Menu/qr_code.png",
-      "link": "QR_CODE/Logo.html",
+      "link": "QR_CODE/index.html",
       "sezione": "altro"
     },
     {
