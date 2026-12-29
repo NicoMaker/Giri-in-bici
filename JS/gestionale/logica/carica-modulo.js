@@ -56,7 +56,6 @@ const SORGENTI = {
     "bici/salvataggio.js",
     "bici/categorie.js",
     "bici/intestazioni.js",
-    "bici/cartelle.js",
     "bici/esportazioni.js",
     "immagini/sito.js",
     "immagini/sito-modifica.js",

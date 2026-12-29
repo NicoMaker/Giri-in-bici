@@ -29,10 +29,7 @@ const baNodoBici = (b) =>
         baBottone("image", "Scegli presente", () => baImmagineBiciPresente(b)),
         baBottone("upload", "Carica nuova", () => baImmagineBiciNuova(b)),
         b.immagineEsiste
-          ? baBottone("edit", "Nome e percorso", () => baRinomina(b.immagine))
-          : null,
-        b.immagineEsiste
-          ? baBottone("edit", "Solo nome", () => baRinomina(b.immagine, true))
+          ? baBottone("edit", "Modifica nome", () => baRinomina(b.immagine))
           : null,
       ),
     ),
@@ -66,7 +63,6 @@ const baDisegna = () => {
   baDisegnaHome();
   baDisegnaCategorie();
   baDisegnaLista();
-  baDisegnaCartelle();
 };
 const baCarica = async () => {
   const r = await api("/api/gestione/bici");

@@ -77,10 +77,7 @@ const imDisegnaMadonnina = () => {
           ),
           baBottone("image", "Scegli tra le presenti", baScegliMadonnina),
           home.url
-            ? baBottone("edit", "Nome e percorso", () => baRinomina(home.url))
-            : null,
-          home.url
-            ? baBottone("edit", "Solo nome", () => baRinomina(home.url, true))
+            ? baBottone("edit", "Modifica nome", () => baRinomina(home.url))
             : null,
           home.url
             ? baBottone("trash", "Elimina", imEliminaMadonnina, "btn danger")

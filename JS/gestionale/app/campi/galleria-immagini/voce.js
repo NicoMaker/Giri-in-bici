@@ -33,8 +33,8 @@ const voceGalleria = (v, azioni) => {
       {
         type: "button",
         class: "gi-rinomina",
-        title: `Cambia nome o percorso di ${v.file}`,
-        "aria-label": `Cambia nome o percorso di ${v.file}`,
+        title: `Modifica nome di ${v.file}`,
+        "aria-label": `Modifica nome di ${v.file}`,
         onclick: () => rinomina(v),
       },
       el("span", { text: "✎" }),

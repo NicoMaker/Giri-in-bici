@@ -18,7 +18,6 @@ module.exports = {
     "campi/editor-link-e-upload.js",
     "campi/galleria-immagini/finestra-nome.js",
     "campi/galleria-immagini/rinomina-file.js",
-    "campi/galleria-immagini/finestra-cartelle.js",
     "campi/galleria-immagini/voce.js",
     "campi/galleria-immagini/principale.js",
     "campi/scegli-presenti/finestra-scelta.js",

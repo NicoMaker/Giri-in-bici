@@ -67,11 +67,8 @@
         el("img", { src: i.src, alt: "", loading: "lazy" }),
         el("span", { text: i.file }),
       ),
-      azione("Nome e percorso", async () => {
+      azione("Modifica nome", async () => {
         if (await rinominaImmaginePresente(rel)) carica();
-      }),
-      azione("Solo nome", async () => {
-        if (await rinominaImmaginePresente(rel, true)) carica();
       }),
       azione("Carica nuova immagine", () => campo.click()),
       azione("Scegli tra le presenti", () => usaPresenteAlPosto(rel, carica)),
@@ -101,18 +98,6 @@
     riempi(gruppo, "Tutte", [...STAGIONI_FISSE, ...new Set(altre)]);
     disegna();
   };
-  $("#im-tutte-conta").before(
-    el("button", {
-      type: "button",
-      class: "btn",
-      text: "Cartelle: crea o rinomina",
-      onclick: () =>
-        apriCartelle(
-          carica,
-          ["Img", gruppo.value, sotto.value].filter(Boolean).join("/"),
-        ),
-    }),
-  );
   gruppo.addEventListener("change", disegna);
   sotto.addEventListener("change", disegna);
   cerca.addEventListener("input", disegna);

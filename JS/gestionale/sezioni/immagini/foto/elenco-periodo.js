@@ -63,13 +63,9 @@ const imCaricaFoto = async () => {
                 false,
                 (x) => imSostituisciFoto(f, x),
               ),
-              baBottone("edit", "Nome e percorso", async () => {
+              baBottone("edit", "Modifica nome", async () => {
                 if (await rinominaImmaginePresente(`${r.cartella}/${f.file}`))
                   imCaricaFoto();
-              }),
-              baBottone("edit", "Solo nome", async () => {
-                const rel = `${r.cartella}/${f.file}`;
-                if (await rinominaImmaginePresente(rel, true)) imCaricaFoto();
               }),
               f.inGalleria
                 ? baBottone("image", "Scegli tra le presenti", () =>

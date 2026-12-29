@@ -45,20 +45,9 @@ const galleriaImmagini = ({
   // Dopo una modifica sul server: la voce segue il file (nome e miniatura nuovi).
   const aggiornaVoce = (v, vecchio, nuovo) => {
     const prima = v.file;
-    // spostata altrove: se la galleria mostra una sola cartella, la voce esce dall'elenco
-    const cartella = (p) => p.slice(0, p.lastIndexOf("/"));
-    if (cartella(vecchio) !== cartella(nuovo) && !prima.includes("/")) {
-      voci = voci.filter((x) => x !== v);
-      scelte.delete(prima);
-      disegna();
-      return cambiato();
-    }
-    if (cartella(vecchio) !== cartella(nuovo))
-      v.file = nuovo.replace(/^Img\//, "");
-    else
-      v.file =
-        prima.slice(0, prima.length - vecchio.split("/").pop().length) +
-        nuovo.split("/").pop();
+    v.file =
+      prima.slice(0, prima.length - vecchio.split("/").pop().length) +
+      nuovo.split("/").pop();
     v.src = `/${encodeURI(nuovo)}?v=${Date.now()}`;
     if (nuovo !== vecchio) v.titolo = nuovo;
     if (scelte.delete(prima)) scelte.add(v.file);
