@@ -68,7 +68,7 @@ table,
 @supports (backdrop-filter: blur(10px)) {
   .barra,
   header.barra,
-  gib-barra {
+  gib-header {
     backdrop-filter: saturate(1.4) blur(14px);
     -webkit-backdrop-filter: saturate(1.4) blur(14px);
   }

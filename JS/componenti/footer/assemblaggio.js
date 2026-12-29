@@ -1,10 +1,10 @@
-// assemblaggio.js — <gib-piede>: il piede pagina, assemblato dai pezzi qui accanto.
+// assemblaggio.js — <gib-footer>: il piede pagina, assemblato dai pezzi qui accanto.
 
 import { copyright } from "./copyright.js";
 import { tricolore } from "./tricolore.js";
 import { collegamenti } from "./collegamenti.js";
 
-export class GibPiede extends HTMLElement {
+export class GibFooter extends HTMLElement {
   connectedCallback() {
     if (this.dataset.pronto) return;
     this.dataset.pronto = "1";

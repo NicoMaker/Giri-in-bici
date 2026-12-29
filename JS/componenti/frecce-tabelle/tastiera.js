@@ -39,7 +39,7 @@ mFrecceTabelle.tastiera = (e) => {
     return;
   if (
     e.target.closest?.(
-      "input, select, textarea, [contenteditable], dialog, gib-barra, [role=menu], [role=listbox]",
+      "input, select, textarea, [contenteditable], dialog, gib-header, [role=menu], [role=listbox]",
     ) ||
     document.querySelector("dialog[open], [aria-modal=true]:not([hidden])")
   )

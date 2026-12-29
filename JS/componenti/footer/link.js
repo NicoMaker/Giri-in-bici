@@ -1,4 +1,4 @@
-// piede/link.js — I collegamenti utili del piede pagina: UNICO elenco per tutto il sito.
+// footer/link.js — I collegamenti utili del piede pagina: UNICO elenco per tutto il sito.
 
 export const LINK_PIEDE = [
   ["/Giri.html", "Home"],

@@ -67,7 +67,7 @@ window.ClassificaMesi = window.ClassificaMesi || {};
 
       // Il titolo della scheda del browser segue la vista scelta. (La scritta
       // "Sei in Classifica › ..." nella barra in alto non c'è più; se un
-      // giorno si rimette, basta l'attributo posizione su <gib-barra>.)
+      // giorno si rimette, basta l'attributo posizione su <gib-header>.)
       const attivo = Array.from(pulsantiVista).find(
         (p) => p.dataset.vista === vista,
       );

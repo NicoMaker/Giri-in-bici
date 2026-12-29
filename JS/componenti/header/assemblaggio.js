@@ -1,4 +1,4 @@
-// assemblaggio.js — <gib-barra>: la barra in alto, assemblata dai pezzi qui accanto.
+// assemblaggio.js — <gib-header>: la barra in alto, assemblata dai pezzi qui accanto.
 //
 // Contiene il logo, il pulsante della mappa del sito e il pulsante hamburger.
 // La navigazione del sito sta tutta nel menu a tendina (vedi ../menu/pannello.js).
@@ -14,7 +14,7 @@ import { posizione } from "./posizione.js";
 import { creaPannello, collegaPannello } from "../menu/pannello.js";
 import { creaMappa } from "../mappa/modale/principale.js";
 
-export class GibBarra extends HTMLElement {
+export class GibHeader extends HTMLElement {
   connectedCallback() {
     if (this.dataset.pronto) return;
     this.dataset.pronto = "1";

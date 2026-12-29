@@ -9,10 +9,10 @@
 //
 //   componenti/
 //     comune/   escape-html.js, registra.js
-//     barra/    barra.js + logo, link-stagioni, hamburger, posizione
+//     header/   assemblaggio.js + logo, link-stagioni, hamburger, posizione
 //     menu/     pannello.js (il menu a tendina di tutte le pagine) + voci-menu
 //               (legge json/Menu.json), pagina-attiva, ricerca-menu, apertura
-//     piede/    piede.js + copyright, tricolore, collegamenti, link-piede
+//     footer/    assemblaggio.js + copyright, tricolore, collegamenti, link-piede
 //     classifica/ classifica/controlli.js + ricerca, ordine, intervallo-km,
 //               azzera, opzioni-ordine, selettore-vista + pulsanti-vista,
 //               menu-vista-mobile, viste-classifica
@@ -33,14 +33,14 @@ import "./galleria/immagini-mancanti.js"; // niente riquadri rotti se un'immagin
 import "./galleria/riempimento.js"; // foto dei periodi, lette da json/<Stagione>/Foto/<periodo>.json
 import "./colori-stagioni.js"; // colore delle stagioni scelto dal gestionale
 import { registra } from "./comune/registra.js";
-import { GibBarra } from "./barra/assemblaggio.js";
-import { GibPiede } from "./piede/assemblaggio.js";
+import { GibHeader } from "./header/assemblaggio.js";
+import { GibFooter } from "./footer/assemblaggio.js";
 import { GibSelettoreVista } from "./classifica/selettore-vista.js";
 import { GibCtaClassifica } from "./cta/classifica.js";
 import { GibControlliClassifica } from "./classifica/controlli.js";
 
-registra("gib-barra", GibBarra);
-registra("gib-piede", GibPiede);
+registra("gib-header", GibHeader);
+registra("gib-footer", GibFooter);
 registra("gib-controlli-classifica", GibControlliClassifica);
 registra("gib-cta-classifica", GibCtaClassifica);
 registra("gib-selettore-vista", GibSelettoreVista);
