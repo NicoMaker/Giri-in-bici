@@ -29,7 +29,7 @@ module.exports = {
     "moduli/sezione-primo-giro.js",
     "moduli/anno-e-stagione.js",
     "moduli/form/anno.js",
-    "conferma/anteprima.js",
+    "moduli/conferma.js",
     "moduli/interazioni.js",
   ],
 };

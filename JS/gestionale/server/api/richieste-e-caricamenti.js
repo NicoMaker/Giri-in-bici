@@ -32,7 +32,7 @@ const { applicaMese } = require("../../logica/azioni/mese");
 const { applicaStagione } = require("../../logica/azioni/stagione");
 const { leggiData } = require("../../logica/calcoli/giri-e-statistiche");
 const { elencaFoto } = require("../../logica/immagini/foto");
-const { leggiElenco } = require("../../logica/programma/elenco");
+const { leggiElenco } = require("../../logica/calcoli/programma");
 const { casi } = require("../../../../json/Gestionale/casi.json");
 
 const CARTELLA_CARICAMENTI = path.join(os.tmpdir(), "giri-in-bici-upload");
