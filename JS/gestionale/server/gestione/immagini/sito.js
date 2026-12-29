@@ -58,7 +58,6 @@ const immGruppi = () => {
   const stagioni = new Set(
     Object.values(STAGIONI).map((s) => s.cartella.toLowerCase()),
   );
-  const radice = immFileCartella("Img");
   const eCopertina = (rel) => stagioni.has(path.parse(rel).name.toLowerCase());
   return [
     {
@@ -66,7 +65,7 @@ const immGruppi = () => {
       titolo: "Copertine delle stagioni",
       descrizione:
         "Stanno in cima alla pagina di ogni stagione e fanno da icona della scheda.",
-      file: radice.filter(eCopertina),
+      file: immFileCartella("Img/Copertine").filter(eCopertina),
     },
     {
       id: "statistiche",
@@ -82,7 +81,7 @@ const immGruppi = () => {
       id: "generali",
       titolo: "Loghi e immagini generali",
       descrizione: "Logo, immagini della home e icone del menu.",
-      file: radice.filter((rel) => !eCopertina(rel)),
+      file: immFileCartella("Img/Sito"),
     },
   ];
 };

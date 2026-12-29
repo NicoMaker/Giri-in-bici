@@ -40,6 +40,7 @@ const eliminaPeriodo = ({ stagione, periodo }) => {
     path.basename(
       fs.existsSync(assoluto("Img")) ? assoluto("Img") : assoluto("Img"),
     ),
+    "Stagioni",
     s.cartella,
     periodo,
   );

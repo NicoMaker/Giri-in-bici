@@ -29,7 +29,7 @@ const { conTitolo } = require("../base/titolo-pagina");
 // Le foto in galleria stanno in json/<Stagione>/Foto/<periodo>.json (elenco dei percorsi).
 const fileFoto = (s, periodo) => `json/${s.cartella}/Foto/${periodo}.json`;
 const percorsoFoto = (s, periodo, nome) =>
-  `/Img/${s.cartella}/${periodo}/${encodeURIComponent(nome)}`;
+  `/Img/Stagioni/${s.cartella}/${periodo}/${encodeURIComponent(nome)}`;
 const scriviGalleria = (piano, s, periodo, percorsi) => {
   const file = fileFoto(s, periodo);
   const testo = `${JSON.stringify(percorsi, null, 2)}\n`;

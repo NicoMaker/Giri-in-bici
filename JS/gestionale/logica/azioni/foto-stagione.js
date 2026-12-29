@@ -23,7 +23,7 @@ const applicaFoto = (piano, d) => {
   // uso quello (e se è già in galleria lo salto). Le foto "già presenti" scelte a mano
   // si aggiungono alla galleria senza creare nulla.
   const img = cartellaImg();
-  const cartellaFoto = `${img}/${s.cartella}/${periodo}`;
+  const cartellaFoto = `${img}/Stagioni/${s.cartella}/${periodo}`;
   const dirFoto = piano.assoluto(cartellaFoto);
   const inGalleria = new Set(
     galleria.map((src) => decodeURIComponent(src.split("/").pop())),

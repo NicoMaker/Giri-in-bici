@@ -3,21 +3,21 @@
     {
       "name": "Home",
       "icona": "casa",
-      "icon": "/Img/Icons/home.png",
+      "icon": "/Img/Icons/Menu/home.png",
       "link": "Giri.html",
       "sezione": "principale"
     },
     {
       "name": "Statistiche",
       "icona": "statistiche",
-      "icon": "/Img/Icons/Statistiche.png",
+      "icon": "/Img/Icons/Menu/Statistiche.png",
       "link": "Statistiche.html",
       "sezione": "statistiche"
     },
     {
       "name": "Classifica",
       "icona": "classifica",
-      "icon": "/Img/Icons/classifica.svg",
+      "icon": "/Img/Icons/Menu/classifica.svg",
       "link": "Statistiche/History/ClassificaMesi.html",
       "sezione": "statistiche",
       "padre": "Statistiche.html",
@@ -26,7 +26,7 @@
     {
       "name": "Statistiche Totali",
       "icona": "statistiche",
-      "icon": "/Img/Icons/Statistiche.png",
+      "icon": "/Img/Icons/Menu/Statistiche.png",
       "link": "Statistiche/History/Totali.html",
       "sezione": "statistiche",
       "padre": "Statistiche.html",
@@ -35,7 +35,7 @@
     {
       "name": "Totali per mese",
       "icona": "calendario",
-      "icon": "/Img/Icons/calendario.png",
+      "icon": "/Img/Icons/Menu/calendario.png",
       "link": "Statistiche/History/Mensili.html",
       "sezione": "statistiche",
       "padre": "Statistiche.html",
@@ -44,7 +44,7 @@
     {
       "name": "Storico mensile",
       "icona": "statistiche",
-      "icon": "/Img/Icons/Statistiche.png",
+      "icon": "/Img/Icons/Menu/Statistiche.png",
       "link": "Statistiche/History/StoricoMensile.html",
       "sezione": "statistiche",
       "padre": "Statistiche.html",
@@ -53,55 +53,55 @@
     {
       "name": "Cerca per data",
       "icona": "calendario",
-      "icon": "/Img/Icons/Statistiche.png",
+      "icon": "/Img/Icons/Menu/Statistiche.png",
       "link": "CercaData.html",
       "sezione": "principale"
     },
     {
       "name": "Bici",
       "icona": "bici",
-      "icon": "/Img/Icons/bici.png",
+      "icon": "/Img/Icons/Menu/bici.png",
       "link": "Bici/index.html",
       "sezione": "principale"
     },
     {
       "name": "Primavera",
       "icona": "primavera",
-      "icon": "/Img/Icons/primavera.png",
+      "icon": "/Img/Icons/Stagioni/primavera.png",
       "link": "Primavera.html",
       "sezione": "stagioni"
     },
     {
       "name": "Estate",
       "icona": "estate",
-      "icon": "/Img/Icons/estate.png",
+      "icon": "/Img/Icons/Stagioni/estate.png",
       "link": "Estate.html",
       "sezione": "stagioni"
     },
     {
       "name": "Autunno - Inverno",
       "icona": "inverno",
-      "icon": "/Img/Icons/inverno.png",
+      "icon": "/Img/Icons/Stagioni/inverno.png",
       "link": "Autunno_Inverno.html",
       "sezione": "stagioni"
     },
     {
       "name": "Login",
       "icona": "accesso",
-      "icon": "/Img/Icons/login.png",
+      "icon": "/Img/Icons/Menu/login.png",
       "link": "index.html",
       "sezione": "altro"
     },
     {
       "name": "Informazioni",
       "icona": "informazioni",
-      "icon": "/Img/Icons/informazioni.png",
+      "icon": "/Img/Icons/Menu/informazioni.png",
       "link": "About_US/index.html",
       "sezione": "altro"
     },
     {
       "name": "Scopri la nostra regione",
-      "icon": "/Img/Bandiera FVG.jpg",
+      "icon": "/Img/Sito/Bandiera-FVG.jpg",
       "link": "https://www.regione.fvg.it/rafvg/cms/RAFVG/",
       "sezione": "altro",
       "mappa": true
@@ -109,26 +109,26 @@
     {
       "name": "Apertura Repository Git",
       "icona": "codice",
-      "icon": "/Img/Icons/GitHub.png",
+      "icon": "/Img/Icons/Contatti/GitHub.png",
       "link": "https://github.com/NicoMaker/Giri-in-bici",
       "sezione": "altro"
     },
     {
       "name": "Apertura Account GitHub",
-      "icon": "/Img/Icons/Logo Scuro.jpg",
+      "icon": "/Img/Sito/Logo-scuro.jpg",
       "link": "https://github.com/NicoMaker",
       "sezione": "altro"
     },
     {
       "name": "QR CODE",
       "icona": "qr",
-      "icon": "/Img/Icons/qr_code.png",
+      "icon": "/Img/Icons/Menu/qr_code.png",
       "link": "QR_CODE/Logo.html",
       "sezione": "altro"
     },
     {
       "name": "Stagioni",
-      "icona": "/Img/assets/stagioni.svg",
+      "icona": "/Img/Icons/Menu/stagioni.svg",
       "link": "Statistiche/stagioni.html",
       "sezione": "statistiche",
       "padre": "Statistiche.html",

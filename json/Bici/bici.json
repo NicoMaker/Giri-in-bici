@@ -49,7 +49,7 @@
       "avanti": 3,
       "dietro": 7,
       "anno": 2016,
-      "immagine": "/Img/Bici/MTB/La Pantera Nera .jpg"
+      "immagine": "/Img/Bici/MTB/La Pantera Nera.jpg"
     },
     {
       "nome": "La Fluo",
@@ -71,7 +71,7 @@
       "avanti": 3,
       "dietro": 7,
       "anno": 2020,
-      "immagine": "/Img/Bici/MTB/La Bianconera .jpg"
+      "immagine": "/Img/Bici/MTB/La Bianconera.jpg"
     },
     {
       "nome": "La Pimpa",
@@ -104,7 +104,7 @@
       "avanti": 2,
       "dietro": 11,
       "anno": 2022,
-      "immagine": "/Img/Bici/Corsa/La Corsara .jpg"
+      "immagine": "/Img/Bici/Corsa/La Corsara.jpg"
     }
   ]
 }

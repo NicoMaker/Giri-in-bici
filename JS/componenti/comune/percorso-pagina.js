@@ -83,9 +83,9 @@
     record: (i) => `?vista=record&anno=${i.anno}`,
   };
   const ICONE_STAGIONI = {
-    Primavera: "/Img/Primavera.jpg",
-    Estate: "/Img/Estate.jpg",
-    Autunno_Inverno: "/Img/Autunno_Inverno.jpg",
+    Primavera: "/Img/Copertine/Primavera.jpg",
+    Estate: "/Img/Copertine/Estate.jpg",
+    Autunno_Inverno: "/Img/Copertine/Autunno_Inverno.jpg",
   };
 
   // Completa titolo, testi e link di un documento (anche di una pagina scaricata)

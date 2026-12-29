@@ -35,11 +35,11 @@ const createStampa = (
         return `
       <div class="${cssclass}contorno">
         <a href="${path}/${label}.html">
-          <img class="immaginestagione" src="/Img/Icons/${image}">
+          <img class="immaginestagione" src="/Img/Icons/Stagioni/${image}">
           <p class="titoli">
             ${season} ${label}
             <p class="misuracolore">Totale km ${formatItalianNumber(km)}
-              <img src="/Img/Icons/traguardo.png">
+              <img src="/Img/Icons/Interfaccia/traguardo.png">
               ${Variazioni.badgeVariazione(percKm, "vs periodo prec.")}
             </p>
             <p class="misuracolore">Percentuale periodo ${avgValues[index]} %</p>
