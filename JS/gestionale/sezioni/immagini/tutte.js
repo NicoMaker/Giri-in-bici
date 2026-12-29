@@ -98,6 +98,14 @@
     riempi(gruppo, "Tutte", [...STAGIONI_FISSE, ...new Set(altre)]);
     disegna();
   };
+  $("#im-tutte-conta").before(
+    el("button", {
+      type: "button",
+      class: "btn",
+      text: "Cartelle: crea o rinomina",
+      onclick: () => apriCartelle(carica),
+    }),
+  );
   gruppo.addEventListener("change", disegna);
   sotto.addEventListener("change", disegna);
   cerca.addEventListener("input", disegna);

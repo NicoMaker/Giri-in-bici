@@ -5,16 +5,8 @@ const rinominaImmaginePresente = async (rel) => {
   const estensione = (file.match(/\.[^.]+$/) || [""])[0];
   const cartella = `Img/${sotto}`.slice(0, -file.length - 1);
   // le cartelle già presenti, da proporre nel campo
-  const elenco = await api("/api/gestione/immagini-tutte");
-  const cartelle = elenco.ok
-    ? [
-        ...new Set(
-          elenco.immagini.map((i) =>
-            `Img/${i.file}`.split("/").slice(0, -1).join("/"),
-          ),
-        ),
-      ].sort()
-    : [];
+  const elenco = await api("/api/gestione/immagini/cartelle");
+  const cartelle = elenco.ok ? elenco.cartelle.map((c) => c.percorso) : [];
   const fissa = ["Img/About_US", "Img/Icons/Stagioni"].includes(cartella);
   const r = await chiediNome({
     titolo: "Nome e percorso dell'immagine",

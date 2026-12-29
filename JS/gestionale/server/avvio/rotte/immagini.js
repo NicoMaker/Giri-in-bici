@@ -11,6 +11,8 @@ const rotteImmagini = async (req, res, url) => {
     return false;
   if (req.method === "GET" && p === "/api/gestione/immagini-tutte")
     return risposto(res, 200, gestione.tutteLeImmagini());
+  if (req.method === "GET" && p === "/api/gestione/immagini/cartelle")
+    return risposto(res, 200, gestione.elencoCartelle());
   if (req.method === "GET" && p === "/api/gestione/immagini")
     return risposto(res, 200, gestione.elencoImmaginiSito());
   if (req.method === "GET" && p === "/api/gestione/icone-anni")
@@ -20,6 +22,8 @@ const rotteImmagini = async (req, res, url) => {
     "/api/gestione/icone-anni/imposta": gestione.impostaIconaAnno,
     "/api/gestione/icone-anni/elimina": gestione.eliminaIconaAnno,
     "/api/gestione/immagini/rinomina": gestione.rinominaImmagine,
+    "/api/gestione/immagini/cartella-crea": gestione.creaCartella,
+    "/api/gestione/immagini/cartella-rinomina": gestione.rinominaCartella,
     "/api/gestione/immagini/usa": gestione.usaImmaginePresente,
     "/api/gestione/immagini/sostituisci": gestione.sostituisciImmagineSito,
     "/api/gestione/immagini/elimina": gestione.eliminaImmagineSito,

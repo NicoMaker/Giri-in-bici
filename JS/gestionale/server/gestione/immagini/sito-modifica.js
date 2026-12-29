@@ -21,7 +21,10 @@ const immRiscriviRiferimenti = (rel, nuovaRel, modifiche) => {
       forma,
       da.length === 1 ? codifica : a[i] || a[0],
     ]);
-    const testo = fs.readFileSync(assoluto(file), "utf8");
+    // se il file è già tra le modifiche (più immagini insieme) si continua da lì
+    const testo = modifiche.has(file)
+      ? modifiche.get(file)
+      : fs.readFileSync(assoluto(file), "utf8");
     let nuovo = testo;
     for (const [vecchia, nuova] of coppie)
       nuovo = nuovo.replace(

@@ -155,3 +155,102 @@ const usaImmaginePresente = (d) => {
 };
 
 Object.assign(module.exports, { usaImmaginePresente });
+
+// ---------- cartelle di Img: elenco, creazione e cambio nome ----------
+// Queste il sito o il gestionale le cercano per nome: non si possono rinominare.
+const cartelleFisse = () => {
+  const fisse = [
+    "Img",
+    "Img/About_US",
+    "Img/Bici",
+    "Img/Bici/Intestazione",
+    "Img/Bici/Intestazione/AI",
+    "Img/Copertine",
+    "Img/Icons",
+    "Img/Sito",
+    "Img/Sito/Loghi",
+    "Img/Stagioni",
+    "Img/Statistiche",
+    CARTELLA_BANDIERE,
+    CARTELLA_ICONE_STAGIONI,
+    CARTELLA_ICONE_ANNI,
+  ];
+  // le cartelle delle categorie di bici sono scritte in bici.json
+  for (const c of biciLeggi().categorie)
+    fisse.push(
+      `${CARTELLA_IMG_BICI}/${c.cartella}`,
+      `${CARTELLA_IMG_BICI}/Intestazione/AI/${c.cartella}`,
+    );
+  return new Set(fisse);
+};
+const cartellaBloccata = (cartella, fisse) =>
+  fisse.has(cartella) || cartella.startsWith("Img/Stagioni/");
+
+const elencoCartelle = () => {
+  const fisse = cartelleFisse();
+  const cartelle = [];
+  const visita = (percorso) => {
+    cartelle.push({ percorso, bloccata: cartellaBloccata(percorso, fisse) });
+    for (const v of fs.readdirSync(assoluto(percorso), { withFileTypes: true }))
+      if (v.isDirectory() && !v.name.startsWith("."))
+        visita(`${percorso}/${v.name}`);
+  };
+  visita("Img");
+  cartelle.sort((a, b) => a.percorso.localeCompare(b.percorso, "it"));
+  return { ok: true, cartelle };
+};
+
+const creaCartella = (d) => {
+  const cartella = cartellaDestinazione((d || {}).cartella || "");
+  if (fs.existsSync(assoluto(cartella)))
+    throw new Error(`La cartella ${cartella} esiste già.`);
+  fs.mkdirSync(assoluto(cartella), { recursive: true });
+  return { ok: true, messaggio: `Cartella ${cartella} creata.` };
+};
+
+const rinominaCartella = (d) => {
+  d = d || {};
+  const trovata = elencoCartelle().cartelle.find(
+    (c) => c.percorso === d.cartella,
+  );
+  if (!trovata) throw new Error("Cartella non trovata.");
+  if (trovata.bloccata)
+    throw new Error(
+      "Questa cartella serve al sito con questo nome: non si può rinominare.",
+    );
+  const vecchia = trovata.percorso;
+  const nome = String(d.nome || "").trim();
+  if (!/^[\p{L}\p{N}_ -]+(\.[\p{L}\p{N}_ -]+)*$/u.test(nome))
+    throw new Error("Nome non valido: usa lettere, numeri, spazi, - e _.");
+  const nuova = `${path.posix.dirname(vecchia)}/${nome}`;
+  if (nuova === vecchia) return { ok: true, messaggio: "Nome invariato." };
+  // cambiare solo le maiuscole è permesso
+  if (
+    nuova.toLowerCase() !== vecchia.toLowerCase() &&
+    fs.existsSync(assoluto(nuova))
+  )
+    throw new Error(`Esiste già ${nuova}: scegli un altro nome.`);
+  const modifiche = new Map();
+  for (const { file } of tutteLeImmagini().immagini) {
+    const rel = `Img/${file}`;
+    if (rel.startsWith(`${vecchia}/`))
+      immRiscriviRiferimenti(rel, nuova + rel.slice(vecchia.length), modifiche);
+  }
+  fs.renameSync(assoluto(vecchia), assoluto(nuova));
+  try {
+    if (modifiche.size) scriviTransazione(modifiche);
+  } catch (errore) {
+    fs.renameSync(assoluto(nuova), assoluto(vecchia));
+    throw errore;
+  }
+  return {
+    ok: true,
+    messaggio: `Ora la cartella è ${nuova} e i percorsi nel sito sono aggiornati.`,
+  };
+};
+
+Object.assign(module.exports, {
+  elencoCartelle,
+  creaCartella,
+  rinominaCartella,
+});

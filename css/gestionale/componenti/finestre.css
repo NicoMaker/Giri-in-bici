@@ -146,3 +146,19 @@ dialog::backdrop {
   color: var(--testo-2);
   font-weight: 700;
 }
+.finestra-cartelle {
+  width: min(640px, calc(100vw - 24px));
+}
+.fc-riga {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--bordo);
+}
+.fc-riga code {
+  flex: 1 1 220px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
