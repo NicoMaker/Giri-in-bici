@@ -10,7 +10,7 @@ const {
 } = require("../../logica/base/impostazioni");
 const api = require("../api/principale");
 const gestione = require("../gestione/principale");
-const statistiche = require("../statistiche/principale");
+const statistiche = require("../statistiche");
 const risorse = require("../risorse/principale");
 const monitor = require("../monitor/principale");
 const WEB = path.join(__dirname, "..", "..", "..", "..", "gestionale");

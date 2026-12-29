@@ -12,7 +12,7 @@ const {
 const { cartellaImg } = require("../immagini/foto");
 const { conTitolo } = require("../base/titolo-pagina");
 const { creaIconaAnno } = require("../immagini/icona-anno");
-const { aggiungiAArray, aggiungiAOggetto } = require("../json/chirurgico");
+const { aggiungiAArray, aggiungiAOggetto } = require("../base/json-chirurgico");
 
 const applicaAnno = (piano, d) => {
   // 1. HTML

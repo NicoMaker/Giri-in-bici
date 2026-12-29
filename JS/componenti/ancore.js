@@ -5,7 +5,7 @@
 //  - segue lo scroll e dice in che sezione sei: evento window "sito:sezione" {id, titolo}
 //    (lo usano la mappa e il menu per segnare "sei qui")
 
-import { trovaSezioni } from "../sito/slug.js";
+import { trovaSezioni } from "./sito/slug.js";
 
 const evidenzia = (el) => {
   el.classList.remove("sezione-evidenziata");

@@ -25,7 +25,7 @@
 //     ricerca-tabelle/ il campo "Cerca" sopra ogni tabella di dati (stagioni e statistiche)
 
 import "./comune/percorso-pagina.js"; // anno, periodo e JSON dal nome del file (PRIMO)
-import "./ancore/sezioni.js"; // ancore alle sezioni di ogni pagina
+import "./ancore.js"; // ancore alle sezioni di ogni pagina
 import "./ricerca-tabelle/campo.js"; // campo "Cerca" sopra ogni tabella di dati
 import "./frecce-tabelle/installazione.js"; // frecce su/giù/sinistra/destra dentro ogni tabella
 import "./scorrimento-visibile/indicatori.js"; // fa capire che ci sono altri dati da scorrere

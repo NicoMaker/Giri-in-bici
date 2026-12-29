@@ -7,11 +7,11 @@ const {
   RADICE,
   MESI,
   PERCORSO_STORICO_JSON,
-} = require("../../logica/base/impostazioni");
+} = require("../logica/base/impostazioni");
 const {
   validaColore,
   coloreInHex,
-} = require("../../logica/base/utilita/validazione");
+} = require("../logica/base/utilita/validazione");
 const CONFIG_MESI = "json/Statistiche/History/config-mesi.json";
 const assoluto = (rel) => path.join(RADICE, rel);
 const leggi = (rel) => JSON.parse(fs.readFileSync(assoluto(rel), "utf8"));

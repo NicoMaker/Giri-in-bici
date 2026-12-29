@@ -23,7 +23,7 @@ const {
   leggiDataSalvata,
 } = require("../calcoli/giri-e-statistiche");
 const { cartellaImg, ordineNaturale } = require("../immagini/foto");
-const { aggiungiAArray, aggiungiAOggetto } = require("../json/chirurgico");
+const { aggiungiAArray, aggiungiAOggetto } = require("../base/json-chirurgico");
 const { conTitolo } = require("../base/titolo-pagina");
 
 // Le foto in galleria stanno in json/<Stagione>/Foto/<periodo>.json (elenco dei percorsi).

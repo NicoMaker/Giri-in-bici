@@ -11,7 +11,7 @@ export const GOOGLE_SCRIPT_URL =
 export const GOOGLE_LOAD_DELAY = 900;
 
 export const FLAG_CDN = "https://flagcdn.com";
-export const CSS_URL = "/css/assets/componenti/traduzione/selettore-lingua.css";
+export const CSS_URL = "/css/assets/componenti/ui/selettore-lingua.css";
 
 /* Bandiere come immagini reali (non emoji): su molti PC/Windows le
    emoji-bandiera non vengono renderizzate e mostrano solo "IT"/"GB". */
