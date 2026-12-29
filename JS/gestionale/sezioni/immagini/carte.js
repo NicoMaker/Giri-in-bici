@@ -38,7 +38,7 @@ const imCarta = (f) =>
             if (await rinominaImmaginePresente(f.rel)) imCarica();
           },
         },
-        "Modifica nome",
+        "Nome e percorso",
       ),
       el(
         "button",

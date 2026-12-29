@@ -131,9 +131,13 @@ dialog::backdrop {
   gap: 8px;
   margin: 6px 0 18px;
 }
-.fn-campo input {
+.fn-campo input,
+.fn-campo select {
   flex: 1;
   min-width: 0;
+}
+.fn-campo[hidden] {
+  display: none;
 }
 .fn-estensione {
   padding: 8px 12px;

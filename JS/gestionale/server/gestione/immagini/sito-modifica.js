@@ -14,8 +14,13 @@ const immFamiglia = (estensione) =>
 const immRiscriviRiferimenti = (rel, nuovaRel, modifiche) => {
   const da = immForme(rel);
   const a = immForme(nuovaRel);
-  const coppie = da.map((forma, i) => [forma, a[i] || a[0]]);
   for (const file of immTesti()) {
+    // se il vecchio percorso non aveva spazi ma il nuovo sì, in html e css si scrive codificato
+    const codifica = /\.(?:html|css)$/i.test(file) ? a.at(-1) : a[0];
+    const coppie = da.map((forma, i) => [
+      forma,
+      da.length === 1 ? codifica : a[i] || a[0],
+    ]);
     const testo = fs.readFileSync(assoluto(file), "utf8");
     let nuovo = testo;
     for (const [vecchia, nuova] of coppie)

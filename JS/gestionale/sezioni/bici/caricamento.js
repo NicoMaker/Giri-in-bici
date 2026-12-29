@@ -29,7 +29,7 @@ const baNodoBici = (b) =>
         baBottone("image", "Scegli presente", () => baImmagineBiciPresente(b)),
         baBottone("upload", "Carica nuova", () => baImmagineBiciNuova(b)),
         b.immagineEsiste
-          ? baBottone("edit", "Modifica nome", () => baRinomina(b.immagine))
+          ? baBottone("edit", "Nome e percorso", () => baRinomina(b.immagine))
           : null,
       ),
     ),

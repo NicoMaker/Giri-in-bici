@@ -67,7 +67,7 @@
         el("img", { src: i.src, alt: "", loading: "lazy" }),
         el("span", { text: i.file }),
       ),
-      azione("Modifica nome", async () => {
+      azione("Nome e percorso", async () => {
         if (await rinominaImmaginePresente(rel)) carica();
       }),
       azione("Carica nuova immagine", () => campo.click()),

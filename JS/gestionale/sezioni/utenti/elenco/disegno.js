@@ -112,7 +112,7 @@ const disegnaUtenti = () => {
                 avatarNuovoPerUtente(u),
               ),
               u.avatar && !u.avatarMancante
-                ? baBottone("edit", "Modifica nome", async () => {
+                ? baBottone("edit", "Nome e percorso", async () => {
                     if (
                       await rinominaImmaginePresente(`Img/About_US/${u.avatar}`)
                     )

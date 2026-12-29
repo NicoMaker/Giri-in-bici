@@ -68,7 +68,7 @@ const baDisegnaHome = () => {
           file,
           baBottone("image", "Scegli tra le presenti", baScegliMadonnina),
           baDati.home && baDati.home.url
-            ? baBottone("edit", "Modifica nome", () =>
+            ? baBottone("edit", "Nome e percorso", () =>
                 baRinomina(baDati.home.url),
               )
             : null,
