@@ -16,7 +16,10 @@ const applicaStagione = (piano, d) => {
     d.periodo,
     foto.nomi.map((n) => percorsoFoto(s, d.periodo, n)),
   );
-  piano.crea(`${s.cartella}/${d.periodo}.html`, paginaPeriodo(html, s.cartella, d.periodo));
+  piano.crea(
+    `${s.cartella}/${d.periodo}.html`,
+    paginaPeriodo(html, s.cartella, d.periodo),
+  );
 
   // 2. JSON del periodo: il primo giro se l'hai scritto, altrimenti vuoto (nessun giro d'esempio)
   piano.crea(

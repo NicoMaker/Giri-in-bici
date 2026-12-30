@@ -1,10 +1,11 @@
 // testi-pagine.js — Tutti i titoli e testi di stagioni e statistiche, in un solo posto.
 // {titolo}, {anno}, {periodo}, {nome} si compilano dal nome del file .html.
 export const PAGINE = {
-  "autunno_inverno": {
-    "titolo": "Autunno - Inverno",
-    "descrizione": "Tutti i giri in bicicletta della stagione Autunno - Inverno: chilometri, corse e statistiche anno per anno.",
-    "testi": [
+  autunno_inverno: {
+    titolo: "Autunno - Inverno",
+    descrizione:
+      "Tutti i giri in bicicletta della stagione Autunno - Inverno: chilometri, corse e statistiche anno per anno.",
+    testi: [
       "Stagione",
       "Nebbia, foglie e freddo: i mesi in cui ogni uscita vale doppio. <br /> <br /> <br /> <br />",
       "Periodi",
@@ -21,13 +22,14 @@ export const PAGINE = {
       "Il podio dei mesi e delle stagioni con più chilometri, e il confronto fra ogni singolo periodo.",
       "Vedi il confronto fra i periodi",
       "Vedi tutte le tappe Autunnali / Invernali",
-      "Vedi la classifica dei mesi e delle stagioni"
-    ]
+      "Vedi la classifica dei mesi e delle stagioni",
+    ],
   },
-  "periodo": {
-    "titolo": "{titolo}",
-    "descrizione": "Giri in bicicletta di {titolo}: data, luogo e distanza di ogni uscita.",
-    "testi": [
+  periodo: {
+    titolo: "{titolo}",
+    descrizione:
+      "Giri in bicicletta di {titolo}: data, luogo e distanza di ogni uscita.",
+    testi: [
       "Periodo",
       "Tutte le uscite registrate in {titolo}, in ordine cronologico.",
       "Diario",
@@ -43,13 +45,14 @@ export const PAGINE = {
       "Come si confronta con gli altri periodi",
       "Il podio dei mesi e delle stagioni con più chilometri, e il confronto fra ogni singolo periodo.",
       "Vedi tutte le tappe nella classifica",
-      "Vedi la classifica dei mesi e delle stagioni"
-    ]
+      "Vedi la classifica dei mesi e delle stagioni",
+    ],
   },
-  "estate": {
-    "titolo": "Estate",
-    "descrizione": "Tutti i giri in bicicletta della stagione Estate: chilometri, corse e statistiche anno per anno.",
-    "testi": [
+  estate: {
+    titolo: "Estate",
+    descrizione:
+      "Tutti i giri in bicicletta della stagione Estate: chilometri, corse e statistiche anno per anno.",
+    testi: [
       "Stagione",
       "Partenze all'alba, borracce piene e i chilometri pi&ugrave; lunghi della stagione. <br /> <br /> <br /> <br />",
       "Periodi",
@@ -66,13 +69,14 @@ export const PAGINE = {
       "Il podio dei mesi e delle stagioni con più chilometri, e il confronto fra ogni singolo periodo.",
       "Vedi il confronto fra i periodi",
       "Vedi tutte le tappe Estive",
-      "Vedi la classifica dei mesi e delle stagioni"
-    ]
+      "Vedi la classifica dei mesi e delle stagioni",
+    ],
   },
-  "primavera": {
-    "titolo": "Primavera",
-    "descrizione": "Tutti i giri in bicicletta della stagione Primavera: chilometri, corse e statistiche anno per anno.",
-    "testi": [
+  primavera: {
+    titolo: "Primavera",
+    descrizione:
+      "Tutti i giri in bicicletta della stagione Primavera: chilometri, corse e statistiche anno per anno.",
+    testi: [
       "Stagione",
       "Le prime uscite dell'anno, quando le giornate si allungano e le strade si riempiono di verde. <br /> <br /> <br /> <br />",
       "Periodi",
@@ -89,13 +93,14 @@ export const PAGINE = {
       "Il podio dei mesi e delle stagioni con più chilometri, e il confronto fra ogni singolo periodo.",
       "Vedi il confronto fra i periodi",
       "Vedi tutte le tappe Primaverili",
-      "Vedi la classifica dei mesi e delle stagioni"
-    ]
+      "Vedi la classifica dei mesi e delle stagioni",
+    ],
   },
-  "statistiche": {
-    "titolo": "Statistiche Complete",
-    "descrizione": "Statistiche complete dei giri in bicicletta: chilometri totali, medie per corsa, per mese e per anno dal 2020.",
-    "testi": [
+  statistiche: {
+    titolo: "Statistiche Complete",
+    descrizione:
+      "Statistiche complete dei giri in bicicletta: chilometri totali, medie per corsa, per mese e per anno dal 2020.",
+    testi: [
       "Numeri",
       "Statistiche",
       "Anno per anno, tutti i chilometri percorsi e le medie di ogni stagione.",
@@ -111,26 +116,28 @@ export const PAGINE = {
       "Vedi tutte le corse di tutti gli anni",
       "Vedi tutti i giri anno per anno",
       "Vedi il confronto fra gli anni",
-      "Vedi la classifica dei mesi"
-    ]
+      "Vedi la classifica dei mesi",
+    ],
   },
-  "anno": {
-    "titolo": "{titolo}",
-    "descrizione": "{titolo} dei giri in bicicletta: chilometri mese per mese, percentuali e medie.",
-    "testi": [
+  anno: {
+    titolo: "{titolo}",
+    descrizione:
+      "{titolo} dei giri in bicicletta: chilometri mese per mese, percentuali e medie.",
+    testi: [
       "Anno",
       "{titolo}: chilometri mese per mese e peso di ogni mese sul totale dell'anno.",
       "Dettaglio",
       "Andamento",
       "Riepilogo",
       "Classifica",
-      "Come si confronta con gli altri mesi"
-    ]
+      "Come si confronta con gli altri mesi",
+    ],
   },
   "statistiche/history/classificamesi": {
-    "titolo": "Statistiche Classifiche e record",
-    "descrizione": "Le classifiche: mesi, anni, stagioni e singoli periodi, dal più al meno pedalato.",
-    "testi": [
+    titolo: "Statistiche Classifiche e record",
+    descrizione:
+      "Le classifiche: mesi, anni, stagioni e singoli periodi, dal più al meno pedalato.",
+    testi: [
       "Classifica",
       "Dove hai pedalato di più",
       "Mesi, anni, stagioni e singoli periodi: tutti i chilometri percorsi, messi in fila dal più al meno pedalato. Scegli cosa vedere qui sotto.",
@@ -171,13 +178,14 @@ export const PAGINE = {
       "Ogni singola uscita, di ogni stagione e di ogni anno, messe a confronto una per una: non un periodo intero, il giro singolo.",
       "Classifica completa",
       "Tutti i giri, dal più lungo al più corto",
-      "Ogni singola uscita, di ogni stagione e di ogni anno, una per una."
-    ]
+      "Ogni singola uscita, di ogni stagione e di ogni anno, una per una.",
+    ],
   },
   "statistiche/history/mensili": {
-    "titolo": "Statistiche Totali per mese",
-    "descrizione": "I chilometri totali sommati per mese dell'anno: quale mese pesa di più sul totale.",
-    "testi": [
+    titolo: "Statistiche Totali per mese",
+    descrizione:
+      "I chilometri totali sommati per mese dell'anno: quale mese pesa di più sul totale.",
+    testi: [
       "Storico",
       "Totali chilometri per mese",
       "Tutti gli anni sommati, per capire quali mesi rendono di pi&ugrave;.",
@@ -190,13 +198,14 @@ export const PAGINE = {
       "Classifica",
       "In quali mesi pedali di più",
       "Il podio dei mesi e delle stagioni con più chilometri, e il confronto fra ogni singolo periodo.",
-      "Vedi la classifica dei mesi"
-    ]
+      "Vedi la classifica dei mesi",
+    ],
   },
   "statistiche/history/storicomensile": {
-    "titolo": "Statistiche Storico mensile per anno",
-    "descrizione": "Confronto mese per mese fra un anno e l'altro, con la variazione percentuale rispetto all'anno precedente.",
-    "testi": [
+    titolo: "Statistiche Storico mensile per anno",
+    descrizione:
+      "Confronto mese per mese fra un anno e l'altro, con la variazione percentuale rispetto all'anno precedente.",
+    testi: [
       "Confronto",
       "Storico mensile per anno",
       "Ogni mese affiancato anno per anno, con la variazione rispetto all'anno precedente.",
@@ -205,13 +214,14 @@ export const PAGINE = {
       "Classifica",
       "In quali mesi pedali di più",
       "Il podio dei mesi e delle stagioni con più chilometri, e il confronto fra ogni singolo periodo.",
-      "Vedi la classifica dei mesi"
-    ]
+      "Vedi la classifica dei mesi",
+    ],
   },
   "statistiche/history/totali": {
-    "titolo": "Statistiche Totali",
-    "descrizione": "Lo storico completo mese per mese di tutti i chilometri percorsi in bicicletta dal 2020.",
-    "testi": [
+    titolo: "Statistiche Totali",
+    descrizione:
+      "Lo storico completo mese per mese di tutti i chilometri percorsi in bicicletta dal 2020.",
+    testi: [
       "Storico",
       "Statistiche Totali",
       "Ogni mese di ogni anno, in fila dal primo giro a oggi.",
@@ -230,13 +240,14 @@ export const PAGINE = {
       "L'elenco di tutti gli anni con i giri di ognuno, i tre più lunghi di ogni anno e i colori delle stagioni; oppure la classifica completa dei giri di sempre.",
       "Vedi la classifica dei mesi",
       "Giri per anno: elenco di tutti gli anni",
-      "Classifica completa dei giri"
-    ]
+      "Classifica completa dei giri",
+    ],
   },
   "statistiche/stagioni": {
-    "titolo": "Statistiche Stagioni a confronto",
-    "descrizione": "Confronto fra primavera, estate e autunno-inverno: chilometri, corse e medie di ogni stagione.",
-    "testi": [
+    titolo: "Statistiche Stagioni a confronto",
+    descrizione:
+      "Confronto fra primavera, estate e autunno-inverno: chilometri, corse e medie di ogni stagione.",
+    testi: [
       "Confronto",
       "Le stagioni a confronto",
       "Quanto pesa ogni stagione sul totale dei chilometri percorsi.",
@@ -249,7 +260,7 @@ export const PAGINE = {
       "Classifica",
       "Ogni periodo a confronto",
       "Non solo stagione contro stagione: ogni periodo, uno per uno, per esempio Estate 2020 contro Autunno &middot; Inverno 2020-2021.",
-      "Vedi la classifica dei mesi e delle stagioni"
-    ]
-  }
+      "Vedi la classifica dei mesi e delle stagioni",
+    ],
+  },
 };
