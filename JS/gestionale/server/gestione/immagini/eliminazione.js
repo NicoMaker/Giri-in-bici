@@ -49,12 +49,12 @@ const immPulisciValore = (valore, rel, chiave) => {
 const immModificheSenza = (rel) => {
   const modifiche = new Map();
   for (const file of immTesti()) {
-    const testo = fs.readFileSync(assoluto(file), "utf8");
+    const testo = immLeggiTesto(file);
     if (file.endsWith(".json")) {
       const prima = JSON.parse(testo);
       const dopo = immPulisciValore(prima, rel);
       if (JSON.stringify(dopo) !== JSON.stringify(prima))
-        modifiche.set(file, formattaJson(dopo));
+        modifiche.set(file, immCompatta(file, formattaJson(dopo)));
     } else {
       const nuovo = immPulisciTesto(testo, rel);
       if (nuovo !== testo) modifiche.set(file, nuovo);

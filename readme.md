@@ -113,7 +113,7 @@ Primavera funziona come Estate. Nell'HTML, un elemento con `data-testo="..."` vi
 
 1. **Pagina**: copia un'altra pagina della stessa cartella (`Primavera/`, `Estate/` o `Autunno_Inverno/`) e rinominala con il nuovo periodo. Non va modificato nulla al suo interno.
 2. **Giri**: crea `json/<Stagione>/Periodi/<periodo>.json` (un elenco, anche vuoto: `[]`).
-3. **Foto**: crea `json/<Stagione>/Foto/<periodo>.json` con l'elenco delle foto.
+3. **Foto**: crea `json/<Stagione>/Foto/<periodo>.json` con i soli nomi delle foto, per esempio `["1.jpg", "2.jpg"]`: stagione e periodo si ricavano dal percorso del file.
 4. **generale.json**: in `json/<Stagione>/generale.json` aggiungi il periodo a `subPeriods` e il suo colore a `colors`.
 5. **stagioni.json**: in [`json/Statistiche/anni/stagioni/stagioni.json`](json/Statistiche/anni/stagioni/stagioni.json) aggiungi lo stesso percorso nei `subPeriods` della stagione.
 

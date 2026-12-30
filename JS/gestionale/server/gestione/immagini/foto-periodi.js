@@ -6,6 +6,30 @@ const fotoInGalleria = (d, periodo) => {
   return new Set(elenco.map((src) => decodeURIComponent(src.split("/").pop())));
 };
 
+// Nei JSON delle foto c'è solo il nome: per cercare e cambiare i collegamenti
+// si rimette davanti la cartella (immLeggiTesto) e la si ritoglie al salvataggio (immCompatta).
+const immCartellaFoto = (file) => {
+  const m = file.match(/^json\/([^/]+)\/Foto\/([^/]+)\.json$/);
+  return m ? `/Img/Stagioni/${m[1]}/${m[2]}/` : "";
+};
+const immLeggiTesto = (file) => {
+  const testo = fs.readFileSync(assoluto(file), "utf8");
+  const base = immCartellaFoto(file);
+  if (!base) return testo;
+  const elenco = JSON.parse(testo).map((n) =>
+    n.startsWith("/") ? n : base + n,
+  );
+  return formattaJson(elenco);
+};
+const immCompatta = (file, testo) => {
+  const base = immCartellaFoto(file);
+  if (!base) return testo;
+  const elenco = JSON.parse(testo).map((n) =>
+    n.startsWith(base) ? n.slice(base.length) : n,
+  );
+  return formattaJson(elenco);
+};
+
 const fotoPeriodo = ({ stagione, periodo }) => {
   const d = datiPeriodoFoto(stagione, periodo);
   const nella = fotoInGalleria(d, periodo);

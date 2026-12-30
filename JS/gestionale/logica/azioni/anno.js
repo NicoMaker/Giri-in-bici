@@ -68,7 +68,6 @@ const applicaAnno = (piano, d) => {
     `json/Statistiche/anni/${d.ultimo}.json`,
   );
   const nuovoJson = {
-    year: d.anno,
     numberOfRaces: d.corse,
     data: { [d.mese]: d.km },
   };

@@ -63,7 +63,11 @@ window.Json = window.Json || {};
     if (!risposta.ok) {
       throw new Error(`HTTP ${risposta.status} nel leggere ${url}`);
     }
-    return risposta.json();
+    const dati = await risposta.json();
+    // nei file degli anni (anni/2024.json) l'anno non è scritto: è il nome
+    const anno = /Statistiche\/anni\/(\d{4})\.json/.exec(url);
+    if (anno) dati.year = anno[1];
+    return dati;
   };
 
   J.leggiOppureNull = async (percorso) => {

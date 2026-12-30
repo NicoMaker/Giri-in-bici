@@ -47,7 +47,7 @@ const aggiornaStatistica = (map, anno, mese, deltaKm, deltaGiri) => {
   if (map.has(file)) dati = JSON.parse(map.get(file));
   else if (fs.existsSync(assoluto(file))) dati = leggi(file);
   else {
-    dati = { year: String(anno), numberOfRaces: 0, data: {} };
+    dati = { numberOfRaces: 0, data: {} };
     storico.anni[String(anno)] = file;
     const colori = ["#2dd4bf", "#60a5fa", "#f59e0b", "#a78bfa"];
     storico.coloriAnni = storico.coloriAnni || [];

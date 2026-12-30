@@ -40,7 +40,7 @@ const immUsi = (rel, testi) => {
 const immLeggiTesti = () =>
   immTesti().map((file) => ({
     file,
-    testo: fs.readFileSync(assoluto(file), "utf8").toLowerCase(),
+    testo: immLeggiTesto(file).toLowerCase(),
   }));
 
 const immFileCartella = (cartellaRel) => {

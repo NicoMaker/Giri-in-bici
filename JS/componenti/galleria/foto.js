@@ -7,7 +7,11 @@ export const leggiFoto = async (stagione, periodo) => {
     const r = await fetch(`/json/${stagione}/Foto/${periodo}.json`, {
       cache: "no-cache",
     });
-    return r.ok ? await r.json() : [];
+    const elenco = r.ok ? await r.json() : [];
+    // nel JSON c'è solo il nome del file: la cartella è quella di stagione e periodo
+    return elenco.map((n) =>
+      n.startsWith("/") ? n : `/Img/Stagioni/${stagione}/${periodo}/${n}`,
+    );
   } catch {
     return [];
   }

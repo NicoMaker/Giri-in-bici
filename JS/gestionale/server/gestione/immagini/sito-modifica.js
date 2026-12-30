@@ -16,14 +16,14 @@ const immRiscriviRiferimenti = (rel, nuovaRel, modifiche) => {
   const a = immForme(nuovaRel);
   const coppie = da.map((forma, i) => [forma, a[i] || a[0]]);
   for (const file of immTesti()) {
-    const testo = fs.readFileSync(assoluto(file), "utf8");
+    const testo = immLeggiTesto(file);
     let nuovo = testo;
     for (const [vecchia, nuova] of coppie)
       nuovo = nuovo.replace(
         new RegExp(`(Img/)${escRegExp(vecchia)}`, "gi"),
         (_, prefisso) => prefisso + nuova,
       );
-    if (nuovo !== testo) modifiche.set(file, nuovo);
+    if (nuovo !== testo) modifiche.set(file, immCompatta(file, nuovo));
   }
 };
 

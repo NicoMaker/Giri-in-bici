@@ -26,10 +26,10 @@ const { cartellaImg, ordineNaturale } = require("../immagini/foto");
 const { aggiungiAArray, aggiungiAOggetto } = require("../base/json-chirurgico");
 const { conTitolo } = require("../base/titolo-pagina");
 
-// Le foto in galleria stanno in json/<Stagione>/Foto/<periodo>.json (elenco dei percorsi).
+// Le foto in galleria stanno in json/<Stagione>/Foto/<periodo>.json (solo i nomi: la cartella si ricava dal file).
 const fileFoto = (s, periodo) => `json/${s.cartella}/Foto/${periodo}.json`;
-const percorsoFoto = (s, periodo, nome) =>
-  `/Img/Stagioni/${s.cartella}/${periodo}/${encodeURIComponent(nome)}`;
+// Stagione e periodo sono già nel percorso del file JSON: qui basta il nome della foto.
+const percorsoFoto = (s, periodo, nome) => encodeURIComponent(nome);
 const scriviGalleria = (piano, s, periodo, percorsi) => {
   const file = fileFoto(s, periodo);
   const testo = `${JSON.stringify(percorsi, null, 2)}\n`;
