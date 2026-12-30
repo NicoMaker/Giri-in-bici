@@ -49,7 +49,9 @@
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  padding: 0.55rem 0.3rem;
+  /* a destra 15px: la freccia (10px) cade al centro della colonna da
+     40px delle frecce delle pagine */
+  padding: 0.55rem 15px 0.55rem 0.3rem;
   font-family: var(--font-head);
   font-size: 0.8rem;
   font-weight: 800;

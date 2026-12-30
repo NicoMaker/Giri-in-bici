@@ -42,3 +42,35 @@
     font-size: 0.75rem;
   }
 }
+
+/* Legenda degli anni ferma sopra il grafico scorrevole */
+.legenda-anni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.6rem;
+}
+
+.legenda-anni button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.2rem;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.legenda-anni span {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+.legenda-anni button[aria-pressed="false"] {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
