@@ -59,26 +59,31 @@ const elencaPeriodi = () => {
   return out;
 };
 
-// Il periodo "in corso" a una certa data: quello che è iniziato più di recente
-// (mese iniziale della stagione, da impostazioni) e il cui file esiste davvero.
-const periodoInCorso = (periodi, oggi) => {
-  const adesso = oggi.getFullYear() * 12 + oggi.getMonth();
-  let migliore = null;
-  for (const p of periodi) {
-    if (!fs.existsSync(path.join(RADICE, p.file))) continue;
-    const mesePartenza = MESI.indexOf(STAGIONI[p.chiave].meseIniziale);
-    const inizio =
-      annoInizio(p.periodo) * 12 + (mesePartenza < 0 ? 0 : mesePartenza);
-    if (inizio > adesso) continue; // non è ancora iniziato
-    if (!migliore || inizio > migliore.inizio) migliore = { ...p, inizio };
-  }
-  if (migliore) return migliore;
-  // Nessun periodo già iniziato (sito vuoto o data strana): prendi l'ultimo che c'è.
+// Il periodo più recente tra quelli creati (anche se non è ancora iniziato):
+// appena crei una stagione nuova dal gestionale, il readme indica il suo file.
+const ultimoPeriodo = (periodi) => {
+  const inizio = (p) =>
+    annoInizio(p.periodo) * 12 +
+    Math.max(0, MESI.indexOf(STAGIONI[p.chiave].meseIniziale));
   const esistenti = periodi.filter((p) =>
     fs.existsSync(path.join(RADICE, p.file)),
   );
-  esistenti.sort((a, b) => annoInizio(a.periodo) - annoInizio(b.periodo));
+  esistenti.sort((a, b) => inizio(a) - inizio(b));
   return esistenti[esistenti.length - 1] || null;
+};
+
+// L'anno di Statistiche più recente; mai prima dell'anno di oggi.
+const ultimoAnno = (oggi) => {
+  let anni = [];
+  try {
+    anni = fs
+      .readdirSync(path.join(RADICE, "json/Statistiche/anni"))
+      .filter((f) => /^\d{4}\.json$/.test(f))
+      .map((f) => parseInt(f, 10));
+  } catch {
+    // cartella assente: resta l'anno di oggi
+  }
+  return Math.max(oggi.getFullYear(), ...anni);
 };
 
 // Km e numero di giri di un mese di un anno, sommando i giri salvati di tutte le stagioni.
