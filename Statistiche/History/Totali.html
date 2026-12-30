@@ -9,12 +9,12 @@
     <meta name="author" content="Nico Maker" />
     <meta
       name="description"
-      content="Lo storico completo mese per mese di tutti i chilometri percorsi in bicicletta dal 2020."
+      content=""
     />
-    <meta property="og:title" content="Statistiche Totali" />
+    <meta property="og:title" content="" />
     <meta
       property="og:description"
-      content="Lo storico completo mese per mese di tutti i chilometri percorsi in bicicletta dal 2020."
+      content=""
     />
     <meta property="og:type" content="website" />
     <meta
@@ -23,7 +23,7 @@
     />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <title>Statistiche Totali</title>
+    <title></title>
 
     <link rel="icon" href="/Img/Statistiche/Logo_statistiche.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -158,26 +158,21 @@
 
     <main class="wrap stack">
       <section class="hero">
-        <p class="eyebrow">Storico</p>
-        <h1 class="Titolo">Statistiche Totali</h1>
-        <p class="hero-sub">
-          Ogni mese di ogni anno, in fila dal primo giro a oggi.
-        </p>
+        <p class="eyebrow" data-testo="t0"></p>
+        <h1 class="Titolo" data-testo="t1"></h1>
+        <p class="hero-sub" data-testo="t2"></p>
       </section>
 
       <section class="section">
-        <p class="eyebrow">Dettaglio</p>
-        <h2>Mese per mese</h2>
+        <p class="eyebrow" data-testo="t3"></p>
+        <h2 data-testo="t4"></h2>
         <div class="table-wrap" tabindex="0"><table id="mesi"></table></div>
       </section>
 
       <section class="section">
-        <p class="eyebrow">Andamento</p>
-        <h2>La linea dei chilometri</h2>
-        <p class="hero-sub grafico-nota">
-          Scorri col dito, con i pulsanti sotto il grafico o con le frecce della
-          tastiera: la scala dei km resta ferma.
-        </p>
+        <p class="eyebrow" data-testo="t5"></p>
+        <h2 data-testo="t6"></h2>
+        <p class="hero-sub grafico-nota" data-testo="t7"></p>
         <div class="grafico grafico-tutti-mesi" id="grafico-totale-scorrevole">
           <div class="grafico-tutti-mesi__scorri">
             <canvas id="line-chart"></canvas>
@@ -186,40 +181,27 @@
       </section>
 
       <section class="section">
-        <p class="eyebrow">Riepilogo</p>
-        <h2>Totali complessivi</h2>
+        <p class="eyebrow" data-testo="t8"></p>
+        <h2 data-testo="t9"></h2>
         <div id="totale"></div>
       </section>
 
       <section class="section">
-        <p class="eyebrow">Classifica</p>
-        <h2>In quali mesi pedali di più</h2>
-        <p class="hero-sub">
-          Tutti i chilometri di ogni mese, sommati anno per anno: scopri il
-          podio.
-        </p>
+        <p class="eyebrow" data-testo="t10"></p>
+        <h2 data-testo="t11"></h2>
+        <p class="hero-sub" data-testo="t12"></p>
         <gib-cta-classifica>
-          <a href="ClassificaMesi.html?vista=record">
-            Vedi la classifica dei mesi
-          </a>
+          <a href="ClassificaMesi.html?vista=record" data-testo="t16"></a>
         </gib-cta-classifica>
       </section>
 
       <section class="section">
-        <p class="eyebrow">Giri</p>
-        <h2>Tutti i giri, anno per anno</h2>
-        <p class="hero-sub">
-          L'elenco di tutti gli anni con i giri di ognuno, i tre più lunghi di
-          ogni anno e i colori delle stagioni; oppure la classifica completa dei
-          giri di sempre.
-        </p>
+        <p class="eyebrow" data-testo="t13"></p>
+        <h2 data-testo="t14"></h2>
+        <p class="hero-sub" data-testo="t15"></p>
         <gib-cta-classifica gruppo>
-          <a href="ClassificaMesi.html?vista=tappe&amp;modo=anni">
-            Giri per anno: elenco di tutti gli anni
-          </a>
-          <a href="ClassificaMesi.html?vista=tappe">
-            Classifica completa dei giri
-          </a>
+          <a href="ClassificaMesi.html?vista=tappe&amp;modo=anni" data-testo="t17"></a>
+          <a href="ClassificaMesi.html?vista=tappe" data-testo="t18"></a>
         </gib-cta-classifica>
       </section>
     </main>

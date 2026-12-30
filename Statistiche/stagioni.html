@@ -9,12 +9,12 @@
     <meta name="author" content="Nico Maker" />
     <meta
       name="description"
-      content="Confronto fra primavera, estate e autunno-inverno: chilometri, corse e medie di ogni stagione."
+      content=""
     />
-    <meta property="og:title" content="Statistiche Stagioni a confronto" />
+    <meta property="og:title" content="" />
     <meta
       property="og:description"
-      content="Confronto fra primavera, estate e autunno-inverno: chilometri, corse e medie di ogni stagione."
+      content=""
     />
     <meta property="og:type" content="website" />
     <meta
@@ -23,7 +23,7 @@
     />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <title>Statistiche Stagioni a confronto</title>
+    <title></title>
 
     <link rel="icon" href="/Img/Icons/Menu/stagioni.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -141,11 +141,9 @@
 
     <main class="wrap stack">
       <section class="hero">
-        <p class="eyebrow">Confronto</p>
-        <h1 class="Titolo">Le stagioni a confronto</h1>
-        <p class="hero-sub">
-          Quanto pesa ogni stagione sul totale dei chilometri percorsi.
-        </p>
+        <p class="eyebrow" data-testo="t0"></p>
+        <h1 class="Titolo" data-testo="t1"></h1>
+        <p class="hero-sub" data-testo="t2"></p>
         <img
           class="stagioni-hero"
           src="/Img/Icons/Menu/stagioni.svg"
@@ -154,15 +152,15 @@
       </section>
 
       <section class="section">
-        <p class="eyebrow">Le tre stagioni</p>
-        <h2>Primavera, Estate e Autunno-Inverno</h2>
+        <p class="eyebrow" data-testo="t3"></p>
+        <h2 data-testo="t4"></h2>
         <div id="legenda-stagioni"></div>
         <div id="dati"></div>
       </section>
 
       <section class="section">
-        <p class="eyebrow">Andamento</p>
-        <h2>Chilometri per stagione</h2>
+        <p class="eyebrow" data-testo="t5"></p>
+        <h2 data-testo="t6"></h2>
         <div class="grafico">
           <canvas class="coloregrafico" id="line-chart"></canvas>
         </div>
@@ -172,22 +170,17 @@
       </section>
 
       <section class="section">
-        <p class="eyebrow">Riepilogo</p>
-        <h2>Totali per stagione</h2>
+        <p class="eyebrow" data-testo="t7"></p>
+        <h2 data-testo="t8"></h2>
         <div id="totale"></div>
       </section>
 
       <section class="section">
-        <p class="eyebrow">Classifica</p>
-        <h2>Ogni periodo a confronto</h2>
-        <p class="hero-sub">
-          Non solo stagione contro stagione: ogni periodo, uno per uno, per
-          esempio Estate 2020 contro Autunno &middot; Inverno 2020-2021.
-        </p>
+        <p class="eyebrow" data-testo="t9"></p>
+        <h2 data-testo="t10"></h2>
+        <p class="hero-sub" data-testo="t11"></p>
         <gib-cta-classifica>
-          <a href="History/ClassificaMesi.html?vista=stagioni">
-            Vedi la classifica dei mesi e delle stagioni
-          </a>
+          <a href="History/ClassificaMesi.html?vista=stagioni" data-testo="t12"></a>
         </gib-cta-classifica>
       </section>
     </main>

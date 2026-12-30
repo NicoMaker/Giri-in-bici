@@ -10,7 +10,7 @@ const {
   validaPeriodo,
 } = require("../base/utilita/validazione");
 const { cartellaImg } = require("../immagini/foto");
-const { conTitolo } = require("../base/titolo-pagina");
+const { paginaAnno } = require("../base/titolo-pagina");
 const { creaIconaAnno } = require("../immagini/icona-anno");
 const { aggiungiAArray, aggiungiAOggetto } = require("../base/json-chirurgico");
 
@@ -59,7 +59,7 @@ const applicaAnno = (piano, d) => {
       `Icona del ${d.anno} creata in ${cartellaIcone}/${d.anno}.png. Puoi cambiarla dalla sezione Immagini › Icone degli anni.`,
     );
   }
-  piano.crea(`Statistiche/Anni/${d.anno}.html`, conTitolo(html, "Statistiche"));
+  piano.crea(`Statistiche/Anni/${d.anno}.html`, paginaAnno(html, d.anno));
   if (d.esempio) piano.esempio = true;
 
   // 2. JSON dell'anno (la nota sui colori si copia dall'ultimo anno, così resta uguale)

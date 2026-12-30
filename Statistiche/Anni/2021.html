@@ -9,12 +9,12 @@
     <meta name="author" content="Nico Maker" />
     <meta
       name="description"
-      content="Statistiche annuali dei giri in bicicletta: chilometri mese per mese, percentuali e medie."
+      content=""
     />
-    <meta property="og:title" content="Statistiche" />
+    <meta property="og:title" content="" />
     <meta
       property="og:description"
-      content="Statistiche annuali dei giri in bicicletta: chilometri mese per mese, percentuali e medie."
+      content=""
     />
     <meta property="og:type" content="website" />
     <meta
@@ -23,7 +23,7 @@
     />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <title>Statistiche</title>
+    <title></title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -144,35 +144,33 @@
 
     <main class="wrap stack">
       <section class="hero">
-        <p class="eyebrow">Anno</p>
+        <p class="eyebrow" data-testo="t0"></p>
         <h1 class="Titolo" data-testo="titolo"></h1>
-        <p class="hero-sub">
-          Chilometri mese per mese e peso di ogni mese sul totale dell'anno.
-        </p>
+        <p class="hero-sub" data-testo="t1"></p>
       </section>
 
       <section class="section">
-        <p class="eyebrow">Dettaglio</p>
+        <p class="eyebrow" data-testo="t2"></p>
         <h2 data-testo="mesi"></h2>
         <div class="table-wrap"><table id="mesi"></table></div>
       </section>
 
       <section class="section">
-        <p class="eyebrow">Andamento</p>
+        <p class="eyebrow" data-testo="t3"></p>
         <h2 data-testo="grafico"></h2>
         <div class="grafico"><canvas id="line-chart"></canvas></div>
         <div class="grafico"><canvas id="bar-chart"></canvas></div>
       </section>
 
       <section class="section">
-        <p class="eyebrow">Riepilogo</p>
+        <p class="eyebrow" data-testo="t4"></p>
         <h2 data-testo="totali"></h2>
         <div id="totale"></div>
       </section>
 
       <section class="section">
-        <p class="eyebrow">Classifica</p>
-        <h2>Come si confronta con gli altri mesi</h2>
+        <p class="eyebrow" data-testo="t5"></p>
+        <h2 data-testo="t6"></h2>
         <p class="hero-sub" data-testo="confronto"></p>
         <gib-cta-classifica>
           <a

@@ -9,12 +9,12 @@
     <meta name="author" content="Nico Maker" />
     <meta
       name="description"
-      content="Statistiche complete dei giri in bicicletta: chilometri totali, medie per corsa, per mese e per anno dal 2020."
+      content=""
     />
-    <meta property="og:title" content="Statistiche Complete" />
+    <meta property="og:title" content="" />
     <meta
       property="og:description"
-      content="Statistiche complete dei giri in bicicletta: chilometri totali, medie per corsa, per mese e per anno dal 2020."
+      content=""
     />
     <meta property="og:type" content="website" />
     <meta
@@ -23,7 +23,7 @@
     />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <title>Statistiche Complete</title>
+    <title></title>
 
     <link rel="icon" href="/Img/Statistiche/Logo_statistiche.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -127,62 +127,48 @@
 
     <main class="wrap stack">
       <section class="hero">
-        <p class="eyebrow">Numeri</p>
-        <h1 class="Titolo">Statistiche</h1>
-        <p class="hero-sub">
-          Anno per anno, tutti i chilometri percorsi e le medie di ogni
-          stagione.
-        </p>
+        <p class="eyebrow" data-testo="t0"></p>
+        <h1 class="Titolo" data-testo="t1"></h1>
+        <p class="hero-sub" data-testo="t2"></p>
         <gib-cta-classifica gruppo>
           <a
             href="Statistiche/History/ClassificaMesi.html?vista=tappe&modo=classifica"
-          >
-            Vedi tutte le corse di tutti gli anni
-          </a>
+           data-testo="t12"></a>
           <a
             href="Statistiche/History/ClassificaMesi.html?vista=tappe&modo=anni"
-          >
-            Vedi tutti i giri anno per anno
-          </a>
+           data-testo="t13"></a>
         </gib-cta-classifica>
       </section>
 
       <section class="section">
-        <p class="eyebrow">Periodi</p>
-        <h2>Anno per anno</h2>
+        <p class="eyebrow" data-testo="t3"></p>
+        <h2 data-testo="t4"></h2>
         <div id="pagination"></div>
         <div id="stampa"></div>
         <gib-cta-classifica>
-          <a href="Statistiche/History/ClassificaMesi.html?vista=anni">
-            Vedi il confronto fra gli anni
-          </a>
+          <a href="Statistiche/History/ClassificaMesi.html?vista=anni" data-testo="t14"></a>
         </gib-cta-classifica>
       </section>
 
       <section class="section">
-        <p class="eyebrow">Andamento</p>
-        <h2>I chilometri anno per anno</h2>
+        <p class="eyebrow" data-testo="t5"></p>
+        <h2 data-testo="t6"></h2>
         <div class="grafico"><canvas id="line-chart"></canvas></div>
         <div class="grafico"><canvas id="bar-chart"></canvas></div>
       </section>
 
       <section class="section">
-        <p class="eyebrow">Riepilogo</p>
-        <h2>Totali complessivi</h2>
+        <p class="eyebrow" data-testo="t7"></p>
+        <h2 data-testo="t8"></h2>
         <div id="totale"></div>
       </section>
 
       <section class="section">
-        <p class="eyebrow">Classifica</p>
-        <h2>In quali mesi pedali di più</h2>
-        <p class="hero-sub">
-          Il podio dei mesi e delle stagioni con più chilometri, e il confronto
-          fra ogni singolo periodo.
-        </p>
+        <p class="eyebrow" data-testo="t9"></p>
+        <h2 data-testo="t10"></h2>
+        <p class="hero-sub" data-testo="t11"></p>
         <gib-cta-classifica>
-          <a href="Statistiche/History/ClassificaMesi.html?vista=mesi">
-            Vedi la classifica dei mesi
-          </a>
+          <a href="Statistiche/History/ClassificaMesi.html?vista=mesi" data-testo="t15"></a>
         </gib-cta-classifica>
       </section>
     </main>

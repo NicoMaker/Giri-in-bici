@@ -1,11 +1,13 @@
 "use strict";
 
-// Scrive il nome (senza anno) nella scheda del browser e nell'anteprima dei link di
-// una pagina copiata. L'intestazione resta vuota: la riempie il sito leggendo il
-// nome del file (componenti/comune/percorso-pagina.js).
-const conTitolo = (html, titolo) =>
+// Nelle pagine copiate titolo e descrizione restano vuoti: li riempie il sito
+// leggendo il nome del file (componenti/comune/testi-pagine.js).
+const paginaVuota = (html) =>
   html
-    .replace(/<title>[^<]*<\/title>/, `<title>${titolo}</title>`)
-    .replace(/(property="og:title"\s+content=")[^"]*(")/, `$1${titolo}$2`);
+    .replace(/<title>[^<]*<\/title>/, "<title></title>")
+    .replace(
+      /((?:name="description"|property="og:description"|property="og:title")\s+content=")[^"]*(")/g,
+      "$1$2",
+    );
 
-module.exports = { conTitolo };
+module.exports = { paginaPeriodo: paginaVuota, paginaAnno: paginaVuota };

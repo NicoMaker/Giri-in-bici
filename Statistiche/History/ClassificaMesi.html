@@ -9,12 +9,12 @@
     <meta name="author" content="Nico Maker" />
     <meta
       name="description"
-      content="Le classifiche: mesi, anni, stagioni e singoli periodi, dal più al meno pedalato."
+      content=""
     />
-    <meta property="og:title" content="Statistiche Classifiche e record" />
+    <meta property="og:title" content="" />
     <meta
       property="og:description"
-      content="Le classifiche: mesi, anni, stagioni e singoli periodi, dal più al meno pedalato."
+      content=""
     />
     <meta property="og:type" content="website" />
     <meta
@@ -23,7 +23,7 @@
     />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <title>Statistiche Classifiche e record</title>
+    <title></title>
 
     <link rel="icon" href="/Img/Statistiche/Logo_statistiche.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -258,20 +258,17 @@
 
     <main class="wrap stack">
       <section class="hero">
-        <p class="eyebrow">Classifica</p>
-        <h1 class="Titolo">Dove hai pedalato di più</h1>
-        <p class="hero-sub">
-          Mesi, anni, stagioni e singoli periodi: tutti i chilometri percorsi,
-          messi in fila dal più al meno pedalato. Scegli cosa vedere qui sotto.
-        </p>
+        <p class="eyebrow" data-testo="t0"></p>
+        <h1 class="Titolo" data-testo="t1"></h1>
+        <p class="hero-sub" data-testo="t2"></p>
       </section>
 
       <gib-selettore-vista etichetta="Scegli cosa vedere"></gib-selettore-vista>
 
       <div data-vista-gruppo="mesi">
         <section class="section podio-fisso">
-          <p class="eyebrow">Podio</p>
-          <h2>I tre mesi migliori</h2>
+          <p class="eyebrow" data-testo="t3"></p>
+          <h2 data-testo="t4"></h2>
           <gib-controlli-classifica
             scheda="mesi"
             ricerca-etichetta="Cerca per nome del mese"
@@ -284,24 +281,18 @@
         </section>
 
         <section class="section">
-          <p class="eyebrow">Classifica completa</p>
-          <h2>Tutti e dodici i mesi</h2>
-          <p class="hero-sub" id="classifica-mesi-hero-sub">
-            La classifica intera dei dodici mesi, uno sotto l'altro, dal più al
-            meno pedalato.
-          </p>
+          <p class="eyebrow" data-testo="t5"></p>
+          <h2 data-testo="t6"></h2>
+          <p class="hero-sub" id="classifica-mesi-hero-sub" data-testo="t29"></p>
           <ol id="classifica" class="classifica-lista"></ol>
         </section>
       </div>
 
       <div data-vista-gruppo="record">
         <section class="section podio-fisso">
-          <p class="eyebrow">Podio</p>
-          <h2>Ogni anno: i tre record migliori</h2>
-          <p class="hero-sub">
-            Non il totale di ogni mese, ma ogni mese di ogni singolo anno: per
-            esempio Settembre 2024 contro Ottobre 2025, uno per uno.
-          </p>
+          <p class="eyebrow" data-testo="t7"></p>
+          <h2 data-testo="t8"></h2>
+          <p class="hero-sub" data-testo="t9"></p>
           <div class="tappe-filtri" id="record-filtri">
             <div class="filtro-multiplo" id="record-filtro-anno"></div>
             <div class="filtro-multiplo" id="record-filtro-mese"></div>
@@ -317,24 +308,18 @@
         </section>
 
         <section class="section">
-          <p class="eyebrow">Classifica completa</p>
-          <h2>I record mese per mese</h2>
-          <p class="hero-sub" id="record-mesi-hero-sub">
-            Ogni mese di ogni anno preso singolarmente, dal più al meno
-            pedalato: non la somma dei vari mesi, ma ogni edizione a sé.
-          </p>
+          <p class="eyebrow" data-testo="t10"></p>
+          <h2 data-testo="t11"></h2>
+          <p class="hero-sub" id="record-mesi-hero-sub" data-testo="t30"></p>
           <ol id="record-mesi" class="classifica-lista"></ol>
         </section>
       </div>
 
       <div data-vista-gruppo="anni">
         <section class="section podio-fisso">
-          <p class="eyebrow">Podio</p>
-          <h2>Gli anni a confronto</h2>
-          <p class="hero-sub">
-            Non un mese di un anno, ma l'anno intero, uno contro l'altro: per
-            esempio 2020 contro 2021 contro 2022, e così via.
-          </p>
+          <p class="eyebrow" data-testo="t12"></p>
+          <h2 data-testo="t13"></h2>
+          <p class="hero-sub" data-testo="t14"></p>
           <gib-controlli-classifica
             scheda="anni"
             ricerca-etichetta="Cerca per anno"
@@ -347,12 +332,9 @@
         </section>
 
         <section class="section">
-          <p class="eyebrow">Classifica completa</p>
-          <h2>Tutti gli anni a confronto</h2>
-          <p class="hero-sub" id="classifica-anni-hero-sub">
-            Tutti gli anni pedalati finora, uno sotto l'altro, dal totale più
-            alto al più basso.
-          </p>
+          <p class="eyebrow" data-testo="t15"></p>
+          <h2 data-testo="t16"></h2>
+          <p class="hero-sub" id="classifica-anni-hero-sub" data-testo="t31"></p>
           <ol id="classifica-anni" class="classifica-lista"></ol>
         </section>
       </div>
@@ -360,8 +342,8 @@
       <!-- SEZIONE STAGIONI CON PULSANTE AGGIUNTO -->
       <div data-vista-gruppo="stagioni">
         <section class="section podio-fisso">
-          <p class="eyebrow">Podio</p>
-          <h2>Le tre stagioni a confronto</h2>
+          <p class="eyebrow" data-testo="t17"></p>
+          <h2 data-testo="t18"></h2>
           <!-- Anche qui, come nelle altre schede: "Ordine" cambia solo
                quale stagione occupa il gradino d'oro/argento/bronzo (dato
                che il podio mostra sempre tutte e tre), "Da/A" restringe
@@ -378,11 +360,9 @@
         </section>
 
         <section class="section">
-          <p class="eyebrow">Classifica completa</p>
-          <h2>Tutte le stagioni a confronto</h2>
-          <p class="hero-sub" id="classifica-stagioni-hero-sub">
-            Ogni stagione, una per una, dal totale più alto al più basso.
-          </p>
+          <p class="eyebrow" data-testo="t19"></p>
+          <h2 data-testo="t20"></h2>
+          <p class="hero-sub" id="classifica-stagioni-hero-sub" data-testo="t32"></p>
           <ol id="classifica-stagioni" class="classifica-lista"></ol>
         </section>
 
@@ -392,21 +372,15 @@
              link ("Stagioni.html" -> "stagioni.html"): il file reale ha la
              "s" minuscola, e su un host case-sensitive avrebbe dato 404. -->
         <gib-cta-classifica>
-          <a href="../../Statistiche/stagioni.html">
-            📊 Vedi tutte le stagioni
-          </a>
+          <a href="../../Statistiche/stagioni.html" data-testo="t33"></a>
         </gib-cta-classifica>
       </div>
 
       <div data-vista-gruppo="periodi">
         <section class="section podio-fisso">
-          <p class="eyebrow">Podio</p>
-          <h2>Ogni periodo: i tre record migliori</h2>
-          <p class="hero-sub">
-            Non solo stagione contro stagione: ogni periodo completo, uno per
-            uno, per esempio Estate 2020 contro Autunno &middot; Inverno
-            2020-2021.
-          </p>
+          <p class="eyebrow" data-testo="t21"></p>
+          <h2 data-testo="t22"></h2>
+          <p class="hero-sub" data-testo="t23"></p>
           <div class="tappe-filtri" id="periodi-filtri">
             <div class="filtro-multiplo" id="periodi-filtro-stagione"></div>
           </div>
@@ -422,24 +396,18 @@
         </section>
 
         <section class="section">
-          <p class="eyebrow">Classifica completa</p>
-          <h2>Tutti i periodi a confronto</h2>
-          <p class="hero-sub" id="classifica-periodi-hero-sub">
-            Ogni periodo di ogni stagione, uno per uno, dal più al meno
-            pedalato.
-          </p>
+          <p class="eyebrow" data-testo="t24"></p>
+          <h2 data-testo="t25"></h2>
+          <p class="hero-sub" id="classifica-periodi-hero-sub" data-testo="t34"></p>
           <ol id="classifica-periodi" class="classifica-lista"></ol>
         </section>
       </div>
 
       <div data-vista-gruppo="tappe">
         <section class="section podio-fisso">
-          <p class="eyebrow" id="tappe-podio-eyebrow">Podio</p>
-          <h2 id="tappe-podio-titolo">I tre giri più lunghi di sempre</h2>
-          <p class="hero-sub" id="tappe-podio-sub">
-            Ogni singola uscita, di ogni stagione e di ogni anno, messe a
-            confronto una per una: non un periodo intero, il giro singolo.
-          </p>
+          <p class="eyebrow" id="tappe-podio-eyebrow" data-testo="t35"></p>
+          <h2 id="tappe-podio-titolo" data-testo="t36"></h2>
+          <p class="hero-sub" id="tappe-podio-sub" data-testo="t37"></p>
           <div
             class="tappe-modo"
             id="tappe-vista"
@@ -483,15 +451,9 @@
         </section>
 
         <section class="section" data-modo="classifica">
-          <p class="eyebrow" id="classifica-tappe-eyebrow">
-            Classifica completa
-          </p>
-          <h2 id="classifica-tappe-titolo-sezione">
-            Tutti i giri, dal più lungo al più corto
-          </h2>
-          <p class="hero-sub" id="classifica-tappe-sub">
-            Ogni singola uscita, di ogni stagione e di ogni anno, una per una.
-          </p>
+          <p class="eyebrow" id="classifica-tappe-eyebrow" data-testo="t38"></p>
+          <h2 id="classifica-tappe-titolo-sezione" data-testo="t39"></h2>
+          <p class="hero-sub" id="classifica-tappe-sub" data-testo="t40"></p>
           <ol id="classifica-tappe" class="classifica-lista"></ol>
         </section>
 
@@ -499,12 +461,9 @@
              ha un titolo suo, così menu e mappa del sito la trovano e portano
              direttamente qui. Si vede solo in quella modalità (vedi vista-giri.js). -->
         <section class="section" data-modo="anni" hidden>
-          <p class="eyebrow">Anno per anno</p>
-          <h2>Giri per anno</h2>
-          <p class="hero-sub">
-            Un blocco per ogni anno solare: giri fatti, chilometri totali,
-            media, podio e tutti i giri con data, posto e stagione.
-          </p>
+          <p class="eyebrow" data-testo="t26"></p>
+          <h2 data-testo="t27"></h2>
+          <p class="hero-sub" data-testo="t28"></p>
           <div id="giri-per-anno" class="giri-per-anno" hidden></div>
         </section>
       </div>

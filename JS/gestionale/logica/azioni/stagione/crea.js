@@ -24,7 +24,7 @@ const {
 } = require("../calcoli/giri-e-statistiche");
 const { cartellaImg, ordineNaturale } = require("../immagini/foto");
 const { aggiungiAArray, aggiungiAOggetto } = require("../base/json-chirurgico");
-const { conTitolo } = require("../base/titolo-pagina");
+const { paginaPeriodo } = require("../base/titolo-pagina");
 
 // Le foto in galleria stanno in json/<Stagione>/Foto/<periodo>.json (solo i nomi: la cartella si ricava dal file).
 const fileFoto = (s, periodo) => `json/${s.cartella}/Foto/${periodo}.json`;

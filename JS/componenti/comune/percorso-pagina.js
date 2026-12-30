@@ -11,6 +11,8 @@
 // Va importato per PRIMO da componenti/principale.js: gli altri script leggono
 // window.Pagina e trovano i testi già completi.
 
+import { PAGINE } from "./testi-pagine.js";
+
 (() => {
   const STAGIONI = {
     primavera: ["Primavera", "Primavera"],
@@ -88,20 +90,49 @@
     Autunno_Inverno: "/Img/Copertine/Autunno_Inverno.jpg",
   };
 
+  // Quale voce di testi-pagine.js usare per questo indirizzo
+  const chiave = (indirizzo, info) => {
+    if (info?.tipo === "anno" || info?.tipo === "periodo") return info.tipo;
+    const p = new URL(indirizzo, window.location.href).pathname
+      .toLowerCase()
+      .replace(/\/+$/, "")
+      .replace(/\.html$/, "");
+    return Object.keys(PAGINE).find((k) => p.endsWith(`/${k}`));
+  };
+
   // Completa titolo, testi e link di un documento (anche di una pagina scaricata)
   const compila = (doc, indirizzo) => {
     const info = leggi(indirizzo);
-    if (!info || !doc.body) return info;
+    const pagina = PAGINE[chiave(indirizzo, info)];
+    if (!doc.body || (!info && !pagina)) return info;
+
+    const valori = { ...info, titolo: info ? titolo(info) : pagina.titolo };
+    const riempi = (testo) =>
+      testo.replace(/\{(\w+)\}/g, (tutto, k) => valori[k] ?? tutto);
+
     doc.querySelectorAll("[data-testo]").forEach((el) => {
-      el.textContent = TESTI[el.dataset.testo](info);
+      const nome = el.dataset.testo;
+      const fisso = /^t(\d+)$/.exec(nome);
+      // I testi fissi vengono da testi-pagine.js (possono contenere <br>)
+      if (fisso) el.innerHTML = riempi(pagina?.testi[fisso[1]] ?? "");
+      else if (info && TESTI[nome]) el.textContent = TESTI[nome](info);
     });
     doc.querySelectorAll("a[data-link]").forEach((a) => {
+      if (!info) return;
       const base = a.getAttribute("href").split("?")[0];
       a.setAttribute("href", base + LINK[a.dataset.link](info));
     });
     const h1 = doc.querySelector('h1[data-testo="titolo"]');
-    if (h1 && info.stagione) h1.classList.add(info.stagione.replace("_", "-"));
-    doc.title = titolo(info);
+    if (h1 && info?.stagione) h1.classList.add(info.stagione.replace("_", "-"));
+
+    doc.title = pagina ? riempi(pagina.titolo) : valori.titolo;
+    if (pagina) {
+      const meta = (selettore, valore) =>
+        doc.querySelector(selettore)?.setAttribute("content", valore);
+      meta('meta[property="og:title"]', doc.title);
+      meta('meta[name="description"]', riempi(pagina.descrizione));
+      meta('meta[property="og:description"]', riempi(pagina.descrizione));
+    }
     return info;
   };
 

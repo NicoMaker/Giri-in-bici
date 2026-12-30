@@ -9,12 +9,12 @@
     <meta name="author" content="Nico Maker" />
     <meta
       name="description"
-      content="Tutti i giri in bicicletta della stagione Autunno - Inverno: chilometri, corse e statistiche anno per anno."
+      content=""
     />
-    <meta property="og:title" content="Autunno - Inverno" />
+    <meta property="og:title" content="" />
     <meta
       property="og:description"
-      content="Tutti i giri in bicicletta della stagione Autunno - Inverno: chilometri, corse e statistiche anno per anno."
+      content=""
     />
     <meta property="og:type" content="website" />
     <meta
@@ -23,7 +23,7 @@
     />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <title>Autunno - Inverno</title>
+    <title></title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -128,15 +128,9 @@
 
     <main class="wrap stack">
       <section class="hero">
-        <p class="eyebrow">Stagione</p>
+        <p class="eyebrow" data-testo="t0"></p>
         <h1 data-testo="titolo"></h1>
-        <p class="hero-sub">
-          Nebbia, foglie e freddo: i mesi in cui ogni uscita vale doppio.
-          <br />
-          <br />
-          <br />
-          <br />
-        </p>
+        <p class="hero-sub" data-testo="t1"></p>
         <div class="parallasse" data-parallasse="0.12">
           <img
             class="immagini_stagione"
@@ -147,59 +141,47 @@
       </section>
 
       <section class="section">
-        <p class="eyebrow">Periodi</p>
-        <h2>Anno per anno</h2>
+        <p class="eyebrow" data-testo="t2"></p>
+        <h2 data-testo="t3"></h2>
         <div id="pagination"></div>
         <div id="stampa"></div>
         <gib-cta-classifica>
-          <a href="Statistiche/History/ClassificaMesi.html" data-link="periodi">
-            Vedi il confronto fra i periodi
-          </a>
+          <a href="Statistiche/History/ClassificaMesi.html" data-link="periodi" data-testo="t14"></a>
         </gib-cta-classifica>
       </section>
 
       <section class="section">
-        <p class="eyebrow">Andamento</p>
-        <h2>I chilometri periodo per periodo</h2>
+        <p class="eyebrow" data-testo="t4"></p>
+        <h2 data-testo="t5"></h2>
         <div class="grafico"><canvas id="line-chart"></canvas></div>
         <div class="grafico"><canvas id="bar-chart"></canvas></div>
       </section>
 
       <section class="section">
-        <p class="eyebrow">Riepilogo</p>
-        <h2>Totali della stagione</h2>
+        <p class="eyebrow" data-testo="t6"></p>
+        <h2 data-testo="t7"></h2>
         <div id="totale"></div>
       </section>
 
       <section class="section">
-        <p class="eyebrow">Classifica della stagione</p>
-        <h2>Tappe più lunghe</h2>
-        <p class="hero-sub">
-          Tutte le uscite autunno-invernali di ogni anno, dalla più lunga alla
-          più corta: la classifica completa vive nella pagina Classifica.
-        </p>
+        <p class="eyebrow" data-testo="t8"></p>
+        <h2 data-testo="t9"></h2>
+        <p class="hero-sub" data-testo="t10"></p>
         <div class="cta-classifica-wrap" id="vedi-tutte-tappe">
           <a
             class="cta-classifica"
             href="Statistiche/History/ClassificaMesi.html"
             data-link="tappe"
-          >
-            Vedi tutte le tappe Autunnali / Invernali
-          </a>
+           data-testo="t15"></a>
         </div>
       </section>
 
       <section class="section">
-        <p class="eyebrow">Classifica</p>
-        <h2>Come si confronta con le altre stagioni</h2>
-        <p class="hero-sub">
-          Il podio dei mesi e delle stagioni con più chilometri, e il confronto
-          fra ogni singolo periodo.
-        </p>
+        <p class="eyebrow" data-testo="t11"></p>
+        <h2 data-testo="t12"></h2>
+        <p class="hero-sub" data-testo="t13"></p>
         <gib-cta-classifica>
-          <a href="Statistiche/History/ClassificaMesi.html?vista=stagioni">
-            Vedi la classifica dei mesi e delle stagioni
-          </a>
+          <a href="Statistiche/History/ClassificaMesi.html?vista=stagioni" data-testo="t16"></a>
         </gib-cta-classifica>
       </section>
     </main>

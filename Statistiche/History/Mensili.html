@@ -9,12 +9,12 @@
     <meta name="author" content="Nico Maker" />
     <meta
       name="description"
-      content="I chilometri totali sommati per mese dell'anno: quale mese pesa di pi&ugrave; sul totale."
+      content=""
     />
-    <meta property="og:title" content="Statistiche Totali per mese" />
+    <meta property="og:title" content="" />
     <meta
       property="og:description"
-      content="I chilometri totali sommati per mese dell'anno: quale mese pesa di pi&ugrave; sul totale."
+      content=""
     />
     <meta property="og:type" content="website" />
     <meta
@@ -23,7 +23,7 @@
     />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <title>Statistiche Totali per mese</title>
+    <title></title>
 
     <link rel="icon" href="/Img/Statistiche/Logo_statistiche.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -152,22 +152,20 @@
 
     <main class="wrap stack">
       <section class="hero">
-        <p class="eyebrow">Storico</p>
-        <h1 class="Titolo">Totali chilometri per mese</h1>
-        <p class="hero-sub">
-          Tutti gli anni sommati, per capire quali mesi rendono di pi&ugrave;.
-        </p>
+        <p class="eyebrow" data-testo="t0"></p>
+        <h1 class="Titolo" data-testo="t1"></h1>
+        <p class="hero-sub" data-testo="t2"></p>
       </section>
 
       <section class="section">
-        <p class="eyebrow">Dettaglio</p>
-        <h2>I dodici mesi</h2>
+        <p class="eyebrow" data-testo="t3"></p>
+        <h2 data-testo="t4"></h2>
         <div class="table-wrap"><table id="mesi"></table></div>
       </section>
 
       <section class="section">
-        <p class="eyebrow">Andamento</p>
-        <h2>Confronto tra i mesi</h2>
+        <p class="eyebrow" data-testo="t5"></p>
+        <h2 data-testo="t6"></h2>
         <div id="grafici">
           <div class="grafico"><canvas id="line-chart"></canvas></div>
           <div class="grafico"><canvas id="bar-chart"></canvas></div>
@@ -175,22 +173,17 @@
       </section>
 
       <section class="section">
-        <p class="eyebrow">Riepilogo</p>
-        <h2>Totali complessivi</h2>
+        <p class="eyebrow" data-testo="t7"></p>
+        <h2 data-testo="t8"></h2>
         <div id="totale"></div>
       </section>
 
       <section class="section">
-        <p class="eyebrow">Classifica</p>
-        <h2>In quali mesi pedali di più</h2>
-        <p class="hero-sub">
-          Il podio dei mesi e delle stagioni con più chilometri, e il confronto
-          fra ogni singolo periodo.
-        </p>
+        <p class="eyebrow" data-testo="t9"></p>
+        <h2 data-testo="t10"></h2>
+        <p class="hero-sub" data-testo="t11"></p>
         <gib-cta-classifica>
-          <a href="ClassificaMesi.html?vista=mesi">
-            Vedi la classifica dei mesi
-          </a>
+          <a href="ClassificaMesi.html?vista=mesi" data-testo="t12"></a>
         </gib-cta-classifica>
       </section>
     </main>
