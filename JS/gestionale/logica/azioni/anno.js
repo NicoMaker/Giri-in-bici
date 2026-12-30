@@ -61,7 +61,7 @@ const applicaAnno = (piano, d) => {
   }
   piano.crea(
     `Statistiche/Anni/${d.anno}.html`,
-    conTitolo(html, `Statistiche ${d.anno}`),
+    conTitolo(html, "Statistiche"),
   );
   if (d.esempio) piano.esempio = true;
 

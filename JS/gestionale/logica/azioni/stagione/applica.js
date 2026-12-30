@@ -19,7 +19,7 @@ const applicaStagione = (piano, d) => {
   const nome = s.cartella.replace("_", " - ");
   piano.crea(
     `${s.cartella}/${d.periodo}.html`,
-    conTitolo(html, `${nome} ${d.periodo}`),
+    conTitolo(html, nome),
   );
 
   // 2. JSON del periodo: il primo giro se l'hai scritto, altrimenti vuoto (nessun giro d'esempio)
