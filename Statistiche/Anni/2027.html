@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <script type="module" src="/JS/componenti/principale.js"></script>
+    <script src="/JS/Login/sicurezza-sessione/controllo-origine.js"></script>
+    <script src="/JS/Login/autenticazione/controllo-accesso-giornaliero.js"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="author" content="Nico Maker" />
+    <meta
+      name="description"
+      content="Statistiche annuali dei giri in bicicletta: chilometri mese per mese, percentuali e medie."
+    />
+    <meta property="og:title" content="Statistiche" />
+    <meta
+      property="og:description"
+      content="Statistiche annuali dei giri in bicicletta: chilometri mese per mese, percentuali e medie."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://giri-in-bici.netlify.app/Img/Sito/logo.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <title>Statistiche</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="../../css/Statistiche/base/indice.css" />
+    <script src="../../JS/assets/icone/catalogo.js" defer></script>
+    <script src="../../JS/assets/icone/tratti.js" defer></script>
+    <script src="../../JS/assets/icone/disegno.js" defer></script>
+    <script src="../../JS/core/lettura-json.js"></script>
+    <script src="../../JS/core/formattazione-numeri.js"></script>
+    <script src="../../JS/componenti/filtri-statistiche/pannello.js"></script>
+    <script src="../../JS/componenti/filtri-statistiche/chip.js"></script>
+    <script src="../../JS/componenti/filtri-statistiche/barra.js"></script>
+    <script src="../../JS/componenti/filtri-statistiche/api.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../../JS/chart/etichette-anno/plugin/disegno.js"></script>
+    <script src="../../JS/chart/etichette-anno/torta.js"></script>
+    <script src="../../JS/chart/etichette-anno/posizioni.js"></script>
+    <script src="../../JS/chart/etichette-anno/media.js"></script>
+    <script src="../../JS/chart/etichette-anno/plugin/media.js"></script>
+    <script src="../../JS/chart/etichette-anno/plugin/registrazione.js"></script>
+    <script src="../../JS/chart/tema.js"></script>
+    <script src="../../JS/chart/responsive/fasce-e-applicazione/schermi.js"></script>
+    <script src="../../JS/chart/responsive/fasce-e-applicazione/opzioni/legenda-tooltip.js"></script>
+    <script src="../../JS/chart/responsive/fasce-e-applicazione/opzioni/assi.js"></script>
+    <script src="../../JS/chart/responsive/avvio.js"></script>
+    <script src="../../JS/chart/configs.js"></script>
+    <script src="../../JS/chart/render/nucleo/creazione.js"></script>
+    <script src="../../JS/chart/render/nucleo/utilita.js"></script>
+    <script src="../../JS/chart/render/data/pagine.js"></script>
+    <script src="../../JS/chart/render/data/storico.js"></script>
+    <script src="../../JS/chart/render/avvio.js"></script>
+    <script src="../../JS/Statistiche/anni/nucleo/calcoli.js" defer></script>
+    <script
+      src="../../JS/Statistiche/anni/visualizzazione/tabella.js"
+      defer
+    ></script>
+    <script
+      src="../../JS/Statistiche/anni/visualizzazione/riepilogo.js"
+      defer
+    ></script>
+    <script src="../../JS/Statistiche/anni/nucleo/avvio.js" defer></script>
+    <script
+      src="../../JS/Statistiche/anni/visualizzazione/link-corse.js"
+      defer
+    ></script>
+    <script
+      src="../../JS/assets/ui/piede-pagina/anno-corrente.js"
+      defer
+    ></script>
+    <script
+      src="../../JS/assets/ui/piede-pagina/data-odierna.js"
+      defer
+    ></script>
+    <script src="../../JS/assets/ui/effetti-scroll/comparsa.js" defer></script>
+    <script src="../../JS/assets/ui/link-classifica.js" defer></script>
+    <script
+      src="../../JS/assets/ui/effetti-scroll/lightbox-foto/apertura.js"
+      defer
+    ></script>
+    <script
+      src="../../JS/assets/ui/effetti-scroll/lightbox-foto/finestra.js"
+      defer
+    ></script>
+    <script
+      src="../../JS/assets/ui/effetti-scroll/lightbox-foto/comandi.js"
+      defer
+    ></script>
+    <script
+      src="../../JS/assets/ui/effetti-scroll/lightbox-foto/avvio.js"
+      defer
+    ></script>
+    <script
+      src="../../JS/assets/motion/barre/effetti/lettura.js"
+      defer
+    ></script>
+    <script src="../../JS/assets/motion/barre/torna-su.js" defer></script>
+    <script src="../../JS/assets/motion/barre/effetti/vetro.js" defer></script>
+    <script
+      src="../../JS/assets/motion/contenuti-animati/effetti/numeri/conteggio.js"
+      defer
+    ></script>
+    <script
+      src="../../JS/assets/motion/contenuti-animati/effetti/numeri/ricerca-testo.js"
+      defer
+    ></script>
+    <script
+      src="../../JS/assets/motion/contenuti-animati/effetti/numeri/costruzione.js"
+      defer
+    ></script>
+    <script
+      src="../../JS/assets/motion/contenuti-animati/effetti/numeri/animazione.js"
+      defer
+    ></script>
+    <script
+      src="../../JS/assets/motion/contenuti-animati/effetti/scaglionamento.js"
+      defer
+    ></script>
+    <script
+      src="../../JS/assets/motion/contenuti-animati/cursore-card.js"
+      defer
+    ></script>
+    <script
+      src="../../JS/assets/motion/contenuti-animati/avvio.js"
+      defer
+    ></script>
+    <script
+      src="../../JS/assets/motion/interazioni/tocco-pulsanti.js"
+      defer
+    ></script>
+    <script
+      src="../../JS/assets/motion/interazioni/magnete-pulsanti.js"
+      defer
+    ></script>
+  </head>
+
+  <body>
+    <gib-header stagioni></gib-header>
+
+    <main class="wrap stack">
+      <section class="hero">
+        <p class="eyebrow">Anno</p>
+        <h1 class="Titolo" data-testo="titolo"></h1>
+        <p class="hero-sub">
+          Chilometri mese per mese e peso di ogni mese sul totale dell'anno.
+        </p>
+      </section>
+
+      <section class="section">
+        <p class="eyebrow">Dettaglio</p>
+        <h2 data-testo="mesi"></h2>
+        <div class="table-wrap"><table id="mesi"></table></div>
+      </section>
+
+      <section class="section">
+        <p class="eyebrow">Andamento</p>
+        <h2 data-testo="grafico"></h2>
+        <div class="grafico"><canvas id="line-chart"></canvas></div>
+        <div class="grafico"><canvas id="bar-chart"></canvas></div>
+      </section>
+
+      <section class="section">
+        <p class="eyebrow">Riepilogo</p>
+        <h2 data-testo="totali"></h2>
+        <div id="totale"></div>
+      </section>
+
+      <section class="section">
+        <p class="eyebrow">Classifica</p>
+        <h2>Come si confronta con gli altri mesi</h2>
+        <p class="hero-sub" data-testo="confronto"></p>
+        <gib-cta-classifica>
+          <a
+            href="../History/ClassificaMesi.html"
+            data-link="record"
+            data-testo="vedi"
+          ></a>
+        </gib-cta-classifica>
+      </section>
+    </main>
+
+    <gib-footer></gib-footer>
+  </body>
+</html>
