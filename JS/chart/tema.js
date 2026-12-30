@@ -72,7 +72,7 @@
       });
 
       // una serie sola non ha bisogno di legenda: c'e' il titolo sopra
-      plugins.legend.display = serie.length !== 1;
+      if (!plugins.legend.esterna) plugins.legend.display = serie.length !== 1;
 
       // i numeri si vedono SEMPRE, anche con tante serie: se non ci stanno
       // senza toccarsi il plugin riduce il font (forza: true)
