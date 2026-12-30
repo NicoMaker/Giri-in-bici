@@ -1,9 +1,10 @@
 // I numeri del momento, pronti da scrivere nel readme. `oggi` si può passare per le prove.
 const raccogliDati = (oggi = new Date()) => {
   const periodi = elencaPeriodi();
-  const corrente = periodoInCorso(periodi, oggi);
-  const anno = oggi.getFullYear();
-  const mese = oggi.getMonth();
+  const corrente = ultimoPeriodo(periodi);
+  const anno = ultimoAnno(oggi);
+  // Un anno non ancora iniziato parte da Gennaio.
+  const mese = anno > oggi.getFullYear() ? 0 : oggi.getMonth();
   const fileAnno = `json/Statistiche/anni/${anno}.json`;
   const statistiche = leggiOppure(fileAnno, null);
   const dai = sommaDaiGiri(periodi, anno, mese);
