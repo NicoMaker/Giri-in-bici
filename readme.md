@@ -1,5 +1,5 @@
 📋 Aggiornamenti e Manutenzione
-Questa guida descrive come aggiornare i file e creare nuove stagioni e anni per mantenere il sito sempre aggiornato.
+Questa guida descrive come aggiornare i file e creare nuove stagioni e anni per mantenere il sito sempre aggiornato. 
 
 ## 🖥️ Gestionale con server (il modo più comodo)
 
